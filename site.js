@@ -134,3 +134,105 @@
   if(btn) btn.addEventListener('click', build);
   build();
 })();
+
+/* ---------- تنقل وبحث (تدقيق) ---------- */
+(function(){
+  function norm(s){
+    return (s||'')
+      .replace(/[\u064B-\u0652\u0640]/g,'')
+      .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')
+      .replace(/[٠-٩]/g,function(d){return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d));})
+      .replace(/\s+/g,' ').trim().toLowerCase();
+  }
+  var items=[];
+  document.querySelectorAll('article.chapter').forEach(function(ch){
+    var h2=ch.querySelector('h2');
+    var chTitle=h2?h2.textContent.replace(/\s+/g,' ').trim():'';
+    ch.querySelectorAll('section.section[id]').forEach(function(sec){
+      var h3=sec.querySelector('h3');
+      var label=h3?h3.textContent.replace(/\s+/g,' ').trim():'';
+      items.push({id:sec.id,label:label,ch:chTitle,key:norm(label+' '+chTitle)});
+    });
+  });
+  function search(q,limit){
+    var n=norm(q);
+    if(!n) return [];
+    return items.filter(function(x){return x.key.indexOf(n)>-1;}).slice(0,limit||14);
+  }
+  function resLink(x){
+    return '<a href="#'+x.id+'">'+x.label+' <span style="color:#5b6274;font-size:12.5px">· '+x.ch+'</span></a>';
+  }
+
+  /* بحث سطح المكتب داخل الشريط الجانبي */
+  var sk=document.getElementById('sk'), skr=document.getElementById('skr');
+  if(sk&&skr){
+    sk.addEventListener('input',function(){
+      if(!sk.value.trim()){ skr.classList.remove('open'); skr.innerHTML=''; return; }
+      var res=search(sk.value);
+      skr.innerHTML=res.length?res.map(resLink).join(''):'<div class="sk-none">لا نتائج مطابقة.</div>';
+      skr.classList.add('open');
+    });
+    sk.addEventListener('keydown',function(e){
+      if(e.key==='Enter'){ e.preventDefault(); var a=skr.querySelector('a'); if(a) a.click(); }
+      if(e.key==='Escape'){ sk.value=''; skr.classList.remove('open'); skr.innerHTML=''; }
+    });
+    skr.addEventListener('click',function(e){ if(e.target.closest('a')){ skr.classList.remove('open'); } });
+    document.addEventListener('click',function(e){ if(!sk.contains(e.target)&&!skr.contains(e.target)) skr.classList.remove('open'); });
+  }
+
+  /* قائمة الهاتف */
+  var nb=document.getElementById('navBtn'), nm=document.getElementById('navMenu');
+  if(nb&&nm){
+    nb.addEventListener('click',function(){
+      var open=nm.classList.toggle('open');
+      nb.setAttribute('aria-expanded',open?'true':'false');
+    });
+    nm.addEventListener('click',function(e){ if(e.target.tagName==='A'){ nm.classList.remove('open'); nb.setAttribute('aria-expanded','false'); } });
+  }
+
+  /* زر أعلى الصفحة */
+  var tt=document.getElementById('toTop');
+  if(tt){
+    var onScroll=function(){ tt.classList.toggle('show',window.scrollY>700); };
+    window.addEventListener('scroll',onScroll,{passive:true});
+    onScroll();
+    tt.addEventListener('click',function(){ window.scrollTo({top:0,behavior:'smooth'}); });
+  }
+
+  /* ورقة الفصول على الهاتف */
+  if(items.length){
+    var btn=document.createElement('button');
+    btn.className='sheet-btn'; btn.type='button'; btn.textContent='الفصول والأقسام';
+    document.body.appendChild(btn);
+    var sheet=document.createElement('div');
+    sheet.className='sheet'; sheet.hidden=true;
+    sheet.innerHTML='<div class="sheet-in"><div class="sheet-h"><b>الفصول والأقسام</b><button type="button" aria-label="إغلاق">×</button></div>'+
+      '<input type="search" placeholder="ابحثي عن مهارة أو موضوع" aria-label="بحث في أقسام الفصول">'+
+      '<div class="sheet-list"></div></div>';
+    document.body.appendChild(sheet);
+    var list=sheet.querySelector('.sheet-list'), inp=sheet.querySelector('input'), cb=sheet.querySelector('.sheet-h button');
+    function renderSheet(q){
+      var res=q?search(q,60):null, html='';
+      if(res){
+        html=res.length?res.map(resLink).join(''):'<div class="sk-none" style="padding:14px">لا نتائج مطابقة.</div>';
+      }else{
+        document.querySelectorAll('article.chapter').forEach(function(ch){
+          var h2=ch.querySelector('h2');
+          html+='<div class="sh-ch">'+(h2?h2.textContent.replace(/\s+/g,' ').trim():'')+'</div>';
+          ch.querySelectorAll('section.section[id]').forEach(function(sec){
+            var h3=sec.querySelector('h3');
+            html+='<a href="#'+sec.id+'">'+(h3?h3.textContent.replace(/\s+/g,' ').trim():'')+'</a>';
+          });
+        });
+      }
+      list.innerHTML=html;
+    }
+    function openSheet(){ renderSheet(''); inp.value=''; sheet.hidden=false; document.documentElement.style.overflow='hidden'; }
+    function closeSheet(){ sheet.hidden=true; document.documentElement.style.overflow=''; }
+    btn.addEventListener('click',openSheet);
+    cb.addEventListener('click',closeSheet);
+    sheet.addEventListener('click',function(e){ if(e.target===sheet||e.target.tagName==='A') closeSheet(); });
+    inp.addEventListener('input',function(){ renderSheet(inp.value.trim()); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!sheet.hidden) closeSheet(); });
+  }
+})();
