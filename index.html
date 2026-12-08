@@ -10,10 +10,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 </head>
-<body><header class="site-head"><div class="wrap">
+<body><a class="skip" href="#main">تجاوز إلى المحتوى</a><header class="site-head"><div class="wrap">
 <a class="brand" href="index.html"><span class="mark">م</span><b>مبادرة المدارس التخصصية</b></a>
-<nav class="nav"><a href="index.html" class='on'>الرئيسية</a><a href="basketball.html">كرة السلة</a><a href="volleyball.html">الكرة الطائرة</a><a href="shooting.html">الرماية</a></nav>
-</div></header><main>
+<nav class="nav" id="navMenu" aria-label="التنقل الرئيسي"><a href="index.html" class='on'>الرئيسية</a><a href="basketball.html">كرة السلة</a><a href="volleyball.html">الكرة الطائرة</a><a href="shooting.html">الرماية</a></nav>
+<button class="navbtn" id="navBtn" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="القائمة">☰</button>
+</div></header><main id="main">
 <section class="hero"><div class="wrap"><svg class="court" viewBox="0 0 400 400" fill="none" stroke="#0E6B5B" stroke-width="2.4" aria-hidden="true">
 <path d="M0 60h400M0 340h400"/><circle cx="200" cy="200" r="58"/>
 <path d="M400 200a110 110 0 0 1-110-110M400 200a110 110 0 0 0-110 110"/>
