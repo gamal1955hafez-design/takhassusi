@@ -177,6 +177,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
 footer .b{font-weight:900;font-size:17px}
 footer .s{font-size:13.5px;color:#cfc9b8}
 
+.fig{margin:18px 0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px}
+.fig img{display:block;width:100%;height:auto;border-radius:9px}
+.fig figcaption{font-size:13px;color:#6b7280;padding:8px 4px 2px;text-align:center}
 .tblwrap{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:12px;background:#fff}
 .tbl{width:100%;border-collapse:collapse;font-size:15px;min-width:420px}
 .tbl th,.tbl td{padding:10px 14px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}
