@@ -10,36 +10,37 @@
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 </head>
-<body><header class="site-head"><div class="wrap">
+<body><a class="skip" href="#main">تجاوز إلى المحتوى</a><header class="site-head"><div class="wrap">
 <a class="brand" href="index.html"><span class="mark">م</span><b>مبادرة المدارس التخصصية</b></a>
-<nav class="nav"><a href="index.html">الرئيسية</a><a href="basketball.html" class='on'>كرة السلة</a><a href="volleyball.html">الكرة الطائرة</a><a href="shooting.html">الرماية</a></nav>
-</div></header><main><section class="sport-hero"><div class="wrap"><svg class="court" viewBox="0 0 400 400" fill="none" stroke="#0E6B5B" stroke-width="2.4" aria-hidden="true">
+<nav class="nav" id="navMenu" aria-label="التنقل الرئيسي"><a href="index.html">الرئيسية</a><a href="basketball.html" class='on'>كرة السلة</a><a href="volleyball.html">الكرة الطائرة</a><a href="shooting.html">الرماية</a></nav>
+<button class="navbtn" id="navBtn" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="القائمة">☰</button>
+</div></header><main id="main"><section class="sport-hero"><div class="wrap"><svg class="court" viewBox="0 0 400 400" fill="none" stroke="#0E6B5B" stroke-width="2.4" aria-hidden="true">
 <path d="M0 60h400M0 340h400"/><circle cx="200" cy="200" r="58"/>
 <path d="M400 200a110 110 0 0 1-110-110M400 200a110 110 0 0 0-110 110"/>
 <path d="M0 200h96"/><circle cx="96" cy="200" r="58" stroke-dasharray="5 9"/>
-</svg><div class="kicker">المستوى الأول · المبتدئات</div><h1>كرة السلة</h1><p class="lede">اكتشفي اللعبة، واجعلي الكرة صديقتكِ، وتعلّمي من خلال اللعب.</p><div class="stats"><span><b>٩</b>فصول</span><span><b>٥٥</b>قسمًا</span><span><b>٥٩</b>سؤالًا</span></div></div></section><div class="wrap"><div class="layout"><aside class="rail"><h5>فصول المنهج</h5><div class="links"><a href="#ch-1"><span class="n">٠١</span><span>تاريخ كرة السلة</span></a><a href="#ch-2"><span class="n">٠٢</span><span>القواعد الأساسية لكرة السلة</span></a><a href="#ch-3"><span class="n">٠٣</span><span>القدرات البدنية العامة</span></a><a href="#ch-4"><span class="n">٠٤</span><span>القدرات البدنية الخاصة</span></a><a href="#ch-5"><span class="n">٠٥</span><span>الأدوات والمعدات</span></a><a href="#ch-6"><span class="n">٠٦</span><span>الملابس الرياضية المناسبة</span></a><a href="#ch-7"><span class="n">٠٧</span><span>الألعاب الصغيرة والأنشطة الحركية</span></a><a href="#ch-8"><span class="n">٠٨</span><span>الأخلاق الرياضية والروح الرياضية</span></a><a href="#ch-9"><span class="n">٠٩</span><span>المهارات الأساسية لكرة السلة</span></a></div></aside><div class="chapters">
+</svg><div class="kicker">المستوى الأول · المبتدئات</div><h1>كرة السلة</h1><p class="lede">اكتشفي اللعبة، واجعلي الكرة صديقتكِ، وتعلّمي من خلال اللعب.</p><div class="stats"><span><b>٩</b>فصول</span><span><b>٥٥</b>قسمًا</span><span><b>٥٩</b>سؤالًا</span></div></div></section><div class="wrap"><div class="layout"><aside class="rail" aria-label="فصول المنهج"><h2 class="rail-h">فصول المنهج</h2><div class="rail-search"><input id="sk" type="search" placeholder="ابحثي عن مهارة أو موضوع" aria-label="بحث في أقسام الفصول" autocomplete="off"><div class="skr" id="skr"></div></div><div class="links"><a href="#ch-1"><span class="n">٠١</span><span>تاريخ كرة السلة</span></a><a href="#ch-2"><span class="n">٠٢</span><span>القواعد الأساسية لكرة السلة</span></a><a href="#ch-3"><span class="n">٠٣</span><span>القدرات البدنية العامة</span></a><a href="#ch-4"><span class="n">٠٤</span><span>القدرات البدنية الخاصة</span></a><a href="#ch-5"><span class="n">٠٥</span><span>الأدوات والمعدات</span></a><a href="#ch-6"><span class="n">٠٦</span><span>الملابس الرياضية المناسبة</span></a><a href="#ch-7"><span class="n">٠٧</span><span>الألعاب الصغيرة والأنشطة الحركية</span></a><a href="#ch-8"><span class="n">٠٨</span><span>الأخلاق الرياضية والروح الرياضية</span></a><a href="#ch-9"><span class="n">٠٩</span><span>المهارات الأساسية لكرة السلة</span></a></div></aside><div class="chapters">
 <article class="chapter" id="ch-1">
   <div class="ch-open">
     <div class="ch-num">٠١</div>
     <div>
       <h2>تاريخ كرة السلة</h2>
       <p class="standfirst">من سلة خوخ معلّقة في صالة إلى لعبة أولمبية يلعبها الملايين.</p>
-      <ul class="chips"><li><b>١.١</b>نشأة كرة السلة</li><li><b>١.٢</b>كرة السلة حول العالم</li><li><b>١.٣</b>فريق الأحلام</li><li><b>١.٤</b>كرة السلة اليوم</li></ul>
+      <ul class="chips"><li><a href="#s-1-1"><b>١.١</b>نشأة كرة السلة</a></li><li><a href="#s-1-2"><b>١.٢</b>كرة السلة حول العالم</a></li><li><a href="#s-1-3"><b>١.٣</b>فريق الأحلام</a></li><li><a href="#s-1-4"><b>١.٤</b>كرة السلة اليوم</a></li></ul>
     </div>
   </div>
   <div class="media"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/IlOV_oCDvtI?rel=0" title="نشأة وتاريخ كرة السلة" loading="lazy" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe></div><div class="video-cap"><span class="vt">نشأة وتاريخ كرة السلة</span><a href="https://www.youtube.com/watch?v=IlOV_oCDvtI" target="_blank" rel="noopener">Dr Gamal Ramadan علوم  الرياضة والتربية البدنية  · شاهدي على يوتيوب ↗</a></div></div>
   <div class="chapter-body"><p>بدأت كرة السلة بفكرة بسيطة: رمي الكرة داخل سلة واللعب معاً.</p></div>
-  <section class="section"><h3 class="sec"><span class="num">١.١</span><span>نشأة كرة السلة</span></h3><p>اخترع جيمس نايسميث كرة السلة عام 1891 في مدينة سبرينغفيلد بولاية ماساتشوستس في الولايات المتحدة الأمريكية.</p>
+  <section class="section" id="s-1-1"><h3 class="sec"><span class="num">١.١</span><span>نشأة كرة السلة</span></h3><p>اخترع جيمس نايسميث كرة السلة عام 1891 في مدينة سبرينغفيلد بولاية ماساتشوستس في الولايات المتحدة الأمريكية.</p>
 <p>كان يريد ابتكار لعبة يستطيع طلابه ممارستها داخل الصالات الرياضية خلال فصل الشتاء.</p>
-<p>كانت السلال الأولى عبارة عن سلال تُستخدم لجمع ثمار الخوخ. أما اليوم، فنستخدم حلقات معدنية وشباكاً ولوحات خلفية.</p></section><section class="section"><h3 class="sec"><span class="num">١.٢</span><span>كرة السلة حول العالم</span></h3><p>تُمارس كرة السلة اليوم بصورة احترافية في العديد من دول العالم.</p>
+<p>كانت السلال الأولى عبارة عن سلال تُستخدم لجمع ثمار الخوخ. أما اليوم، فنستخدم حلقات معدنية وشباكاً ولوحات خلفية.</p></section><section class="section" id="s-1-2"><h3 class="sec"><span class="num">١.٢</span><span>كرة السلة حول العالم</span></h3><p>تُمارس كرة السلة اليوم بصورة احترافية في العديد من دول العالم.</p>
 <h4 class="sub">ومن أشهر الدوريات والبطولات:</h4>
 <p>NBA: دوري كرة السلة الأمريكي للمحترفين.</p>
 <p>WNBA: دوري كرة السلة الأمريكي للمحترفات.</p>
 <p>EuroLeague: إحدى أهم بطولات الأندية الأوروبية للرجال.</p>
 <p>EuroLeague Women: إحدى أهم بطولات الأندية الأوروبية للسيدات.</p>
 <p>FIBA Basketball World Cup: كأس العالم لكرة السلة، وهي بطولة دولية بين المنتخبات الوطنية.</p>
-<p>Olympic Games: الألعاب الأولمبية، وهي من أهم الأحداث الرياضية الدولية.</p></section><section class="section"><h3 class="sec"><span class="num">١.٣</span><span>فريق الأحلام</span></h3><p>في دورة الألعاب الأولمبية عام 1992 في برشلونة، ضمّ المنتخب الأمريكي لكرة السلة للرجال العديد من أشهر لاعبي كرة السلة، مثل مايكل جوردان وماجيك جونسون ولاري بيرد.</p>
-<p>عُرف هذا الفريق باسم «فريق الأحلام» (Dream Team).</p></section><section class="section"><h3 class="sec"><span class="num">١.٤</span><span>كرة السلة اليوم</span></h3><p>يمكن ممارسة كرة السلة بأشكال مختلفة.</p>
+<p>Olympic Games: الألعاب الأولمبية، وهي من أهم الأحداث الرياضية الدولية.</p></section><section class="section" id="s-1-3"><h3 class="sec"><span class="num">١.٣</span><span>فريق الأحلام</span></h3><p>في دورة الألعاب الأولمبية عام 1992 في برشلونة، ضمّ المنتخب الأمريكي لكرة السلة للرجال العديد من أشهر لاعبي كرة السلة، مثل مايكل جوردان وماجيك جونسون ولاري بيرد.</p>
+<p>عُرف هذا الفريق باسم «فريق الأحلام» (Dream Team).</p></section><section class="section" id="s-1-4"><h3 class="sec"><span class="num">١.٤</span><span>كرة السلة اليوم</span></h3><p>يمكن ممارسة كرة السلة بأشكال مختلفة.</p>
 <p>ومن أشهرها كرة السلة التقليدية 5 ضد 5، وكرة السلة 3 ضد 3.</p>
 <p>وكلاهما من الرياضات الأولمبية.</p></section>
   <div class="quiz"><div class="quiz-head"><h4>اختبري معلوماتك</h4><span class="cnt">٣ أسئلة</span></div><div class="q" data-ans='[0]' data-multi="0"><p class="qtext">١. من اخترع كرة السلة؟</p><div class="opts"><button class="opt" type="button" data-i="0"><span class="k">أ</span><span class="t">جيمس نايسميث</span></button><button class="opt" type="button" data-i="1"><span class="k">ب</span><span class="t">مايكل جوردان</span></button><button class="opt" type="button" data-i="2"><span class="k">ج</span><span class="t">أحد الحكام</span></button></div><p class="fb"></p></div><div class="q" data-ans='[1]' data-multi="0"><p class="qtext">٢. ممّ كانت تتكوّن سلال كرة السلة الأولى؟</p><div class="opts"><button class="opt" type="button" data-i="0"><span class="k">أ</span><span class="t">حلقات معدنية</span></button><button class="opt" type="button" data-i="1"><span class="k">ب</span><span class="t">سلال الخوخ</span></button><button class="opt" type="button" data-i="2"><span class="k">ج</span><span class="t">صناديق بلاستيكية</span></button></div><p class="fb"></p></div><div class="q" data-ans='[0]' data-multi="0"><p class="qtext">٣. أي دوري يضم لاعبات كرة السلة المحترفات؟</p><div class="opts"><button class="opt" type="button" data-i="0"><span class="k">أ</span><span class="t">WNBA</span></button><button class="opt" type="button" data-i="1"><span class="k">ب</span><span class="t">NBA</span></button><button class="opt" type="button" data-i="2"><span class="k">ج</span><span class="t">لا أحد منهما</span></button></div><p class="fb"></p></div><div class="score"><span class="val"></span><span class="bar"><i></i></span><button class="reset" type="button">إعادة</button></div></div>
@@ -50,38 +51,38 @@
     <div>
       <h2>القواعد الأساسية لكرة السلة</h2>
       <p class="standfirst">خمس لاعبات، أربع فترات، وثلاث نقاط كحد أقصى للتصويبة الواحدة.</p>
-      <ul class="chips"><li><b>٢.١</b>المباراة</li><li><b>٢.٢</b>تسجيل النقاط</li><li><b>٢.٣</b>التحرك بالكرة</li><li><b>٢.٤</b>خروج الكرة من الملعب</li><li><b>٢.٥</b>الأخطاء الشخصية</li><li><b>٢.٦</b>مقدمة عن كرة السلة 3 ضد 3</li><li><b>٢.٧</b>قواعد الوقت</li><li><b>٢.٨</b>الأخطاء والإقصاء والوقت الإضافي</li><li><b>٢.٩</b>مقارنة مع الدوري الأمريكي</li></ul>
+      <ul class="chips"><li><a href="#s-2-1"><b>٢.١</b>المباراة</a></li><li><a href="#s-2-2"><b>٢.٢</b>تسجيل النقاط</a></li><li><a href="#s-2-3"><b>٢.٣</b>التحرك بالكرة</a></li><li><a href="#s-2-4"><b>٢.٤</b>خروج الكرة من الملعب</a></li><li><a href="#s-2-5"><b>٢.٥</b>الأخطاء الشخصية</a></li><li><a href="#s-2-6"><b>٢.٦</b>مقدمة عن كرة السلة 3 ضد 3</a></li><li><a href="#s-2-7"><b>٢.٧</b>قواعد الوقت</a></li><li><a href="#s-2-8"><b>٢.٨</b>الأخطاء والإقصاء والوقت الإضافي</a></li><li><a href="#s-2-9"><b>٢.٩</b>مقارنة مع الدوري الأمريكي</a></li></ul>
     </div>
   </div>
   <div class="media"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/CgUBFirRXf8?rel=0" title="الثالث متوسط    بعض القوانين الضرورية الحديثة التي تحكم المنافسة في كرة السلة" loading="lazy" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe></div><div class="video-cap"><span class="vt">الثالث متوسط    بعض القوانين الضرورية الحديثة التي تحكم المنافسة في كرة السلة</span><a href="https://www.youtube.com/watch?v=CgUBFirRXf8" target="_blank" rel="noopener">قناة التربية البدنية والدفاع عن النفس · السعودية · شاهدي على يوتيوب ↗</a></div></div>
   <div class="chapter-body"><p>كرة السلة لعبة جماعية. يحاول فريقك تسجيل النقاط عن طريق إدخال الكرة في سلة الفريق المنافس، وفي الوقت نفسه يحاول منع الفريق الآخر من التسجيل.</p></div>
-  <section class="section"><h3 class="sec"><span class="num">٢.١</span><span>المباراة</span></h3><p>في كرة السلة التقليدية، تلعب خمس لاعبات من كل فريق داخل الملعب.</p>
+  <section class="section" id="s-2-1"><h3 class="sec"><span class="num">٢.١</span><span>المباراة</span></h3><p>في كرة السلة التقليدية، تلعب خمس لاعبات من كل فريق داخل الملعب.</p>
 <p>وفقاً لقواعد الاتحاد الدولي لكرة السلة (FIBA)، تتكوّن المباراة من أربع فترات، مدة كل فترة عشر دقائق، ليكون إجمالي وقت اللعب 40 دقيقة.</p>
-<figure class="fig"><img src="img/bb-court.svg" alt="ملعب كرة السلة: 28 م × 15 م، وقوس الثلاث نقاط على 6.75 م من مركز السلة." loading="lazy"><figcaption>ملعب كرة السلة: 28 م × 15 م، وقوس الثلاث نقاط على 6.75 م من مركز السلة.</figcaption></figure></section><section class="section"><h3 class="sec"><span class="num">٢.٢</span><span>تسجيل النقاط</span></h3><h4 class="sub">هناك ثلاث طرق لتسجيل النقاط:</h4>
+<figure class="fig"><img src="img/bb-court.svg" alt="ملعب كرة السلة: 28 م × 15 م، وقوس الثلاث نقاط على 6.75 م من مركز السلة." loading="lazy"><figcaption>ملعب كرة السلة: 28 م × 15 م، وقوس الثلاث نقاط على 6.75 م من مركز السلة.</figcaption></figure></section><section class="section" id="s-2-2"><h3 class="sec"><span class="num">٢.٢</span><span>تسجيل النقاط</span></h3><h4 class="sub">هناك ثلاث طرق لتسجيل النقاط:</h4>
 <p>نقطة واحدة: عند تسجيل رمية حرة ناجحة.</p>
 <p>نقطتان: عند تسجيل تصويبة من داخل خط الثلاث نقاط.</p>
 <p>ثلاث نقاط: عند تسجيل تصويبة من خارج خط الثلاث نقاط.</p>
-<p>يفوز الفريق الذي يسجل أكبر عدد من النقاط في نهاية المباراة.</p></section><section class="section"><h3 class="sec"><span class="num">٢.٣</span><span>التحرك بالكرة</span></h3><h4 class="sub">المحاورة (Dribbling)</h4>
+<p>يفوز الفريق الذي يسجل أكبر عدد من النقاط في نهاية المباراة.</p></section><section class="section" id="s-2-3"><h3 class="sec"><span class="num">٢.٣</span><span>التحرك بالكرة</span></h3><h4 class="sub">المحاورة (Dribbling)</h4>
 <p>للتحرك داخل الملعب بالكرة، يجب عليكِ تنطيط الكرة على الأرض باستخدام يد واحدة في كل مرة.</p>
 <h4 class="sub">المشي بالكرة (Travelling)</h4>
 <p>يحدث عندما تحرّكين قدميكِ بطريقة غير قانونية أثناء الإمساك بالكرة.</p>
 <h4 class="sub">المحاورة المزدوجة (Double Dribble)</h4>
 <p>عندما تتوقفين عن المحاورة وتمسكين الكرة، لا يمكنكِ البدء بالمحاورة مرة أخرى.</p>
 <p>يجب عليكِ تمرير الكرة أو التصويب.</p>
-<p>كما لا يُسمح بتنطيط الكرة باستخدام اليدين معاً في الوقت نفسه.</p></section><section class="section"><h3 class="sec"><span class="num">٢.٤</span><span>خروج الكرة من الملعب</span></h3><p>توجد خطوط تحدد حدود ملعب كرة السلة.</p>
-<p>تُعتبر الكرة خارج الملعب عندما تلمس أحد خطوط الحدود، أو الأرض خارج الملعب، أو لاعبة موجودة خارج حدود الملعب.</p></section><section class="section"><h3 class="sec"><span class="num">٢.٥</span><span>الأخطاء الشخصية</span></h3><p>تسمح كرة السلة ببعض الاحتكاك الجسدي، ولكن يجب على اللاعبات احترام بعضهن واللعب بطريقة آمنة.</p>
+<p>كما لا يُسمح بتنطيط الكرة باستخدام اليدين معاً في الوقت نفسه.</p></section><section class="section" id="s-2-4"><h3 class="sec"><span class="num">٢.٤</span><span>خروج الكرة من الملعب</span></h3><p>توجد خطوط تحدد حدود ملعب كرة السلة.</p>
+<p>تُعتبر الكرة خارج الملعب عندما تلمس أحد خطوط الحدود، أو الأرض خارج الملعب، أو لاعبة موجودة خارج حدود الملعب.</p></section><section class="section" id="s-2-5"><h3 class="sec"><span class="num">٢.٥</span><span>الأخطاء الشخصية</span></h3><p>تسمح كرة السلة ببعض الاحتكاك الجسدي، ولكن يجب على اللاعبات احترام بعضهن واللعب بطريقة آمنة.</p>
 <p>لا يُسمح بدفع اللاعبات الأخريات أو الإمساك بهن أو ضربهن.</p>
-<p>يساعد الحكام على ضمان التزام الجميع بقواعد اللعبة.</p></section><section class="section"><h3 class="sec"><span class="num">٢.٦</span><span>مقدمة عن كرة السلة 3 ضد 3</span></h3><p>كرة السلة 3 ضد 3 هي طريقة أخرى ممتعة لممارسة كرة السلة.</p>
+<p>يساعد الحكام على ضمان التزام الجميع بقواعد اللعبة.</p></section><section class="section" id="s-2-6"><h3 class="sec"><span class="num">٢.٦</span><span>مقدمة عن كرة السلة 3 ضد 3</span></h3><p>كرة السلة 3 ضد 3 هي طريقة أخرى ممتعة لممارسة كرة السلة.</p>
 <p>في كرة السلة 3 ضد 3، تُحتسب التصويبة الناجحة من داخل القوس بنقطة واحدة، ومن خارج القوس بنقطتين.</p>
 <p>وتُحتسب الرمية الحرة بنقطة واحدة.</p>
 <p>تنتهي المباراة أيضاً قبل انتهاء الوقت إذا وصل أحد الفريقين إلى 21 نقطة خلال وقت اللعب الأصلي.</p></section>
-  <section class="section"><h3 class="sec"><span class="num">٢.٧</span><span>قواعد الوقت</span></h3><p>تحدّد قواعد الوقت في كرة السلة إيقاع اللعب، وتمنع فريقاً من الاحتفاظ بالكرة دون محاولة التسجيل.</p>
+  <section class="section" id="s-2-7"><h3 class="sec"><span class="num">٢.٧</span><span>قواعد الوقت</span></h3><p>تحدّد قواعد الوقت في كرة السلة إيقاع اللعب، وتمنع فريقاً من الاحتفاظ بالكرة دون محاولة التسجيل.</p>
 <ul class="list"><li><b>٢٤ ثانية:</b> أقصى مدة لامتلاك الكرة قبل محاولة التصويب على سلة المنافس.</li><li><b>٨ ثوانٍ:</b> المدة المسموحة لنقل الكرة من منطقتكِ الخلفية إلى نصف ملعب المنافس.</li><li><b>٣ ثوانٍ:</b> أقصى مدة تبقى فيها لاعبة مهاجمة داخل المنطقة المحظورة تحت سلة المنافس أثناء امتلاك فريقها الكرة.</li></ul>
 <p>وإذا تجاوز الفريق إحدى هذه المدد تُحتسب مخالفة، وتنتقل الكرة إلى الفريق الآخر.</p>
-<p>ومن المخالفات المرتبطة بالوقت أيضاً <b>إعادة الكرة إلى الخلف</b>: بعد أن تعبر الكرة خط المنتصف وتسيطر عليها لاعبة في نصف ملعب المنافس، لا يجوز إعادتها إلى نصف ملعبكِ.</p></section><section class="section"><h3 class="sec"><span class="num">٢.٨</span><span>الأخطاء والإقصاء والوقت الإضافي</span></h3><p>يحدث الخطأ الشخصي عند الاحتكاك البدني غير القانوني، مثل الدفع أو المسك أو العرقلة. وإذا وقع الخطأ على لاعبة أثناء التصويب، فقد تُمنح لها رميات حرة.</p>
+<p>ومن المخالفات المرتبطة بالوقت أيضاً <b>إعادة الكرة إلى الخلف</b>: بعد أن تعبر الكرة خط المنتصف وتسيطر عليها لاعبة في نصف ملعب المنافس، لا يجوز إعادتها إلى نصف ملعبكِ.</p></section><section class="section" id="s-2-8"><h3 class="sec"><span class="num">٢.٨</span><span>الأخطاء والإقصاء والوقت الإضافي</span></h3><p>يحدث الخطأ الشخصي عند الاحتكاك البدني غير القانوني، مثل الدفع أو المسك أو العرقلة. وإذا وقع الخطأ على لاعبة أثناء التصويب، فقد تُمنح لها رميات حرة.</p>
 <p>في نظام الاتحاد الدولي لكرة السلة (FIBA)، تُستبعد اللاعبة من المباراة إذا ارتكبت خمسة أخطاء شخصية، فلا تعود إلى الملعب في تلك المباراة.</p>
 <p>وتضم قائمة الفريق في المباراة اثنتي عشرة لاعبة كحد أقصى، وتلعب خمس منهنّ داخل الملعب في الوقت نفسه.</p>
-<p>وإذا انتهى الوقت الأصلي بالتعادل، يُلعب وقت إضافي مدته خمس دقائق. وإذا استمر التعادل يُعاد الوقت الإضافي حتى يُحسم الفائز.</p></section><section class="section"><h3 class="sec"><span class="num">٢.٩</span><span>مقارنة مع الدوري الأمريكي</span></h3><p>القواعد واحدة في معظم أنحاء العالم، لكن لكل مسابقة تفاصيلها. هذا جدول سريع يوضّح الفرق بين نظام الاتحاد الدولي لكرة السلة (FIBA) ونظام الدوري الأمريكي للمحترفين (NBA).</p>
+<p>وإذا انتهى الوقت الأصلي بالتعادل، يُلعب وقت إضافي مدته خمس دقائق. وإذا استمر التعادل يُعاد الوقت الإضافي حتى يُحسم الفائز.</p></section><section class="section" id="s-2-9"><h3 class="sec"><span class="num">٢.٩</span><span>مقارنة مع الدوري الأمريكي</span></h3><p>القواعد واحدة في معظم أنحاء العالم، لكن لكل مسابقة تفاصيلها. هذا جدول سريع يوضّح الفرق بين نظام الاتحاد الدولي لكرة السلة (FIBA) ونظام الدوري الأمريكي للمحترفين (NBA).</p>
 <div class="tblwrap"><table class="tbl"><thead><tr><th>القاعدة</th><th>الاتحاد الدولي (FIBA)</th><th>الدوري الأمريكي (NBA)</th></tr></thead><tbody><tr><td>مدة المباراة</td><td>4 فترات × 10 دقائق</td><td>4 فترات × 12 دقيقة</td></tr><tr><td>أبعاد الملعب</td><td>28 × 15 م</td><td>نحو 28.65 × 15.24 م</td></tr><tr><td>خط الثلاث نقاط</td><td>6.75 م (في الأركان نحو 6.60 م)</td><td>7.24 م (في الأركان نحو 6.70 م)</td></tr><tr><td>قاعدة الثلاث ثوانٍ الدفاعية</td><td>غير موجودة</td><td>موجودة</td></tr></tbody></table></div>
 <p>القاعدة الدفاعية في الدوري الأمريكي تعني أن المدافعة لا يجوز أن تبقى داخل المنطقة المحظورة أكثر من ثلاث ثوانٍ، إلا إذا كانت تراقب لاعبة قريبة منها.</p></section><div class="quiz"><div class="quiz-head"><h4>اختبري معلوماتك</h4><span class="cnt">٩ أسئلة</span></div><div class="q" data-ans='[1]' data-multi="0"><p class="qtext">١. كم عدد اللاعبات من كل فريق داخل الملعب في كرة السلة التقليدية؟</p><div class="opts"><button class="opt" type="button" data-i="0"><span class="k">أ</span><span class="t">ثلاث لاعبات</span></button><button class="opt" type="button" data-i="1"><span class="k">ب</span><span class="t">خمس لاعبات</span></button><button class="opt" type="button" data-i="2"><span class="k">ج</span><span class="t">سبع لاعبات</span></button></div><p class="fb"></p></div><div class="q" data-ans='[0]' data-multi="0"><p class="qtext">٢. كم نقطة تُحتسب للرمية الحرة الناجحة؟</p><div class="opts"><button class="opt" type="button" data-i="0"><span class="k">أ</span><span class="t">نقطة واحدة</span></button><button class="opt" type="button" data-i="1"><span class="k">ب</span><span class="t">نقطتان</span></button><button class="opt" type="button" data-i="2"><span class="k">ج</span><span class="t">ثلاث نقاط</span></button></div><p class="fb"></p></div><div class="q" data-ans='[1]' data-multi="0"><p class="qtext">٣. هل يمكنكِ البدء بالمحاورة مرة أخرى بعد التوقف والإمساك بالكرة؟</p><div class="opts"><button class="opt" type="button" data-i="0"><span class="k">أ</span><span class="t">نعم</span></button><button class="opt" type="button" data-i="1"><span class="k">ب</span><span class="t">لا</span></button></div><p class="fb"></p></div><div class="q" data-ans='[0]' data-multi="0"><p class="qtext">٤. كم عدد السلال المستخدمة في كرة السلة 3 ضد 3؟</p><div class="opts"><button class="opt" type="button" data-i="0"><span class="k">أ</span><span class="t">سلة واحدة</span></button><button class="opt" type="button" data-i="1"><span class="k">ب</span><span class="t">سلتان</span></button></div><p class="fb"></p></div><div class="q" data-ans='[0]' data-multi="0"><p class="qtext">٥. كم ثانية يحق للفريق أن يحتفظ بالكرة قبل محاولة التصويب على السلة؟</p><div class="opts"><button class="opt" type="button" data-i="0"><span class="k">أ</span><span class="t">٢٤ ثانية</span></button><button class="opt" type="button" data-i="1"><span class="k">ب</span><span class="t">١٤ ثانية</span></button><button class="opt" type="button" data-i="2"><span class="k">ج</span><span class="t">٦٠ ثانية</span></button></div><p class="fb"></p></div><div class="q" data-ans='[0]' data-multi="0"><p class="qtext">٦. ما أقصى مدة تبقى فيها اللاعبة المهاجمة داخل المنطقة المحظورة تحت سلة المنافس؟</p><div class="opts"><button class="opt" type="button" data-i="0"><span class="k">أ</span><span class="t">٣ ثوانٍ</span></button><button class="opt" type="button" data-i="1"><span class="k">ب</span><span class="t">٥ ثوانٍ</span></button><button class="opt" type="button" data-i="2"><span class="k">ج</span><span class="t">١٠ ثوانٍ</span></button></div><p class="fb"></p></div><div class="q" data-ans='[1]' data-multi="0"><p class="qtext">٧. كم عدد الأخطاء الشخصية التي تُستبعد بها اللاعبة في نظام الاتحاد الدولي؟</p><div class="opts"><button class="opt" type="button" data-i="0"><span class="k">أ</span><span class="t">ثلاثة أخطاء</span></button><button class="opt" type="button" data-i="1"><span class="k">ب</span><span class="t">خمسة أخطاء</span></button><button class="opt" type="button" data-i="2"><span class="k">ج</span><span class="t">سبعة أخطاء</span></button></div><p class="fb"></p></div><div class="q" data-ans='[1]' data-multi="0"><p class="qtext">٨. كم مدة الوقت الإضافي في كرة السلة؟</p><div class="opts"><button class="opt" type="button" data-i="0"><span class="k">أ</span><span class="t">٣ دقائق</span></button><button class="opt" type="button" data-i="1"><span class="k">ب</span><span class="t">٥ دقائق</span></button><button class="opt" type="button" data-i="2"><span class="k">ج</span><span class="t">١٠ دقائق</span></button></div><p class="fb"></p></div><div class="q" data-ans='[1]' data-multi="0"><p class="qtext">٩. أي نظام يلعب أربع فترات مدة كل منها ١٢ دقيقة؟</p><div class="opts"><button class="opt" type="button" data-i="0"><span class="k">أ</span><span class="t">الاتحاد الدولي (FIBA)</span></button><button class="opt" type="button" data-i="1"><span class="k">ب</span><span class="t">الدوري الأمريكي (NBA)</span></button></div><p class="fb"></p></div><div class="score"><span class="val"></span><span class="bar"><i></i></span><button class="reset" type="button">إعادة</button></div></div>
 </article>
@@ -91,21 +92,21 @@
     <div>
       <h2>القدرات البدنية العامة</h2>
       <p class="standfirst">كل حركة تقومين بها تبني قدرة تعمل لصالحكِ داخل الملعب.</p>
-      <ul class="chips"><li><b>٣.١</b>القوة</li><li><b>٣.٢</b>السرعة</li><li><b>٣.٣</b>التحمل</li><li><b>٣.٤</b>المرونة والحركية</li><li><b>٣.٥</b>التوافق الحركي</li><li><b>٣.٦</b>التوازن</li><li><b>٣.٧</b>سرعة الاستجابة</li><li><b>٣.٨</b>المهارات الحركية الأساسية</li><li><b>٣.٩</b>النشاط البدني الصحي والآمن</li></ul>
+      <ul class="chips"><li><a href="#s-3-1"><b>٣.١</b>القوة</a></li><li><a href="#s-3-2"><b>٣.٢</b>السرعة</a></li><li><a href="#s-3-3"><b>٣.٣</b>التحمل</a></li><li><a href="#s-3-4"><b>٣.٤</b>المرونة والحركية</a></li><li><a href="#s-3-5"><b>٣.٥</b>التوافق الحركي</a></li><li><a href="#s-3-6"><b>٣.٦</b>التوازن</a></li><li><a href="#s-3-7"><b>٣.٧</b>سرعة الاستجابة</a></li><li><a href="#s-3-8"><b>٣.٨</b>المهارات الحركية الأساسية</a></li><li><a href="#s-3-9"><b>٣.٩</b>النشاط البدني الصحي والآمن</a></li></ul>
     </div>
   </div>
   
   <div class="chapter-body"><p>في كل مرة تتحركين فيها، تطوّرين قدرات بدنية تساعدكِ في كرة السلة والرياضات الأخرى والحياة اليومية.</p>
 <p>لا تحتاجين إلى أن تكوني قوية أو سريعة أو طويلة القامة حتى تبدئي بممارسة كرة السلة.</p>
 <p>يمكن تطوير هذه القدرات من خلال الحركة المنتظمة والتدريب واللعب.</p></div>
-  <section class="section"><h3 class="sec"><span class="num">٣.١</span><span>القوة</span></h3><p>تساعدكِ القوة على تحريك جسمكِ ودعمه.</p>
-<p>تستخدمين القوة عند القفز والرمي والجري والنهوض من الأرض.</p></section><section class="section"><h3 class="sec"><span class="num">٣.٢</span><span>السرعة</span></h3><p>السرعة هي القدرة على التحرك بسرعة.</p>
-<p>تساعدكِ على الوصول إلى الكرة، والجري نحو مساحة خالية، والتحرك بسرعة أثناء المباراة.</p></section><section class="section"><h3 class="sec"><span class="num">٣.٣</span><span>التحمل</span></h3><p>يساعدكِ التحمل على الاستمرار في النشاط البدني لفترة أطول دون الشعور بالتعب بسرعة.</p>
-<p>يمكن أن يساعدكِ اللعب والمشي وركوب الدراجة والجري على تطوير قدرتكِ على التحمل.</p></section><section class="section"><h3 class="sec"><span class="num">٣.٤</span><span>المرونة والحركية</span></h3><p>تساعدكِ المرونة والحركية على تحريك جسمكِ بسهولة وراحة في أوضاع مختلفة.</p>
-<p>كما تساعدانكِ على الوصول والانحناء والدوران والتحرك بحرية.</p></section><section class="section"><h3 class="sec"><span class="num">٣.٥</span><span>التوافق الحركي</span></h3><p>التوافق الحركي هو القدرة على جعل أجزاء الجسم المختلفة تعمل معاً.</p>
-<p>على سبيل المثال، يتطلب تنطيط الكرة أثناء المشي توافقاً بين اليدين والعينين والقدمين.</p></section><section class="section"><h3 class="sec"><span class="num">٣.٦</span><span>التوازن</span></h3><p>يساعدكِ التوازن على الحفاظ على ثبات جسمكِ أثناء الوقوف أو الحركة.</p>
-<p>تحتاجين إلى التوازن عند القفز والهبوط وتغيير الاتجاه ورمي الكرة.</p></section><section class="section"><h3 class="sec"><span class="num">٣.٧</span><span>سرعة الاستجابة</span></h3><p>سرعة الاستجابة هي القدرة على التفاعل مع ما يحدث حولكِ.</p>
-<p>على سبيل المثال، تستجيبين عندما تمرر لكِ صديقتكِ الكرة أو عندما تعطي المدربة إشارة معينة.</p></section><section class="section"><h3 class="sec"><span class="num">٣.٨</span><span>المهارات الحركية الأساسية</span></h3><h4 class="sub">هناك العديد من الطرق المختلفة لتحريك جسمكِ:</h4>
+  <section class="section" id="s-3-1"><h3 class="sec"><span class="num">٣.١</span><span>القوة</span></h3><p>تساعدكِ القوة على تحريك جسمكِ ودعمه.</p>
+<p>تستخدمين القوة عند القفز والرمي والجري والنهوض من الأرض.</p></section><section class="section" id="s-3-2"><h3 class="sec"><span class="num">٣.٢</span><span>السرعة</span></h3><p>السرعة هي القدرة على التحرك بسرعة.</p>
+<p>تساعدكِ على الوصول إلى الكرة، والجري نحو مساحة خالية، والتحرك بسرعة أثناء المباراة.</p></section><section class="section" id="s-3-3"><h3 class="sec"><span class="num">٣.٣</span><span>التحمل</span></h3><p>يساعدكِ التحمل على الاستمرار في النشاط البدني لفترة أطول دون الشعور بالتعب بسرعة.</p>
+<p>يمكن أن يساعدكِ اللعب والمشي وركوب الدراجة والجري على تطوير قدرتكِ على التحمل.</p></section><section class="section" id="s-3-4"><h3 class="sec"><span class="num">٣.٤</span><span>المرونة والحركية</span></h3><p>تساعدكِ المرونة والحركية على تحريك جسمكِ بسهولة وراحة في أوضاع مختلفة.</p>
+<p>كما تساعدانكِ على الوصول والانحناء والدوران والتحرك بحرية.</p></section><section class="section" id="s-3-5"><h3 class="sec"><span class="num">٣.٥</span><span>التوافق الحركي</span></h3><p>التوافق الحركي هو القدرة على جعل أجزاء الجسم المختلفة تعمل معاً.</p>
+<p>على سبيل المثال، يتطلب تنطيط الكرة أثناء المشي توافقاً بين اليدين والعينين والقدمين.</p></section><section class="section" id="s-3-6"><h3 class="sec"><span class="num">٣.٦</span><span>التوازن</span></h3><p>يساعدكِ التوازن على الحفاظ على ثبات جسمكِ أثناء الوقوف أو الحركة.</p>
+<p>تحتاجين إلى التوازن عند القفز والهبوط وتغيير الاتجاه ورمي الكرة.</p></section><section class="section" id="s-3-7"><h3 class="sec"><span class="num">٣.٧</span><span>سرعة الاستجابة</span></h3><p>سرعة الاستجابة هي القدرة على التفاعل مع ما يحدث حولكِ.</p>
+<p>على سبيل المثال، تستجيبين عندما تمرر لكِ صديقتكِ الكرة أو عندما تعطي المدربة إشارة معينة.</p></section><section class="section" id="s-3-8"><h3 class="sec"><span class="num">٣.٨</span><span>المهارات الحركية الأساسية</span></h3><h4 class="sub">هناك العديد من الطرق المختلفة لتحريك جسمكِ:</h4>
 <p>المشي والجري.</p>
 <p>القفز والهبوط.</p>
 <p>الحجل والوثب.</p>
@@ -113,7 +114,7 @@
 <p>التوازن.</p>
 <p>الرمي والتقاط الكرة.</p>
 <p>دحرجة الكرة وتنطيطها.</p>
-<p>يساعدكِ اكتشاف الحركات المختلفة على زيادة ثقتكِ بنفسكِ والشعور بالراحة أثناء ممارسة النشاط البدني.</p></section><section class="section"><h3 class="sec"><span class="num">٣.٩</span><span>النشاط البدني الصحي والآمن</span></h3><p>يساعد النشاط البدني المنتظم على تحسين صحتكِ ولياقتكِ وشعوركِ بالراحة.</p>
+<p>يساعدكِ اكتشاف الحركات المختلفة على زيادة ثقتكِ بنفسكِ والشعور بالراحة أثناء ممارسة النشاط البدني.</p></section><section class="section" id="s-3-9"><h3 class="sec"><span class="num">٣.٩</span><span>النشاط البدني الصحي والآمن</span></h3><p>يساعد النشاط البدني المنتظم على تحسين صحتكِ ولياقتكِ وشعوركِ بالراحة.</p>
 <p>تذكّري دائماً أن تبدئي بالإحماء تدريجياً، وتشربي كمية كافية من الماء، وتأخذي فترات راحة عند الحاجة، وتمنحي جسمكِ وقتاً للتعافي.</p>
 <p>في دولة الإمارات العربية المتحدة، قد ترتفع درجات الحرارة بشكل كبير.</p>
 <p>اختاري مكاناً داخلياً مناسباً أو وقتاً تكون فيه درجات الحرارة أقل عند ممارسة الأنشطة في الهواء الطلق.</p></section>
@@ -125,26 +126,26 @@
     <div>
       <h2>القدرات البدنية الخاصة</h2>
       <p class="standfirst">ما تحتاجه اللعبة تحديداً: تسارع، وتوقف، وقفزة في اللحظة المناسبة.</p>
-      <ul class="chips"><li><b>٤.١</b>التسارع</li><li><b>٤.٢</b>التباطؤ</li><li><b>٤.٣</b>تغيير الاتجاه والرشاقة</li><li><b>٤.٤</b>القفز والهبوط</li><li><b>٤.٥</b>التوازن الديناميكي</li><li><b>٤.٦</b>التوافق بين العين واليد</li><li><b>٤.٧</b>سرعة الاستجابة والإدراك المكاني</li><li><b>٤.٨</b>التحمل الخاص بكرة السلة</li></ul>
+      <ul class="chips"><li><a href="#s-4-1"><b>٤.١</b>التسارع</a></li><li><a href="#s-4-2"><b>٤.٢</b>التباطؤ</a></li><li><a href="#s-4-3"><b>٤.٣</b>تغيير الاتجاه والرشاقة</a></li><li><a href="#s-4-4"><b>٤.٤</b>القفز والهبوط</a></li><li><a href="#s-4-5"><b>٤.٥</b>التوازن الديناميكي</a></li><li><a href="#s-4-6"><b>٤.٦</b>التوافق بين العين واليد</a></li><li><a href="#s-4-7"><b>٤.٧</b>سرعة الاستجابة والإدراك المكاني</a></li><li><a href="#s-4-8"><b>٤.٨</b>التحمل الخاص بكرة السلة</a></li></ul>
     </div>
   </div>
   
   <div class="chapter-body"><p>تستخدم كرة السلة قدراتكِ البدنية العامة بطرق خاصة.</p>
 <p>أثناء مباراة كرة السلة، تحتاجين غالباً إلى التحرك والملاحظة والاستجابة والتحكم بالكرة في الوقت نفسه.</p></div>
-  <section class="section"><h3 class="sec"><span class="num">٤.١</span><span>التسارع</span></h3><p>التسارع يعني زيادة سرعتكِ.</p>
-<p>في كرة السلة، تستخدمين التسارع عندما تبدئين بالجري نحو مساحة خالية أو تتحركين بسرعة نحو السلة.</p></section><section class="section"><h3 class="sec"><span class="num">٤.٢</span><span>التباطؤ</span></h3><p>التباطؤ يعني تقليل سرعتكِ.</p>
-<p>تساعدكِ القدرة على التباطؤ والتوقف بطريقة متحكم بها على الحفاظ على توازنكِ والاستعداد للحركة التالية.</p></section><section class="section"><h3 class="sec"><span class="num">٤.٣</span><span>تغيير الاتجاه والرشاقة</span></h3><p>نادراً ما تتحرك لاعبات كرة السلة في اتجاه واحد فقط.</p>
+  <section class="section" id="s-4-1"><h3 class="sec"><span class="num">٤.١</span><span>التسارع</span></h3><p>التسارع يعني زيادة سرعتكِ.</p>
+<p>في كرة السلة، تستخدمين التسارع عندما تبدئين بالجري نحو مساحة خالية أو تتحركين بسرعة نحو السلة.</p></section><section class="section" id="s-4-2"><h3 class="sec"><span class="num">٤.٢</span><span>التباطؤ</span></h3><p>التباطؤ يعني تقليل سرعتكِ.</p>
+<p>تساعدكِ القدرة على التباطؤ والتوقف بطريقة متحكم بها على الحفاظ على توازنكِ والاستعداد للحركة التالية.</p></section><section class="section" id="s-4-3"><h3 class="sec"><span class="num">٤.٣</span><span>تغيير الاتجاه والرشاقة</span></h3><p>نادراً ما تتحرك لاعبات كرة السلة في اتجاه واحد فقط.</p>
 <p>تحتاجين إلى التحرك للأمام والخلف وإلى الجانبين، وأحياناً تغيير اتجاهكِ بسرعة.</p>
-<p>تساعدكِ الرشاقة على الاستجابة للمواقف المتغيرة أثناء المباراة.</p></section><section class="section"><h3 class="sec"><span class="num">٤.٤</span><span>القفز والهبوط</span></h3><p>يساعدكِ القفز على الوصول إلى الكرة والتصويب والتقاط الكرات المرتدة.</p>
-<p>وتعلّم الهبوط بطريقة آمنة ومتوازنة لا يقل أهمية عن القفز نفسه.</p></section><section class="section"><h3 class="sec"><span class="num">٤.٥</span><span>التوازن الديناميكي</span></h3><p>التوازن الديناميكي يعني الحفاظ على توازن جسمكِ أثناء الحركة.</p>
-<p>تستخدمينه عند المحاورة والتوقف والدوران والتصويب.</p></section><section class="section"><h3 class="sec"><span class="num">٤.٦</span><span>التوافق بين العين واليد</span></h3><p>يساعد التوافق بين العين واليد على عمل العينين واليدين معاً.</p>
+<p>تساعدكِ الرشاقة على الاستجابة للمواقف المتغيرة أثناء المباراة.</p></section><section class="section" id="s-4-4"><h3 class="sec"><span class="num">٤.٤</span><span>القفز والهبوط</span></h3><p>يساعدكِ القفز على الوصول إلى الكرة والتصويب والتقاط الكرات المرتدة.</p>
+<p>وتعلّم الهبوط بطريقة آمنة ومتوازنة لا يقل أهمية عن القفز نفسه.</p></section><section class="section" id="s-4-5"><h3 class="sec"><span class="num">٤.٥</span><span>التوازن الديناميكي</span></h3><p>التوازن الديناميكي يعني الحفاظ على توازن جسمكِ أثناء الحركة.</p>
+<p>تستخدمينه عند المحاورة والتوقف والدوران والتصويب.</p></section><section class="section" id="s-4-6"><h3 class="sec"><span class="num">٤.٦</span><span>التوافق بين العين واليد</span></h3><p>يساعد التوافق بين العين واليد على عمل العينين واليدين معاً.</p>
 <h4 class="sub">وهو مهم بشكل خاص عند:</h4>
 <p>المحاورة.</p>
 <p>التقاط كرة السلة.</p>
 <p>تمرير الكرة إلى زميلة.</p>
-<p>التصويب نحو السلة.</p></section><section class="section"><h3 class="sec"><span class="num">٤.٧</span><span>سرعة الاستجابة والإدراك المكاني</span></h3><p>تتغير المواقف باستمرار في كرة السلة.</p>
+<p>التصويب نحو السلة.</p></section><section class="section" id="s-4-7"><h3 class="sec"><span class="num">٤.٧</span><span>سرعة الاستجابة والإدراك المكاني</span></h3><p>تتغير المواقف باستمرار في كرة السلة.</p>
 <p>تحتاجين إلى ملاحظة مكان الكرة، ومكان زميلاتكِ، ومكان اللاعبات المنافسات، والمساحات الخالية.</p>
-<p>يساعدكِ الانتباه إلى ما يحدث حولكِ على اتخاذ قرارات أفضل.</p></section><section class="section"><h3 class="sec"><span class="num">٤.٨</span><span>التحمل الخاص بكرة السلة</span></h3><p>تتضمن كرة السلة العديد من فترات النشاط القصيرة.</p>
+<p>يساعدكِ الانتباه إلى ما يحدث حولكِ على اتخاذ قرارات أفضل.</p></section><section class="section" id="s-4-8"><h3 class="sec"><span class="num">٤.٨</span><span>التحمل الخاص بكرة السلة</span></h3><p>تتضمن كرة السلة العديد من فترات النشاط القصيرة.</p>
 <p>قد تحتاجين إلى الجري بسرعة، ثم التوقف، ثم القفز، ثم تغيير الاتجاه والتحرك مرة أخرى.</p>
 <p>يساعدكِ التحمل الخاص بكرة السلة على تكرار هذه الأنشطة طوال المباراة.</p>
 <div class="note"><span class="lbl">جرّبي بنفسكِ</span><p>جرّبي بنفسكِ!</p></div>
@@ -159,16 +160,16 @@
     <div>
       <h2>الأدوات والمعدات</h2>
       <p class="standfirst">كرة وسلة تكفيان للبدء، لكن لكل منهما مقاس.</p>
-      <ul class="chips"><li><b>٥.١</b>كرة السلة</li><li><b>٥.٢</b>السلة</li></ul>
+      <ul class="chips"><li><a href="#s-5-1"><b>٥.١</b>كرة السلة</a></li><li><a href="#s-5-2"><b>٥.٢</b>السلة</a></li></ul>
     </div>
   </div>
   
   <div class="chapter-body"><p>تحتاجين إلى شيئين أساسيين فقط للبدء بممارسة كرة السلة: كرة وسلة.</p></div>
-  <section class="section"><h3 class="sec"><span class="num">٥.١</span><span>كرة السلة</span></h3><p>تتوفر كرات السلة بأحجام مختلفة.</p>
+  <section class="section" id="s-5-1"><h3 class="sec"><span class="num">٥.١</span><span>كرة السلة</span></h3><p>تتوفر كرات السلة بأحجام مختلفة.</p>
 <p>الحجم رقم 6 هو الحجم الرسمي المستخدم في كرة السلة للسيدات.</p>
 <p>قد تجد الفتيات الأصغر سناً والمبتدئات أن التحكم بكرة أصغر أو أخف وزناً أسهل.</p>
 <p>اختاري كرة تشعرين بالراحة عند الإمساك بها وتساعدكِ على الاستمتاع بالمحاورة والتمرير والتصويب.</p>
-<figure class="fig"><img src="img/bb-balls.svg" alt="أحجام كرات السلة: الحجم ٦ هو الرسمي في مباريات السيدات." loading="lazy"><figcaption>أحجام كرات السلة: الحجم ٦ هو الرسمي في مباريات السيدات.</figcaption></figure></section><section class="section"><h3 class="sec"><span class="num">٥.٢</span><span>السلة</span></h3><p>تتكوّن سلة كرة السلة من حلقة وشبكة مثبتتين على لوحة خلفية.</p>
+<figure class="fig"><img src="img/bb-balls.svg" alt="أحجام كرات السلة: الحجم ٦ هو الرسمي في مباريات السيدات." loading="lazy"><figcaption>أحجام كرات السلة: الحجم ٦ هو الرسمي في مباريات السيدات.</figcaption></figure></section><section class="section" id="s-5-2"><h3 class="sec"><span class="num">٥.٢</span><span>السلة</span></h3><p>تتكوّن سلة كرة السلة من حلقة وشبكة مثبتتين على لوحة خلفية.</p>
 <p>يبلغ الارتفاع الرسمي لحلقة كرة السلة 3.05 أمتار.</p>
 <p>يمكن أن تساعد السلال المنخفضة اللاعبات الأصغر سناً والمبتدئات على تحقيق النجاح والاستمتاع بالتصويب.</p>
 <p>لا تحتاجين إلى ملعب كامل للتدريب. كرة واحدة وسلة واحدة تكفيان لاكتشاف العديد من أنشطة كرة السلة.</p>
@@ -181,16 +182,16 @@
     <div>
       <h2>الملابس الرياضية المناسبة</h2>
       <p class="standfirst">ملابس تسمح بالحركة، وتحفظ السلامة.</p>
-      <ul class="chips"><li><b>٦.١</b>الأحذية الرياضية</li><li><b>٦.٢</b>الملابس الرياضية</li><li><b>٦.٣</b>السلامة</li><li><b>٦.٤</b>الراحة والنظافة الشخصية</li></ul>
+      <ul class="chips"><li><a href="#s-6-1"><b>٦.١</b>الأحذية الرياضية</a></li><li><a href="#s-6-2"><b>٦.٢</b>الملابس الرياضية</a></li><li><a href="#s-6-3"><b>٦.٣</b>السلامة</a></li><li><a href="#s-6-4"><b>٦.٤</b>الراحة والنظافة الشخصية</a></li></ul>
     </div>
   </div>
   
   <div class="chapter-body"><p>يساعدكِ اختيار الملابس الرياضية المناسبة على التحرك بحرية وأمان وراحة.</p></div>
-  <section class="section"><h3 class="sec"><span class="num">٦.١</span><span>الأحذية الرياضية</span></h3><p>ارتدي أحذية رياضية مريحة ومناسبة لحجم قدميكِ وتوفر ثباتاً جيداً على أرضية الملعب.</p>
-<p>تأكدي من ربط أربطة الحذاء جيداً قبل البدء باللعب.</p></section><section class="section"><h3 class="sec"><span class="num">٦.٢</span><span>الملابس الرياضية</span></h3><p>اختاري ملابس تسمح لكِ بالتحرك بحرية.</p>
+  <section class="section" id="s-6-1"><h3 class="sec"><span class="num">٦.١</span><span>الأحذية الرياضية</span></h3><p>ارتدي أحذية رياضية مريحة ومناسبة لحجم قدميكِ وتوفر ثباتاً جيداً على أرضية الملعب.</p>
+<p>تأكدي من ربط أربطة الحذاء جيداً قبل البدء باللعب.</p></section><section class="section" id="s-6-2"><h3 class="sec"><span class="num">٦.٢</span><span>الملابس الرياضية</span></h3><p>اختاري ملابس تسمح لكِ بالتحرك بحرية.</p>
 <p>تشمل الخيارات المناسبة القمصان الرياضية، والسراويل الرياضية الطويلة والقصيرة، والقمصان ذات الأكمام الطويلة، والملابس التي تسمح بتهوية الجسم.</p>
-<p>ويُعد الحجاب الرياضي المثبت جيداً خياراً مناسباً للفتيات اللواتي يخترن ارتداءه.</p></section><section class="section"><h3 class="sec"><span class="num">٦.٣</span><span>السلامة</span></h3><p>قبل ممارسة كرة السلة، تذكّري ربط الشعر الطويل وإزالة المجوهرات وتجنب الإكسسوارات التي قد تسبب الإصابات.</p>
-<p>اتبعي تعليمات السلامة الخاصة بمدرستكِ أو ناديكِ الرياضي.</p></section><section class="section"><h3 class="sec"><span class="num">٦.٤</span><span>الراحة والنظافة الشخصية</span></h3><p>اختاري الملابس المناسبة لدرجة الحرارة.</p>
+<p>ويُعد الحجاب الرياضي المثبت جيداً خياراً مناسباً للفتيات اللواتي يخترن ارتداءه.</p></section><section class="section" id="s-6-3"><h3 class="sec"><span class="num">٦.٣</span><span>السلامة</span></h3><p>قبل ممارسة كرة السلة، تذكّري ربط الشعر الطويل وإزالة المجوهرات وتجنب الإكسسوارات التي قد تسبب الإصابات.</p>
+<p>اتبعي تعليمات السلامة الخاصة بمدرستكِ أو ناديكِ الرياضي.</p></section><section class="section" id="s-6-4"><h3 class="sec"><span class="num">٦.٤</span><span>الراحة والنظافة الشخصية</span></h3><p>اختاري الملابس المناسبة لدرجة الحرارة.</p>
 <p>اشربي الماء بانتظام وبدّلي الملابس الرياضية المبللة بالعرق بعد الانتهاء من النشاط البدني.</p></section>
   <div class="quiz"><div class="quiz-head"><h4>اختبري معلوماتك</h4><span class="cnt">٦ أسئلة</span></div><div class="q" data-ans='[0]' data-multi="0"><p class="qtext">١. ما الأحذية المناسبة لممارسة كرة السلة؟</p><div class="opts"><button class="opt" type="button" data-i="0"><span class="k">أ</span><span class="t">أحذية رياضية توفر ثباتاً جيداً</span></button><button class="opt" type="button" data-i="1"><span class="k">ب</span><span class="t">صنادل غير ثابتة</span></button></div><p class="fb"></p></div><div class="q" data-ans='[0]' data-multi="0"><p class="qtext">٢. هل يمكنكِ ممارسة كرة السلة أثناء ارتداء حجاب رياضي مناسب؟</p><div class="opts"><button class="opt" type="button" data-i="0"><span class="k">أ</span><span class="t">نعم</span></button><button class="opt" type="button" data-i="1"><span class="k">ب</span><span class="t">لا</span></button></div><p class="fb"></p></div><div class="q" data-ans='[0]' data-multi="0"><p class="qtext">٣. ماذا يجب أن تفعلي بالمجوهرات قبل ممارسة كرة السلة؟</p><div class="opts"><button class="opt" type="button" data-i="0"><span class="k">أ</span><span class="t">إزالتها</span></button><button class="opt" type="button" data-i="1"><span class="k">ب</span><span class="t">ارتداء المزيد منها</span></button></div><p class="fb"></p></div><div class="q" data-ans='[0]' data-multi="0"><p class="qtext">٤. قبل البدء باللعب يجب التأكد من:</p><div class="opts"><button class="opt" type="button" data-i="0"><span class="k">أ</span><span class="t">ربط أربطة الحذاء جيداً</span></button><button class="opt" type="button" data-i="1"><span class="k">ب</span><span class="t">خلع الحذاء</span></button><button class="opt" type="button" data-i="2"><span class="k">ج</span><span class="t">ارتداء ساعة يد</span></button></div><p class="fb"></p></div><div class="q" data-ans='[1]' data-multi="0"><p class="qtext">٥. ما الذي يُنصح بإزالته قبل ممارسة كرة السلة؟</p><div class="opts"><button class="opt" type="button" data-i="0"><span class="k">أ</span><span class="t">الحجاب الرياضي</span></button><button class="opt" type="button" data-i="1"><span class="k">ب</span><span class="t">المجوهرات والإكسسوارات التي قد تسبب الإصابة</span></button><button class="opt" type="button" data-i="2"><span class="k">ج</span><span class="t">الجوارب</span></button></div><p class="fb"></p></div><div class="q" data-ans='[2]' data-multi="0"><p class="qtext">٦. ماذا نفعل بالملابس المبللة بالعرق بعد النشاط؟</p><div class="opts"><button class="opt" type="button" data-i="0"><span class="k">أ</span><span class="t">نُبقيها حتى نعود للمنزل</span></button><button class="opt" type="button" data-i="1"><span class="k">ب</span><span class="t">نضعها في الحقيبة</span></button><button class="opt" type="button" data-i="2"><span class="k">ج</span><span class="t">نبدّلها بعد الانتهاء من النشاط</span></button></div><p class="fb"></p></div><div class="score"><span class="val"></span><span class="bar"><i></i></span><button class="reset" type="button">إعادة</button></div></div>
 </article>
@@ -200,7 +201,7 @@
     <div>
       <h2>الألعاب الصغيرة والأنشطة الحركية</h2>
       <p class="standfirst">قبل المهارة تأتي الحركة، وقبل الحركة تأتي المتعة.</p>
-      <ul class="chips"><li><b>٧.١</b>ألعاب الحركة الأساسية</li><li><b>٧.٢</b>الألعاب والتحديات الفردية</li><li><b>٧.٣</b>ألعاب مع شريكة</li><li><b>٧.٤</b>ألعاب التعاون والعمل الجماعي</li><li><b>٧.٥</b>ألعاب كرة السلة المصغّرة</li><li><b>٧.٦</b>تذكّري هذه المبادئ الخمسة</li></ul>
+      <ul class="chips"><li><a href="#s-7-1"><b>٧.١</b>ألعاب الحركة الأساسية</a></li><li><a href="#s-7-2"><b>٧.٢</b>الألعاب والتحديات الفردية</a></li><li><a href="#s-7-3"><b>٧.٣</b>ألعاب مع شريكة</a></li><li><a href="#s-7-4"><b>٧.٤</b>ألعاب التعاون والعمل الجماعي</a></li><li><a href="#s-7-5"><b>٧.٥</b>ألعاب كرة السلة المصغّرة</a></li><li><a href="#s-7-6"><b>٧.٦</b>تذكّري هذه المبادئ الخمسة</a></li></ul>
     </div>
   </div>
   
@@ -216,7 +217,7 @@
 <p>عندما تمارسين لعبة المطاردة، تتعلمين سرعة الاستجابة. وعندما تمارسين لعبة المحاورة، تطوّرين قدرتكِ على التحكم بالكرة. وعندما تلعبين مع صديقاتكِ، تتعلمين التواصل والتعاون.</p>
 <p>يمكنكِ جعل اللعبة أسهل أو أكثر تحدياً من خلال تغيير مساحة اللعب أو السرعة أو المسافة أو الكرة أو القواعد.</p>
 <p>اختاري التحدي المناسب لكِ.</p></div>
-  <section class="section"><h3 class="sec"><span class="num">٧.١</span><span>ألعاب الحركة الأساسية</span></h3><p>تساعدكِ هذه الألعاب على اكتشاف حركات مختلفة وتطوير قدراتكِ البدنية العامة.</p>
+  <section class="section" id="s-7-1"><h3 class="sec"><span class="num">٧.١</span><span>ألعاب الحركة الأساسية</span></h3><p>تساعدكِ هذه الألعاب على اكتشاف حركات مختلفة وتطوير قدراتكِ البدنية العامة.</p>
 <div class="game">اللعبة الأولى – إشارات المرور (Traffic Lights)</div>
 <div class="note"><span class="lbl">اكتشفي</span><p>سرعة الاستجابة والتسارع والتباطؤ والتحكم بالجسم.</p></div>
 <div class="label">طريقة اللعب</div>
@@ -243,7 +244,7 @@
 <div class="label">طريقة اللعب</div>
 <p>صمّمي مساراً حركياً آمناً باستخدام خطوط الأرض أو العلامات المسطحة.</p>
 <p>امشي واقفزي وغيّري اتجاهكِ وحافظي على توازنكِ أثناء اجتياز المسار.</p>
-<div class="chal"><span class="lbl">غيّري مستوى التحدي: </span>ابتكري مسار مغامرة خاصاً بكِ وتحدّي إحدى صديقاتكِ لإكماله.</div></section><section class="section"><h3 class="sec"><span class="num">٧.٢</span><span>الألعاب والتحديات الفردية</span></h3><p>يمكنكِ ممارسة هذه الألعاب بمفردكِ.</p>
+<div class="chal"><span class="lbl">غيّري مستوى التحدي: </span>ابتكري مسار مغامرة خاصاً بكِ وتحدّي إحدى صديقاتكِ لإكماله.</div></section><section class="section" id="s-7-2"><h3 class="sec"><span class="num">٧.٢</span><span>الألعاب والتحديات الفردية</span></h3><p>يمكنكِ ممارسة هذه الألعاب بمفردكِ.</p>
 <p>وهي طريقة رائعة لزيادة ثقتكِ بالكرة واكتشاف قدراتكِ الخاصة.</p>
 <div class="game">اللعبة الخامسة – الكرة في الهواء (Ball in the Air)</div>
 <div class="note"><span class="lbl">اكتشفي</span><p>التحكم بالكرة والتقاطها والثقة بالنفس.</p></div>
@@ -274,7 +275,7 @@
 <div class="label">طريقة اللعب</div>
 <p>اختاري تحدياً، مثل التقاط الكرة عدة مرات دون إسقاطها أو تسجيل عدد من التصويبات من مسافة قصيرة.</p>
 <p>احسبي عدد محاولاتكِ الناجحة.</p>
-<div class="chal"><span class="lbl">غيّري مستوى التحدي: </span>حاولي تحسين رقمكِ القياسي الخاص. لا تحتاجين إلى مقارنة نفسكِ باللاعبات الأخريات.</div></section><section class="section"><h3 class="sec"><span class="num">٧.٣</span><span>ألعاب مع شريكة</span></h3><p>يساعدكِ اللعب مع صديقة على تطوير مهارات كرة السلة، وفي الوقت نفسه تعلّم التواصل والاستجابة والتعاون.</p>
+<div class="chal"><span class="lbl">غيّري مستوى التحدي: </span>حاولي تحسين رقمكِ القياسي الخاص. لا تحتاجين إلى مقارنة نفسكِ باللاعبات الأخريات.</div></section><section class="section" id="s-7-3"><h3 class="sec"><span class="num">٧.٣</span><span>ألعاب مع شريكة</span></h3><p>يساعدكِ اللعب مع صديقة على تطوير مهارات كرة السلة، وفي الوقت نفسه تعلّم التواصل والاستجابة والتعاون.</p>
 <div class="game">اللعبة العاشرة – اتبعي القائدة (Follow the Leader)</div>
 <div class="note"><span class="lbl">اكتشفي</span><p>الحركة والملاحظة والتحكم بالكرة.</p></div>
 <div class="label">طريقة اللعب</div>
@@ -308,7 +309,7 @@
 <div class="label">طريقة اللعب</div>
 <p>تناوبا على رمي كرة السلة نحو السلة أو أي هدف مناسب.</p>
 <p>احسبا عدد المحاولات الناجحة التي تحققانها معاً.</p>
-<div class="chal"><span class="lbl">غيّري مستوى التحدي: </span>اختارا أماكن ومسافات مختلفة تناسب قدرات كل لاعبة.</div></section><section class="section"><h3 class="sec"><span class="num">٧.٤</span><span>ألعاب التعاون والعمل الجماعي</span></h3><p>كرة السلة رياضة جماعية.</p>
+<div class="chal"><span class="lbl">غيّري مستوى التحدي: </span>اختارا أماكن ومسافات مختلفة تناسب قدرات كل لاعبة.</div></section><section class="section" id="s-7-4"><h3 class="sec"><span class="num">٧.٤</span><span>ألعاب التعاون والعمل الجماعي</span></h3><p>كرة السلة رياضة جماعية.</p>
 <p>تساعدكِ هذه الألعاب على تعلّم التواصل ومشاركة الكرة وحل التحديات معاً.</p>
 <div class="game">اللعبة الخامسة عشرة – خمس تمريرات (Five Passes)</div>
 <div class="note"><span class="lbl">اكتشفي</span><p>التمرير والتقاط الكرة والعمل الجماعي وإيجاد المساحات الخالية.</p></div>
@@ -334,7 +335,7 @@
 <div class="label">طريقة اللعب</div>
 <p>ضعوا علامات أرضية آمنة في أماكن مختلفة داخل مساحة اللعب.</p>
 <p>تتحرك اللاعبات بالمحاورة نحو العلامات المختلفة ثم يعدن إلى منطقة البداية.</p>
-<div class="chal"><span class="lbl">غيّري مستوى التحدي: </span>حدّدوا ألواناً أو اتجاهات مختلفة يجب على اللاعبات الوصول إليها.</div></section><section class="section"><h3 class="sec"><span class="num">٧.٥</span><span>ألعاب كرة السلة المصغّرة</span></h3><p>تعرّفكِ هذه الألعاب على مواقف كرة السلة الحقيقية بطريقة بسيطة وممتعة.</p>
+<div class="chal"><span class="lbl">غيّري مستوى التحدي: </span>حدّدوا ألواناً أو اتجاهات مختلفة يجب على اللاعبات الوصول إليها.</div></section><section class="section" id="s-7-5"><h3 class="sec"><span class="num">٧.٥</span><span>ألعاب كرة السلة المصغّرة</span></h3><p>تعرّفكِ هذه الألعاب على مواقف كرة السلة الحقيقية بطريقة بسيطة وممتعة.</p>
 <div class="game">اللعبة التاسعة عشرة – واحدة ضد واحدة (1-on-1)</div>
 <div class="note"><span class="lbl">اكتشفي</span><p>الهجوم والدفاع واتخاذ القرارات.</p></div>
 <div class="label">طريقة اللعب</div>
@@ -353,7 +354,7 @@
 <div class="label">طريقة اللعب</div>
 <p>يلعب فريقان، يتكوّن كل منهما من ثلاث لاعبات، على سلة واحدة.</p>
 <p>اتفقن على قواعد بسيطة قبل البدء، وتأكّدن من حصول الجميع على فرص للمشاركة.</p>
-<div class="chal"><span class="lbl">غيّري مستوى التحدي: </span>ناقشن معاً كيف يمكنكن مساعدة زميلاتكن على إيجاد فرص أفضل للتصويب.</div></section><section class="section"><h3 class="sec"><span class="num">٧.٦</span><span>تذكّري هذه المبادئ الخمسة</span></h3><ul class="list"><li>اجعلي الكرة صديقتكِ: كلما قضيتِ وقتاً أطول في اللعب بالكرة، شعرتِ براحة وثقة أكبر.</li><li>تعلّمي من خلال اللعب: المطاردة تعلّمكِ سرعة الاستجابة، والمحاورة تعلّمكِ التحكم بالكرة، واللعب مع صديقة يعلّمكِ التواصل والتعاون.</li><li>اختاري التحدي المناسب لكِ: يمكنكِ جعل أي لعبة أسهل أو أكثر تحدياً بتغيير المساحة أو السرعة أو المسافة أو الكرة أو القواعد.</li><li>الأخطاء جزء طبيعي من التعلّم: لا تقلقي من الخطأ، فهو طريقكِ لاكتشاف ما يمكنكِ تحسينه.</li><li>العبي مع الآخرين: التمرير والتشجيع ومساعدة الزميلات يجعلن اللعبة أكثر متعة وأكثر فائدة.</li></ul></section>
+<div class="chal"><span class="lbl">غيّري مستوى التحدي: </span>ناقشن معاً كيف يمكنكن مساعدة زميلاتكن على إيجاد فرص أفضل للتصويب.</div></section><section class="section" id="s-7-6"><h3 class="sec"><span class="num">٧.٦</span><span>تذكّري هذه المبادئ الخمسة</span></h3><ul class="list"><li>اجعلي الكرة صديقتكِ: كلما قضيتِ وقتاً أطول في اللعب بالكرة، شعرتِ براحة وثقة أكبر.</li><li>تعلّمي من خلال اللعب: المطاردة تعلّمكِ سرعة الاستجابة، والمحاورة تعلّمكِ التحكم بالكرة، واللعب مع صديقة يعلّمكِ التواصل والتعاون.</li><li>اختاري التحدي المناسب لكِ: يمكنكِ جعل أي لعبة أسهل أو أكثر تحدياً بتغيير المساحة أو السرعة أو المسافة أو الكرة أو القواعد.</li><li>الأخطاء جزء طبيعي من التعلّم: لا تقلقي من الخطأ، فهو طريقكِ لاكتشاف ما يمكنكِ تحسينه.</li><li>العبي مع الآخرين: التمرير والتشجيع ومساعدة الزميلات يجعلن اللعبة أكثر متعة وأكثر فائدة.</li></ul></section>
   <div class="quiz"><div class="quiz-head"><h4>اختبري معلوماتك</h4><span class="cnt">٤ أسئلة</span></div><div class="q" data-ans='[1]' data-multi="0"><p class="qtext">١. ماذا يجب أن تفعلي إذا كانت اللعبة صعبة جداً؟</p><div class="opts"><button class="opt" type="button" data-i="0"><span class="k">أ</span><span class="t">الاستسلام</span></button><button class="opt" type="button" data-i="1"><span class="k">ب</span><span class="t">جعل التحدي أسهل</span></button></div><p class="fb"></p></div><div class="q" data-ans='[0]' data-multi="0"><p class="qtext">٢. ما الذي يساعدكِ على تطوير قدرتكِ على التحكم بالكرة؟</p><div class="opts"><button class="opt" type="button" data-i="0"><span class="k">أ</span><span class="t">اللعب بالكرة بانتظام</span></button><button class="opt" type="button" data-i="1"><span class="k">ب</span><span class="t">تجنب اللعب بالكرة</span></button></div><p class="fb"></p></div><div class="q" data-ans='[0]' data-multi="0"><p class="qtext">٣. كيف يمكنكِ مساعدة زميلاتكِ أثناء لعبة التمرير؟</p><div class="opts"><button class="opt" type="button" data-i="0"><span class="k">أ</span><span class="t">التحرك نحو مساحة خالية</span></button><button class="opt" type="button" data-i="1"><span class="k">ب</span><span class="t">الوقوف دون حركة خلف لاعبة مدافعة</span></button></div><p class="fb"></p></div><div class="q" data-ans='[0]' data-multi="0"><p class="qtext">٤. هل الأخطاء جزء طبيعي من عملية التعلّم؟</p><div class="opts"><button class="opt" type="button" data-i="0"><span class="k">أ</span><span class="t">نعم</span></button><button class="opt" type="button" data-i="1"><span class="k">ب</span><span class="t">لا</span></button></div><p class="fb"></p></div><div class="score"><span class="val"></span><span class="bar"><i></i></span><button class="reset" type="button">إعادة</button></div></div>
 </article>
 <article class="chapter" id="ch-8">
@@ -362,22 +363,22 @@
     <div>
       <h2>الأخلاق الرياضية والروح الرياضية</h2>
       <p class="standfirst">الفوز بلا احترام ليس فوزاً.</p>
-      <ul class="chips"><li><b>٨.١</b>اللعب النظيف</li><li><b>٨.٢</b>الاحترام</li><li><b>٨.٣</b>العمل الجماعي</li><li><b>٨.٤</b>المسؤولية</li><li><b>٨.٥</b>الفوز والخسارة</li><li><b>٨.٦</b>التعلّم من الأخطاء</li><li><b>٨.٧</b>دعم بعضنا البعض</li></ul>
+      <ul class="chips"><li><a href="#s-8-1"><b>٨.١</b>اللعب النظيف</a></li><li><a href="#s-8-2"><b>٨.٢</b>الاحترام</a></li><li><a href="#s-8-3"><b>٨.٣</b>العمل الجماعي</a></li><li><a href="#s-8-4"><b>٨.٤</b>المسؤولية</a></li><li><a href="#s-8-5"><b>٨.٥</b>الفوز والخسارة</a></li><li><a href="#s-8-6"><b>٨.٦</b>التعلّم من الأخطاء</a></li><li><a href="#s-8-7"><b>٨.٧</b>دعم بعضنا البعض</a></li></ul>
     </div>
   </div>
   
   <div class="chapter-body"><p>أن تكوني لاعبة كرة سلة جيدة لا يعني فقط تسجيل النقاط.</p>
 <p>بل يتعلق أيضاً بسلوككِ وطريقة تعاملكِ مع الآخرين ومساهمتكِ في فريقكِ.</p></div>
-  <section class="section"><h3 class="sec"><span class="num">٨.١</span><span>اللعب النظيف</span></h3><p>اتبعي القواعد وكوني صادقة، حتى عندما لا يراقبكِ أحد.</p>
-<p>الفوز ليس أهم من اللعب النظيف.</p></section><section class="section"><h3 class="sec"><span class="num">٨.٢</span><span>الاحترام</span></h3><p>عاملي زميلاتكِ واللاعبات المنافسات والمدربين والحكام باحترام.</p>
+  <section class="section" id="s-8-1"><h3 class="sec"><span class="num">٨.١</span><span>اللعب النظيف</span></h3><p>اتبعي القواعد وكوني صادقة، حتى عندما لا يراقبكِ أحد.</p>
+<p>الفوز ليس أهم من اللعب النظيف.</p></section><section class="section" id="s-8-2"><h3 class="sec"><span class="num">٨.٢</span><span>الاحترام</span></h3><p>عاملي زميلاتكِ واللاعبات المنافسات والمدربين والحكام باحترام.</p>
 <p>يستحق الجميع الشعور بالأمان والترحيب.</p>
-<p>احترمي اختلاف الخلفيات والثقافات والقدرات وخيارات الملابس.</p></section><section class="section"><h3 class="sec"><span class="num">٨.٣</span><span>العمل الجماعي</span></h3><p>كرة السلة رياضة جماعية.</p>
+<p>احترمي اختلاف الخلفيات والثقافات والقدرات وخيارات الملابس.</p></section><section class="section" id="s-8-3"><h3 class="sec"><span class="num">٨.٣</span><span>العمل الجماعي</span></h3><p>كرة السلة رياضة جماعية.</p>
 <p>شاركي الكرة، وتواصلي مع زميلاتكِ، وشجّعي الجميع على المشاركة.</p>
-<p>الزميلة الجيدة تساعد الأخريات على التطور.</p></section><section class="section"><h3 class="sec"><span class="num">٨.٤</span><span>المسؤولية</span></h3><p>تحمّلي مسؤولية تصرفاتكِ.</p>
-<p>حافظي على الأدوات الرياضية، واحضري مستعدة للعب، وساعدي في الحفاظ على سلامة مكان اللعب.</p></section><section class="section"><h3 class="sec"><span class="num">٨.٥</span><span>الفوز والخسارة</span></h3><p>الفوز أمر ممتع، ولكن الخسارة أيضاً جزء من الرياضة.</p>
-<p>احتفلي باحترام عندما تفوزين، وتعلّمي من تجاربكِ عندما تخسرين.</p></section><section class="section"><h3 class="sec"><span class="num">٨.٦</span><span>التعلّم من الأخطاء</span></h3><p>الجميع يرتكب الأخطاء، بما في ذلك لاعبات كرة السلة المحترفات.</p>
+<p>الزميلة الجيدة تساعد الأخريات على التطور.</p></section><section class="section" id="s-8-4"><h3 class="sec"><span class="num">٨.٤</span><span>المسؤولية</span></h3><p>تحمّلي مسؤولية تصرفاتكِ.</p>
+<p>حافظي على الأدوات الرياضية، واحضري مستعدة للعب، وساعدي في الحفاظ على سلامة مكان اللعب.</p></section><section class="section" id="s-8-5"><h3 class="sec"><span class="num">٨.٥</span><span>الفوز والخسارة</span></h3><p>الفوز أمر ممتع، ولكن الخسارة أيضاً جزء من الرياضة.</p>
+<p>احتفلي باحترام عندما تفوزين، وتعلّمي من تجاربكِ عندما تخسرين.</p></section><section class="section" id="s-8-6"><h3 class="sec"><span class="num">٨.٦</span><span>التعلّم من الأخطاء</span></h3><p>الجميع يرتكب الأخطاء، بما في ذلك لاعبات كرة السلة المحترفات.</p>
 <p>تساعدكِ الأخطاء على اكتشاف ما يمكنكِ تحسينه.</p>
-<p>لا تخافي من تجربة شيء جديد.</p></section><section class="section"><h3 class="sec"><span class="num">٨.٧</span><span>دعم بعضنا البعض</span></h3><p>تخيّلي أن زميلتكِ أضاعت تصويبة سهلة.</p>
+<p>لا تخافي من تجربة شيء جديد.</p></section><section class="section" id="s-8-7"><h3 class="sec"><span class="num">٨.٧</span><span>دعم بعضنا البعض</span></h3><p>تخيّلي أن زميلتكِ أضاعت تصويبة سهلة.</p>
 <p>بدلاً من لومها، شجّعيها على المحاولة مرة أخرى.</p>
 <p>يتعلّم كل شخص بسرعته الخاصة، ويستحق الجميع فرصة للتطور.</p></section>
   <div class="quiz"><div class="quiz-head"><h4>اختبري معلوماتك</h4><span class="cnt">٦ أسئلة</span></div><div class="q" data-ans='[0]' data-multi="0"><p class="qtext">١. ارتكبت زميلتكِ خطأ أثناء اللعب. ماذا تفعلين؟</p><div class="opts"><button class="opt" type="button" data-i="0"><span class="k">أ</span><span class="t">أشجّعها</span></button><button class="opt" type="button" data-i="1"><span class="k">ب</span><span class="t">أضحك عليها</span></button></div><p class="fb"></p></div><div class="q" data-ans='[0]' data-multi="0"><p class="qtext">٢. اتخذ الحكم قراراً لا توافقين عليه. ماذا تفعلين؟</p><div class="opts"><button class="opt" type="button" data-i="0"><span class="k">أ</span><span class="t">أحترم القرار</span></button><button class="opt" type="button" data-i="1"><span class="k">ب</span><span class="t">أصرخ في وجه الحكم</span></button></div><p class="fb"></p></div><div class="q" data-ans='[1]' data-multi="0"><p class="qtext">٣. من يستحق فرصة المشاركة في كرة السلة؟</p><div class="opts"><button class="opt" type="button" data-i="0"><span class="k">أ</span><span class="t">أفضل اللاعبات فقط</span></button><button class="opt" type="button" data-i="1"><span class="k">ب</span><span class="t">الجميع</span></button></div><p class="fb"></p></div><div class="q" data-ans='[0]' data-multi="0"><p class="qtext">٤. اللعب النظيف يعني:</p><div class="opts"><button class="opt" type="button" data-i="0"><span class="k">أ</span><span class="t">اتباع القواعد والصدق حتى عندما لا يراقبكِ أحد</span></button><button class="opt" type="button" data-i="1"><span class="k">ب</span><span class="t">الفوز بأي طريقة كانت</span></button><button class="opt" type="button" data-i="2"><span class="k">ج</span><span class="t">تجنّب الحكام</span></button></div><p class="fb"></p></div><div class="q" data-ans='[1]' data-multi="0"><p class="qtext">٥. إذا أضاعت زميلتكِ تصويبة سهلة، فالأفضل أن:</p><div class="opts"><button class="opt" type="button" data-i="0"><span class="k">أ</span><span class="t">تلوميها على الإضاعة</span></button><button class="opt" type="button" data-i="1"><span class="k">ب</span><span class="t">تشجّعيها على المحاولة مرة أخرى</span></button><button class="opt" type="button" data-i="2"><span class="k">ج</span><span class="t">تتجاهليها</span></button></div><p class="fb"></p></div><div class="q" data-ans='[2]' data-multi="0"><p class="qtext">٦. الفوز والخسارة:</p><div class="opts"><button class="opt" type="button" data-i="0"><span class="k">أ</span><span class="t">الفوز فقط هو ما يهم</span></button><button class="opt" type="button" data-i="1"><span class="k">ب</span><span class="t">الخسارة نهاية الطريق</span></button><button class="opt" type="button" data-i="2"><span class="k">ج</span><span class="t">الخسارة جزء من الرياضة ونتعلّم منها</span></button></div><p class="fb"></p></div><div class="score"><span class="val"></span><span class="bar"><i></i></span><button class="reset" type="button">إعادة</button></div></div>
@@ -388,7 +389,7 @@
     <div>
       <h2>المهارات الأساسية لكرة السلة</h2>
       <p class="standfirst">المحاورة، والتمرير، والتصويب، والتصويب السلمي، ثم المهارات الدفاعية والمتابعة.</p>
-      <ul class="chips"><li><b>٩.١</b>المحاورة (Dribbling)</li><li><b>٩.٢</b>التمرير والاستلام (Passing and Catching)</li><li><b>٩.٣</b>التصويب (Shooting)</li><li><b>٩.٤</b>التصويب السلمي (Layup)</li><li><b>٩.٥</b>المهارات الدفاعية وحركات القدمين</li><li><b>٩.٦</b>المتابعة (الارتداد)</li></ul>
+      <ul class="chips"><li><a href="#s-9-1"><b>٩.١</b>المحاورة (Dribbling)</a></li><li><a href="#s-9-2"><b>٩.٢</b>التمرير والاستلام (Passing and Catching)</a></li><li><a href="#s-9-3"><b>٩.٣</b>التصويب (Shooting)</a></li><li><a href="#s-9-4"><b>٩.٤</b>التصويب السلمي (Layup)</a></li><li><a href="#s-9-5"><b>٩.٥</b>المهارات الدفاعية وحركات القدمين</a></li><li><a href="#s-9-6"><b>٩.٦</b>المتابعة (الارتداد)</a></li></ul>
     </div>
   </div>
   
@@ -404,7 +405,7 @@
 <h4 class="sub">خريطة مهارات كرة السلة</h4>
 <div class="tblwrap"><table class="tbl"><thead><tr><th>المهارة</th><th>أبرز أنواعها وتفاصيلها</th></tr></thead><tbody><tr><td>التنطيط (المحاورة)</td><td>تنطيط عالٍ للسرعة، وتنطيط منخفض لحماية الكرة، وتغيير الاتجاه والسرعة، والدوران، وبين الساقين، ومن خلف الظهر، مع النظر إلى الأمام لا إلى الكرة.</td></tr><tr><td>التمرير والاستلام</td><td>تمريرة صدرية، ومرتدة لتجاوز المدافعات الطوال، ومن فوق الرأس، وتمريرات بيد واحدة، مع مسك الكرة بأطراف الأصابع دون ملامسة راحة اليد.</td></tr><tr><td>التصويب</td><td>تصويب من الثبات، وتصويب بالقفز، ورميات حرة، ورميات خطافية، مع الحرص على التوازن ودقة اليد.</td></tr><tr><td>الخداع والحجز</td><td>حركات خداعية بالكرة أو بدونها، وحجز أمامي أو جانبي أو خلفي لفتح المساحات.</td></tr><tr><td>المهارات الدفاعية</td><td>وقفة الاستعداد الدفاعية، وحركات القدمين الجانبية، والدفاع ضد الكرة وبدونها، وقطع التمريرات.</td></tr><tr><td>المتابعة (الارتداد)</td><td>القفز في التوقيت المناسب لالتقاط الكرات المرتدة هجومياً ودفاعياً، وحماية الكرة بعد التقاطها.</td></tr></tbody></table></div>
 </div>
-  <section class="section"><h3 class="sec"><span class="num">٩.١</span><span>المحاورة (Dribbling)</span></h3><h4 class="sub">ما المحاورة؟</h4>
+  <section class="section" id="s-9-1"><h3 class="sec"><span class="num">٩.١</span><span>المحاورة (Dribbling)</span></h3><h4 class="sub">ما المحاورة؟</h4>
 <p>المحاورة تعني تنطيط كرة السلة على الأرض مع التحكم بها باستخدام يد واحدة في كل مرة.</p>
 <p>تسمح لكِ المحاورة بالتحرك داخل ملعب كرة السلة وأنتِ تتحكمين بالكرة.</p>
 <h4 class="sub">لماذا نستخدم المحاورة؟</h4>
@@ -438,7 +439,7 @@
 <p>ضرب الكرة براحة اليد بدل أطراف الأصابع، والنظر المستمر إلى الكرة، وتصلّب الذراع، وارتفاع الكرة بصورة مبالغ فيها.</p>
 <h4 class="sub">تدريبات تطبيقية</h4>
 <p>محاورة في المكان لمدة محددة، ومحاورة بين الأقماع، وسباق المحاورة، والمحاورة مع تغيير اليد.</p>
-</section><section class="section"><h3 class="sec"><span class="num">٩.٢</span><span>التمرير والاستلام (Passing and Catching)</span></h3><h4 class="sub">ما التمرير؟</h4>
+</section><section class="section" id="s-9-2"><h3 class="sec"><span class="num">٩.٢</span><span>التمرير والاستلام (Passing and Catching)</span></h3><h4 class="sub">ما التمرير؟</h4>
 <p>التمرير يعني إرسال كرة السلة إلى لاعبة أخرى.</p>
 <p>أما الاستلام، فيعني استقبال الكرة والتحكم بها عندما تمررها إليكِ لاعبة أخرى.</p>
 <h4 class="sub">لماذا نمرر الكرة؟</h4>
@@ -473,7 +474,7 @@
 <p>عدم مدّ الذراعين، والتمرير من أسفل الصدر، وضعف دقة التوجيه، وعدم متابعة الكرة بالرسغين.</p>
 <h4 class="sub">تدريبات تطبيقية</h4>
 <p>تمرير ثنائي، وتمرير ثلاثي، وتمرير في دائرة، وتمرير مع التحرك إلى الأمام.</p>
-</section><section class="section"><h3 class="sec"><span class="num">٩.٣</span><span>التصويب (Shooting)</span></h3><h4 class="sub">ما التصويب؟</h4>
+</section><section class="section" id="s-9-3"><h3 class="sec"><span class="num">٩.٣</span><span>التصويب (Shooting)</span></h3><h4 class="sub">ما التصويب؟</h4>
 <p>التصويب يعني رمي كرة السلة نحو السلة بهدف تسجيل النقاط.</p>
 <h4 class="sub">لماذا نصوّب؟</h4>
 <p>التصويب هو الطريقة التي نسجل بها النقاط في كرة السلة.</p>
@@ -507,7 +508,7 @@
 <p>وضع اليد المساعدة خلف الكرة، وعدم استخدام الرجلين، ودفع الكرة باليدين معاً، وعدم متابعة الكرة بالأصابع.</p>
 <h4 class="sub">تدريبات تطبيقية</h4>
 <p>التصويب من خمس نقاط، والتصويب من مسافات متدرجة، والتصويب بعد استلام الكرة.</p>
-</section><section class="section"><h3 class="sec"><span class="num">٩.٤</span><span>التصويب السلمي (Layup)</span></h3><h4 class="sub">ما التصويب السلمي؟</h4>
+</section><section class="section" id="s-9-4"><h3 class="sec"><span class="num">٩.٤</span><span>التصويب السلمي (Layup)</span></h3><h4 class="sub">ما التصويب السلمي؟</h4>
 <p>التصويب السلمي هو تصويبة تُنفّذ بالقرب من السلة أثناء التحرك نحوها.</p>
 <p>وهو من أكثر الطرق استخداماً لتسجيل النقاط في كرة السلة.</p>
 <h4 class="sub">لماذا نستخدم التصويب السلمي؟</h4>
@@ -542,7 +543,7 @@
 <h4 class="sub">تدريبات تطبيقية</h4>
 <p>أداء الخطوات على خطوط الملعب، والتصويب من الجانبين، والتصويبة السلمية بعد المحاورة، والتصويبة مع مدافعة سلبية.</p>
 </section>
-  <section class="section"><h3 class="sec"><span class="num">٩.٥</span><span>المهارات الدفاعية وحركات القدمين</span></h3><p>الدفاع ليس وقوفاً في وجه المنافسة، بل حركة دائمة بالقدمين وقراءة لما يحدث في الملعب.</p>
+  <section class="section" id="s-9-5"><h3 class="sec"><span class="num">٩.٥</span><span>المهارات الدفاعية وحركات القدمين</span></h3><p>الدفاع ليس وقوفاً في وجه المنافسة، بل حركة دائمة بالقدمين وقراءة لما يحدث في الملعب.</p>
 <h4 class="sub">وقفة الاستعداد الدفاعية</h4>
 <p>وسّعي المسافة بين قدميكِ، واثني ركبتيكِ، واخفضي مركز ثقلكِ، وأميلي جذعكِ قليلاً إلى الأمام، وافتحي ذراعيكِ قليلاً لتحقيق التوازن والاستعداد للحركة.</p>
 <h4 class="sub">حركات القدمين</h4>
@@ -554,7 +555,7 @@
 <h4 class="sub">أخطاء شائعة</h4>
 <p>تشبيك القدمين، واستقامة الركبتين، ورفع مركز الثقل، والاندفاع نحو الكرة، واستخدام اليدين بصورة غير قانونية، والنظر إلى الكرة وحدها وإهمال حركة المنافسة.</p>
 <h4 class="sub">تدريبات تطبيقية</h4>
-<p>التحرك الجانبي بين الأقماع، وتمرين المرآة بين زميلتين، ومتابعة زميلة بإشارات المدربة، وواحد ضد واحد في مساحة محددة.</p><div class="media"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/PO1Jhq1Yw_s?rel=0" title="فيديو تعليمي: دفاع المنطقة ٣/٢ في كرة السلة" loading="lazy" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe></div><div class="video-cap"><span class="vt">فيديو تعليمي: دفاع المنطقة ٣/٢ في كرة السلة</span><a href="https://www.youtube.com/watch?v=PO1Jhq1Yw_s" target="_blank" rel="noopener">قناة التربية البدنية والدفاع عن النفس · السعودية · شاهدي على يوتيوب ↗</a></div></div></section><section class="section"><h3 class="sec"><span class="num">٩.٦</span><span>المتابعة (الارتداد)</span></h3><p>المتابعة هي التقاط الكرة بعد تصويبة لم تدخل السلة. وهي من أهم المهارات، لأن كل تصويبة قد تتحول إلى فرصة جديدة.</p>
+<p>التحرك الجانبي بين الأقماع، وتمرين المرآة بين زميلتين، ومتابعة زميلة بإشارات المدربة، وواحد ضد واحد في مساحة محددة.</p><div class="media"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/PO1Jhq1Yw_s?rel=0" title="فيديو تعليمي: دفاع المنطقة ٣/٢ في كرة السلة" loading="lazy" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe></div><div class="video-cap"><span class="vt">فيديو تعليمي: دفاع المنطقة ٣/٢ في كرة السلة</span><a href="https://www.youtube.com/watch?v=PO1Jhq1Yw_s" target="_blank" rel="noopener">قناة التربية البدنية والدفاع عن النفس · السعودية · شاهدي على يوتيوب ↗</a></div></div></section><section class="section" id="s-9-6"><h3 class="sec"><span class="num">٩.٦</span><span>المتابعة (الارتداد)</span></h3><p>المتابعة هي التقاط الكرة بعد تصويبة لم تدخل السلة. وهي من أهم المهارات، لأن كل تصويبة قد تتحول إلى فرصة جديدة.</p>
 <h4 class="sub">المتابعة الهجومية والمتابعة الدفاعية</h4>
 <p>المتابعة الهجومية تحدث بعد تصويبة فريقكِ، وهدفها إعادة الكرة إلى فريقكِ لمحاولة جديدة. والمتابعة الدفاعية تحدث بعد تصويبة الفريق المنافس، وهدفها منعه من التصويب مرة أخرى.</p>
 <h4 class="sub">حجز المنافسة (Box Out)</h4>
@@ -571,4 +572,5 @@
 </div></footer>
 <script src="site.js"></script>
 <script src="track.js" defer></script>
+<button class="to-top" id="toTop" type="button" aria-label="العودة إلى أعلى الصفحة">↑</button>
 </body></html>
