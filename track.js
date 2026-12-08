@@ -26,10 +26,18 @@
     bar.innerHTML='<div class="wrap"><span class="tkl">اسمك الثلاثي</span>'+
       '<input id="tkName" type="text" maxlength="120" autocomplete="name" placeholder="مثال: مريم أحمد محمد">'+
       '<button type="button" id="tkSave" class="tkbtn">حفظ</button>'+
-      '<span id="tkNote" class="tknote"></span></div>';
+      '<span id="tkNote" class="tknote"></span>'+
+      '<span class="tkwho"></span><button type="button" class="tkchg">تغيير</button></div>';
     head.parentNode.insertBefore(bar,head.nextSibling);
     var inp=bar.querySelector('#tkName'), note=bar.querySelector('#tkNote'), btn=bar.querySelector('#tkSave');
     inp.value=getName();
+    var who=bar.querySelector('.tkwho'), chg=bar.querySelector('.tkchg');
+    var paint=function(){
+      if(getName()){ bar.classList.add('saved'); who.textContent='تُسجَّل باسم: '+getName(); }
+      else { bar.classList.remove('saved'); }
+    };
+    paint();
+    chg.addEventListener('click',function(){ bar.classList.remove('saved'); inp.value=getName(); inp.focus(); });
     var show=function(){
       note.textContent = inp.value.trim()
         ? 'تُسجَّل نتيجة أسئلة كل فصل بهذا الاسم عند المعلمة.'
@@ -38,7 +46,7 @@
     show();
     btn.addEventListener('click',function(){
       setName(inp.value.trim()); inp.value=getName();
-      if(inp.value){ note.textContent='تم حفظ الاسم: '+inp.value; } else { show(); }
+      if(inp.value){ note.textContent='تم حفظ الاسم: '+inp.value; paint(); } else { show(); }
     });
     inp.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); btn.click(); } });
   }
