@@ -98,3 +98,39 @@
     targets.forEach(function(t){io.observe(t);});
   }
 })();
+
+/* ---------- جدول شولتيه ---------- */
+(function(){
+  var box = document.querySelector('.schulte');
+  if(!box) return;
+  var grid = box.querySelector('[data-sh="grid"]');
+  var msg  = box.querySelector('[data-sh="msg"]');
+  var tEl  = box.querySelector('[data-sh="timer"]');
+  var next = 1, t0 = 0, timer = null, running = false;
+  function ar2(n){ var s=('0'+n).slice(-2); return s.replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];}); }
+  function stop(){ if(timer){clearInterval(timer); timer=null;} running=false; }
+  function tick(){ var s=Math.floor((Date.now()-t0)/1000); tEl.textContent = ar2(Math.floor(s/60))+':'+ar2(s%60); }
+  function build(){
+    stop(); next=1; t0=0; tEl.textContent='٠٠:٠٠'; msg.textContent='';
+    var nums=[]; for(var i=1;i<=100;i++) nums.push(i);
+    for(var j=nums.length-1;j>0;j--){ var k=Math.floor(Math.random()*(j+1)); var tmp=nums[j]; nums[j]=nums[k]; nums[k]=tmp; }
+    grid.innerHTML='';
+    nums.forEach(function(n){
+      var b=document.createElement('button'); b.type='button'; b.textContent=n; b.setAttribute('data-n', n);
+      b.addEventListener('click', function(){ hit(b, n); });
+      grid.appendChild(b);
+    });
+  }
+  function hit(b, n){
+    if(!running){ running=true; t0=Date.now(); timer=setInterval(tick,250); }
+    if(n === next){
+      b.classList.add('done'); b.disabled=true; next++;
+      if(next>100){ stop(); tick(); msg.textContent='أكملت الجدول كله في '+tEl.textContent+' — سجّلي زمنك.'; }
+    } else {
+      b.classList.add('bad'); setTimeout(function(){ b.classList.remove('bad'); }, 400);
+    }
+  }
+  var btn = box.querySelector('[data-sh="new"]');
+  if(btn) btn.addEventListener('click', build);
+  build();
+})();
