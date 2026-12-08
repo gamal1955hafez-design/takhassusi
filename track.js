@@ -48,10 +48,10 @@
   quizzes.forEach(function(quiz){
     var qs=[].slice.call(quiz.querySelectorAll('.q'));
     if(!qs.length) return;
-    var chap=quiz.closest('section[id^="ch-"]');
+    var chap=quiz.closest('[id^="ch-"]');
     var num=chap?(chap.id.match(/[0-9]+/)||[''])[0]:'';
     var title='';
-    if(chap){ var h=chap.querySelector('h2,h3'); if(h) title=h.textContent.replace(/\s+/g,' ').trim(); }
+    if(chap){ var h=chap.querySelector('h2,h3,h4'); if(h) title=h.textContent.replace(/\s+/g,' ').trim(); }
     var paper='tk-'+SPORT+'-ch'+(num||'0');
     var sent=false, busy=false;
 
