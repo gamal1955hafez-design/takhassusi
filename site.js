@@ -196,7 +196,7 @@
     var onScroll=function(){ tt.classList.toggle('show',window.scrollY>700); };
     window.addEventListener('scroll',onScroll,{passive:true});
     onScroll();
-    tt.addEventListener('click',function(){ window.scrollTo({top:0,behavior:'smooth'}); });
+    tt.addEventListener('click',function(){ window.scrollTo(0,0); });
   }
 
   /* ورقة الفصول على الهاتف */
