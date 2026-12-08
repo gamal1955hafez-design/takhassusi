@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>نتائج الطالبات · مبادرة المدارس التخصصية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+  .res-wrap{max-width:1100px;margin:26px auto 60px;padding:0 16px}
+  .res-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 6px 24px #0000000d}
+  .res-card h1{font-size:26px;color:var(--navy);margin:0 0 6px}
+  .res-card p.lead{margin:0 0 18px;color:var(--muted)}
+  .res-form{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+  .res-form label{display:block;font-weight:700;color:var(--navy);margin-bottom:6px}
+  .res-form input{flex:1 1 240px;min-width:200px;padding:11px 13px;border:1px solid #c7cedb;border-radius:10px;font:inherit;background:#fff}
+  .res-btn{padding:11px 22px;border:0;border-radius:10px;background:var(--navy);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+  .res-btn:hover{background:var(--navy2)}
+  .res-btn.alt{background:var(--gold)}
+  .res-btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
+  .res-msg{margin-top:14px;color:var(--red);font-weight:700;min-height:22px}
+  .res-sum{margin:6px 0 18px;color:var(--ink)}
+  .res-sum b{color:var(--navy)}
+  .res-h2{font-size:20px;color:var(--navy);margin:26px 0 10px}
+  .tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+  table.res{width:100%;border-collapse:collapse;font-size:15px;background:#fff}
+  table.res th,table.res td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+  table.res th{background:var(--cream);color:var(--navy);font-weight:900}
+  table.res tr:last-child td{border-bottom:0}
+  .badge{display:inline-block;padding:2px 10px;border-radius:20px;font-size:13px;font-weight:700}
+  .badge.ok{background:#e7f6ea;color:#1e7a37}
+  .badge.part{background:#fdf1dc;color:#9a6a12}
+  .del{background:none;border:0;color:var(--red);cursor:pointer;font:inherit;font-weight:700}
+  .hint{font-size:14px;color:var(--muted);margin-top:10px}
+  @media(max-width:600px){
+    .res-card{padding:16px}
+    .res-card h1{font-size:21px}
+    table.res{font-size:13px}
+    table.res th,table.res td{padding:8px 9px}
+  }
+</style>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="mark">م</span><b>مبادرة المدارس التخصصية</b></a>
+<nav class="nav"><a href="index.html">الرئيسية</a><a href="basketball.html">كرة السلة</a><a href="volleyball.html">الكرة الطائرة</a><a href="shooting.html">الرماية</a></nav>
+</div></header>
+
+<main class="res-wrap">
+  <div class="res-card" id="gate">
+    <h1>نتائج الطالبات</h1>
+    <p class="lead">صفحة المعلمة. أدخلي كلمة السر لعرض من عملت على أسئلة أي فصل ونتيجتها.</p>
+    <form class="res-form" id="f" autocomplete="off">
+      <div style="flex:1 1 240px">
+        <label for="pw">كلمة السر</label>
+        <input id="pw" type="password" autocomplete="current-password" required>
+      </div>
+      <button class="res-btn" type="submit">عرض النتائج</button>
+    </form>
+    <p class="res-msg" id="msg"></p>
+    <p class="hint">الصفحة غير مفهرسة في محركات البحث، ولا تُعرض أي نتيجة قبل إدخال كلمة السر.</p>
+  </div>
+
+  <div id="out" style="display:none">
+    <div class="res-card">
+      <h1 style="margin-bottom:14px">نتائج الطالبات</h1>
+      <div class="res-sum" id="sum"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="res-btn alt" id="csv" type="button">تنزيل CSV</button>
+        <button class="res-btn ghost" id="refresh" type="button">تحديث</button>
+      </div>
+    </div>
+    <h2 class="res-h2">ملخص لكل طالبة</h2>
+    <div class="tblwrap"><table class="res"><thead><tr>
+      <th>#</th><th>الطالبة</th><th>الوحدات</th><th>المحاولات</th><th>الأسئلة المجابة</th><th>آخر درجة</th><th>أفضل درجة</th><th>آخر وقت</th>
+    </tr></thead><tbody id="byStudent"></tbody></table></div>
+    <h2 class="res-h2">كل المحاولات</h2>
+    <div class="tblwrap"><table class="res"><thead><tr>
+      <th>#</th><th>الطالبة</th><th>الوحدة</th><th>الأسئلة المجابة</th><th>الدرجة</th><th>الحالة</th><th>الوقت</th><th></th>
+    </tr></thead><tbody id="all"></tbody></table></div>
+  </div>
+</main>
+
+<script>
+(function(){
+  var SB='https://qsaygcxbxpznyylhmdou.supabase.co';
+  var KEY='sb_publishable_6VuUvs-uAh1dORIwG9-5zg_hvZiLcgw';
+  var AR=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  var SPORTS={basketball:'كرة السلة',volleyball:'كرة الطائرة',shooting:'الرماية'};
+  var MODE='tk', PW='', ROWS=[];
+
+  function ar(n){return String(n==null?'':n).replace(/[0-9]/g,function(d){return AR[+d];});}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function fmt(t){ if(!t) return '—'; try{ var d=new Date(t);
+      return ar(d.getFullYear())+'/'+ar(('0'+(d.getMonth()+1)).slice(-2))+'/'+ar(('0'+d.getDate()).slice(-2))+
+             ' · '+ar(('0'+d.getHours()).slice(-2))+':'+ar(('0'+d.getMinutes()).slice(-2)); }catch(e){ return esc(t); } }
+  function paperLabel(p,unitTitle){
+    if(unitTitle) return unitTitle;
+    var m=/^tk-([a-z]+)-ch([0-9]+)$/.exec(String(p||''));
+    if(!m) return esc(p||'');
+    var sp=SPORTS[m[1]]||m[1];
+    return sp+' · الفصل '+ar(m[2]);
+  }
+  function rpc(fn,args){
+    return fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify(args||{})})
+      .then(function(r){return r.text().then(function(t){
+        var j=null;try{j=JSON.parse(t);}catch(e){}
+        if(!r.ok){var err=new Error((j&&j.message)||'error');err.status=r.status;throw err;}
+        return j;});});
+  }
+
+  function load(){
+    document.getElementById('msg').textContent='جارٍ التحميل...';
+    var tk=rpc('tk_list',{p_pass:PW});
+    tk.then(function(rows){
+      MODE='tk'; ROWS=(rows||[]).map(function(x){
+        return {id:x.id, student:x.student, paper:x.paper, unitTitle:x.unit_title,
+                answered:x.answered, score:x.score, total:x.total, time:x.created_at, submitted:true};
+      });
+      render();
+    }).catch(function(e){
+      if(e.status===404){ /* الدوال الخاصة غير منصّبة: نقرأ الخادم المشترك كما هو */
+        rpc('admin_pa_list',{p_pass:PW}).then(function(r){
+          MODE='pa';
+          ROWS=((r&&r.rows)||[]).filter(function(x){return String(x.paper||'').indexOf('tk-')===0;})
+            .map(function(x){
+              return {id:null, student:x.student, paper:x.paper, unitTitle:'',
+                      answered:x.answered, score:x.score, total:x.total,
+                      time:x.submitted||x.started, submitted:!!x.submitted};
+            });
+          render();
+        }).catch(function(e2){
+          document.getElementById('msg').textContent=/denied/.test(e2.message)?'كلمة السر غير صحيحة.':'تعذر التحميل. حاولي مرة أخرى.';
+        });
+      }else if(/denied/.test(e.message)){
+        document.getElementById('msg').textContent='كلمة السر غير صحيحة.';
+      }else{
+        document.getElementById('msg').textContent='تعذر التحميل. حاولي مرة أخرى.';
+      }
+    });
+  }
+
+  function render(){
+    document.getElementById('msg').textContent='';
+    document.getElementById('gate').style.display='none';
+    document.getElementById('out').style.display='block';
+    var rows=ROWS.slice().sort(function(a,b){return String(b.time||'').localeCompare(String(a.time||''));});
+    var by={},order=[];
+    rows.forEach(function(x){var k=x.student||'بدون اسم'; if(!by[k]){by[k]=[];order.push(k);} by[k].push(x);});
+    order.sort(function(a,b){return a.localeCompare(b,'ar');});
+    var submitted=rows.filter(function(x){return x.submitted;}).length;
+    document.getElementById('sum').innerHTML='عدد المحاولات: <b>'+ar(rows.length)+'</b> · عدد الطالبات: <b>'+ar(order.length)+
+      '</b> · وحدات مكتملة: <b>'+ar(submitted)+'</b>'+(MODE==='pa'?' · <span style="color:#9a6a12">الدرجات هنا يحدّدها الخادم المشترك</span>':'');
+    document.getElementById('byStudent').innerHTML=order.map(function(k,i){
+      var list=by[k], latest=list[0];
+      var units={}; list.forEach(function(x){units[x.paper]=1;});
+      var done=list.filter(function(x){return x.submitted&&x.total;});
+      var best=done.length?Math.max.apply(null,done.map(function(x){return x.score||0;})):null;
+      return '<tr><td>'+ar(i+1)+'</td><td>'+esc(k)+'</td><td>'+ar(Object.keys(units).length)+'</td><td>'+ar(list.length)+
+        '</td><td>'+(latest.answered==null?'—':ar(latest.answered))+'</td><td>'+
+        ((MODE==='pa'||!latest.total)?'—':ar(latest.score)+' من '+ar(latest.total))+'</td><td>'+((MODE==='pa'||best==null)?'—':ar(best))+
+        '</td><td>'+fmt(latest.time)+'</td></tr>';
+    }).join('')||'<tr><td colspan="8">لا توجد نتائج بعد.</td></tr>';
+    document.getElementById('all').innerHTML=rows.map(function(x,i){
+      var ok=!!x.submitted;
+      var scoreTxt = (MODE==='pa') ? '—' : (x.total?ar(x.score)+' من '+ar(x.total):'—');
+      return '<tr><td>'+ar(i+1)+'</td><td>'+esc(x.student||'بدون اسم')+'</td><td>'+paperLabel(x.paper,x.unitTitle)+
+        '</td><td>'+(x.answered==null?'—':ar(x.answered))+'</td><td>'+scoreTxt+
+        '</td><td><span class="badge '+(ok?'ok':'part')+'">'+(ok?'مكتملة':'بدأت ولم تكمل')+'</span></td><td>'+fmt(x.time)+
+        '</td><td>'+(MODE==='tk'&&x.id?'<button class="del" data-id="'+x.id+'">حذف</button>':'')+'</td></tr>';
+    }).join('')||'<tr><td colspan="8">لا توجد نتائج بعد.</td></tr>';
+    [].slice.call(document.querySelectorAll('.del')).forEach(function(b){
+      b.addEventListener('click',function(){
+        if(!confirm('حذف هذه المحاولة نهائياً؟')) return;
+        rpc('tk_delete',{p_pass:PW,p_id:Number(b.getAttribute('data-id'))})
+          .then(function(){ ROWS=ROWS.filter(function(x){return String(x.id)!==b.getAttribute('data-id');}); render(); })
+          .catch(function(){ alert('تعذر الحذف.'); });
+      });
+    });
+  }
+
+  function csv(){
+    var l=['الاسم,الوحدة,الأسئلة المجابة,الدرجة,من,الحالة,الوقت'];
+    ROWS.forEach(function(x){
+      l.push([x.student,paperLabel(x.paper,x.unitTitle),x.answered==null?'':x.answered,x.score==null?'':x.score,
+              x.total==null?'':x.total,x.submitted?'مكتملة':'بدأت ولم تكمل',x.time||'']
+        .map(function(v){return '"'+String(v).replace(/"/g,'""')+'"';}).join(','));
+    });
+    var b=new Blob(['\ufeff'+l.join('\n')],{type:'text/csv;charset=utf-8'});
+    var a=document.createElement('a'); a.href=URL.createObjectURL(b);
+    a.download='takhassusi-results.csv'; a.click();
+  }
+
+  document.getElementById('f').addEventListener('submit',function(e){
+    e.preventDefault();
+    PW=document.getElementById('pw').value;
+    if(!PW) return;
+    load();
+  });
+  document.getElementById('csv').addEventListener('click',csv);
+  document.getElementById('refresh').addEventListener('click',load);
+})();
+</script>
+</body>
+</html>
