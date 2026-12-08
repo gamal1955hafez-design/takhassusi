@@ -177,6 +177,32 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
 footer .b{font-weight:900;font-size:17px}
 footer .s{font-size:13.5px;color:#cfc9b8}
 
+.tblwrap{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:12px;background:#fff}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;min-width:420px}
+.tbl th,.tbl td{padding:10px 14px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl thead th{background:var(--navy);color:#fff;font-weight:800;font-size:14px}
+.tbl tbody tr:nth-child(even){background:#faf7f0}
+.tbl tbody tr:last-child td{border-bottom:0}
+.extlink{margin:10px 0}
+.extlink a{display:inline-block;background:var(--cream);border:1px solid var(--gold);color:var(--navy);
+  font-weight:800;border-radius:999px;padding:7px 16px;text-decoration:none;font-size:14px}
+.extlink a:hover{background:#fff}
+.schulte{margin:18px 0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.sh-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}
+.sh-head b{color:var(--navy);font-size:17px}
+.sh-info{font-size:13px;color:#6b7280}
+.sh-btn{margin-inline-start:auto;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:7px 16px;
+  font-family:inherit;font-weight:800;font-size:13px;cursor:pointer}
+.sh-timer{font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums;font-size:15px}
+.sh-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;direction:ltr}
+.sh-grid button{aspect-ratio:1/1;border:1px solid var(--line);background:#faf7f0;border-radius:6px;
+  font-family:inherit;font-weight:800;font-size:13px;color:var(--navy);cursor:pointer;padding:0}
+.sh-grid button:hover{background:#fff;border-color:var(--gold)}
+.sh-grid button.done{background:#e7efe0;color:#5b7a4a;border-color:#c9d8bd}
+.sh-grid button.bad{background:#fbe4e0;border-color:#e0a99f}
+.sh-msg{margin-top:10px;font-weight:800;color:var(--navy);font-size:14px}
+@media (max-width:520px){.sh-grid{gap:3px}.sh-grid button{font-size:10px;border-radius:4px}}
+
 @media (max-width:900px){
   .layout{grid-template-columns:1fr;gap:14px;padding-bottom:40px;min-width:0}
   .layout>*{min-width:0;max-width:100%}
