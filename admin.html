@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة الإدارة · مبادرة المدارس التخصصية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+  .adm-wrap{max-width:1000px;margin:26px auto 60px;padding:0 16px}
+  .adm-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 6px 24px #0000000d;margin-bottom:18px}
+  .adm-card.narrow{max-width:480px;margin:40px auto}
+  .adm-card h1{font-size:26px;color:var(--navy);margin:0 0 6px}
+  .adm-card h2{font-size:19px;color:var(--navy);margin:0 0 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .adm-sub{margin:0 0 16px;color:var(--muted);font-size:15.5px;line-height:1.9}
+  .fld{display:block;margin:0 0 12px}
+  .fld span{display:block;font-weight:700;color:var(--navy);margin-bottom:6px;font-size:15px}
+  .fld input,.adm-card textarea{width:100%;font-family:inherit;font-size:15.5px;padding:11px 13px;
+    border:1.5px solid #c7cedb;border-radius:10px;background:#fff;color:var(--ink)}
+  .fld input:focus,.adm-card textarea:focus{outline:none;border-color:var(--gold)}
+  .adm-err{color:var(--red);font-weight:700;min-height:22px;font-size:15px}
+  .adm-msg{color:#1e7a37;font-weight:700;font-size:15px;margin-inline-start:10px}
+  .adm-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin:22px 0 18px}
+  .adm-head h1{font-size:27px;color:var(--navy);margin:0}
+  .adm-head .adm-sub{margin:2px 0 0;font-size:14px}
+  .adm-head-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--line)}
+  .btn.ghost:hover{background:var(--cream);color:var(--navy)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .row3{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px}
+  .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+  table.adm-tbl{width:100%;border-collapse:collapse;font-size:15px;background:#fff}
+  table.adm-tbl th,table.adm-tbl td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+  table.adm-tbl th{background:var(--cream);color:var(--navy);font-weight:900}
+  table.adm-tbl tr:last-child td{border-bottom:0}
+  table.adm-tbl code{background:var(--blue);color:var(--navy);padding:2px 8px;border-radius:6px;
+    font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;letter-spacing:1px}
+  .pill{display:inline-block;padding:2px 10px;border-radius:20px;font-size:13px;font-weight:700}
+  .pill.on{background:#e7f6ea;color:#1e7a37}
+  .pill.off{background:#fdf1dc;color:#9a6a12}
+  .mini{background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px 10px;font:inherit;
+    font-size:13.5px;font-weight:700;color:var(--navy);cursor:pointer;margin-inline-start:6px}
+  .mini:hover{background:var(--cream)}
+  .mini.danger{color:var(--red);border-color:#e8c3bf}
+  .count{background:var(--blue);color:var(--navy);border-radius:20px;padding:1px 12px;font-size:14px}
+  .adm-fine{font-size:13.5px;color:var(--muted);line-height:1.9;margin:8px 0 0}
+  .adm-card.note-card{background:var(--cream)}
+  .adm-card.note-card ul{margin:6px 0 0;padding-inline-start:20px}
+  .adm-card.note-card li{margin-bottom:6px;font-size:14px;color:#4a5164;line-height:1.85}
+  .file-btn{position:relative;overflow:hidden}
+  .tabs{display:flex;gap:8px;margin:0 0 18px}
+  .tabs button{flex:1;background:#fff;border:2px solid var(--line);border-radius:10px;padding:9px 10px;
+    font:inherit;font-weight:700;color:var(--navy);cursor:pointer}
+  .tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .hide{display:none!important}
+  @media(max-width:600px){
+    .row2,.row3{grid-template-columns:1fr}
+    .adm-card{padding:16px}
+    .adm-card h1{font-size:22px}
+    .adm-head h1{font-size:22px}
+    table.adm-tbl{font-size:13.5px}
+    table.adm-tbl th,table.adm-tbl td{padding:8px 9px}
+    .adm-head-actions .btn{font-size:14px;padding:7px 16px}
+  }
+</style>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="index.html"><span class="mark">م</span><b>مبادرة المدارس التخصصية</b></a>
+<nav class="nav"><a href="index.html">الرئيسية</a><a href="basketball.html">كرة السلة</a><a href="volleyball.html">الكرة الطائرة</a><a href="shooting.html">الرماية</a></nav>
+</div></header>
+
+<main id="app"></main>
+
+<footer><div class="wrap">
+<div><div class="b">مبادرة المدارس التخصصية</div>
+<div class="s">لوحة الإدارة · للاستخدام الداخلي</div></div>
+</div></footer>
+
+<script>
+(function(){
+  var SB='https://qsaygcxbxpznyylhmdou.supabase.co';
+  var KEY='sb_publishable_6VuUvs-uAh1dORIwG9-5zg_hvZiLcgw';
+  var SESS='tk-adm-sess-v1';
+  var AR=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  var app=document.getElementById('app');
+
+  function ar(n){return String(n==null?'':n).replace(/[0-9]/g,function(d){return AR[+d];});}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;}
+  function qs(s,r){return (r||document).querySelector(s);}
+
+  function sess(){try{return JSON.parse(localStorage.getItem(SESS)||'null');}catch(e){return null;}}
+  function setSess(s){try{if(s)localStorage.setItem(SESS,JSON.stringify(s));else localStorage.removeItem(SESS);}catch(e){}}
+
+  function read(r){
+    return r.text().then(function(t){
+      var j=null;try{j=JSON.parse(t);}catch(e){}
+      if(!r.ok){
+        var msg=(j&&(j.error_description||j.msg||j.message))||('خطأ '+r.status);
+        var e=new Error(msg);e.status=r.status;e.code=(j&&(j.error_code||j.code))||'';throw e;
+      }
+      return j;
+    });
+  }
+  function authPost(path,body){
+    return fetch(SB+'/auth/v1/'+path,{method:'POST',
+      headers:{'apikey':KEY,'Content-Type':'application/json'},
+      body:JSON.stringify(body)}).then(read);
+  }
+  function saveToken(r,email){
+    var s={access_token:r.access_token,refresh_token:r.refresh_token,
+           expires_at:Date.now()+((r.expires_in||3600)*1000),email:email};
+    setSess(s);return s;
+  }
+  function ensure(){
+    var s=sess();
+    if(!s) return Promise.reject(new Error('لسه مسجلتيش دخول.'));
+    if(s.expires_at&&s.expires_at-60000>Date.now()) return Promise.resolve(s);
+    return authPost('token?grant_type=refresh_token',{refresh_token:s.refresh_token})
+      .then(function(r){return saveToken(r,s.email);})
+      .catch(function(e){setSess(null);throw e;});
+  }
+  function api(method,path,body,prefer){
+    return ensure().then(function(s){
+      var h={'apikey':KEY,'Authorization':'Bearer '+s.access_token,'Content-Type':'application/json'};
+      if(prefer)h['Prefer']=prefer;
+      return fetch(SB+'/rest/v1/'+path,{method:method,headers:h,body:body?JSON.stringify(body):undefined}).then(read);
+    });
+  }
+
+  function newCode(){
+    var a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',s='';
+    for(var i=0;i<6;i++)s+=a[Math.floor(Math.random()*a.length)];
+    return s;
+  }
+  function digits(n){return ar(n);}
+
+  /* ---------- التوجيه ---------- */
+  function render(){
+    app.innerHTML='';
+    var s=sess();
+    if(!s) return authScreen();
+    ensure().then(function(){return api('GET','tk_admins?select=email&limit=1');})
+      .then(function(rows){
+        if(!rows||!rows.length){
+          setSess(null);
+          return authScreen('الحساب ده مش مسجل كأدمن. سجّلي دخول بالإيميل المسجل.');
+        }
+        dash(s);
+      })
+      .catch(function(e){
+        if(e&&(e.status===401||e.status===400)){setSess(null);return authScreen('انتهت الجلسة، سجّلي دخول تاني.');}
+        app.appendChild(el('div','adm-wrap',
+          '<div class="adm-card narrow"><h1>مشكلة في الاتصال</h1>'+
+          '<p class="adm-sub">'+esc(e.message||'')+'</p>'+
+          '<button class="btn primary" id="rty" type="button">حاولي تاني</button></div>'));
+        qs('#rty',app).addEventListener('click',render);
+      });
+  }
+
+  /* ---------- الدخول / إنشاء الحساب ---------- */
+  function authScreen(note){
+    var wrap=el('div','adm-wrap');
+    wrap.innerHTML=
+      '<div class="adm-card narrow">'+
+      '<h1>لوحة الإدارة</h1>'+
+      '<p class="adm-sub">مبادرة المدارس التخصصية</p>'+
+      '<div class="tabs"><button id="t-in" class="on" type="button">دخول</button>'+
+      '<button id="t-up" type="button">إنشاء حساب</button></div>'+
+      '<div id="box"></div>'+
+      '<div class="adm-err" id="a-err">'+esc(note||'')+'</div>'+
+      '</div>';
+    app.appendChild(wrap);
+    var box=qs('#box',wrap), err=qs('#a-err',wrap);
+
+    function paint(mode){
+      qs('#t-in',wrap).className=(mode==='in'?'on':'');
+      qs('#t-up',wrap).className=(mode==='up'?'on':'');
+      if(mode==='in'){
+        box.innerHTML=
+          '<label class="fld"><span>الإيميل</span><input id="i-mail" type="email" autocomplete="username" dir="ltr"></label>'+
+          '<label class="fld"><span>كلمة المرور</span><input id="i-pass" type="password" autocomplete="current-password" dir="ltr"></label>'+
+          '<button class="btn primary" id="i-go" type="button">دخول</button>'+
+          '<p class="adm-fine" style="margin-top:10px">لو نسيتي كلمة المرور: <button class="mini" id="i-forgot" type="button">ابعتلي رابط تغيير</button></p>';
+        qs('#i-go',box).addEventListener('click',function(){
+          var m=(qs('#i-mail',box).value||'').trim(), p=qs('#i-pass',box).value||'';
+          if(!m||!p){err.textContent='اكتبي الإيميل وكلمة المرور.';return;}
+          err.textContent='';
+          authPost('token?grant_type=password',{email:m,password:p})
+            .then(function(r){saveToken(r,m);render();})
+            .catch(function(e){
+              var t=(e.message||'');
+              if(/invalid/i.test(t)) err.textContent='الإيميل أو كلمة المرور غير صحيحة.';
+              else if(/confirm/i.test(t)) err.textContent='لازم تأكدي الإيميل الأول من الرسالة اللي وصلتك.';
+              else err.textContent=t||'مش قادرة أدخل.';
+            });
+        });
+        qs('#i-pass',box).addEventListener('keydown',function(e){if(e.key==='Enter')qs('#i-go',box).click();});
+        qs('#i-forgot',box).addEventListener('click',function(){
+          var m=(qs('#i-mail',box).value||'').trim();
+          if(!m){err.style.color='#c0392b';err.textContent='اكتبي الإيميل الأول.';return;}
+          authPost('recover',{email:m}).then(function(){
+            err.style.color='#1e7a37';
+            err.textContent='اتبعت رابط التغيير على '+m+'. افتحي الرسالة واضغطي الرابط.';
+          }).catch(function(e){err.textContent=e.message||'مش قادرة أبعت الرابط.';});
+        });
+      }else{
+        box.innerHTML=
+          '<p class="adm-fine" style="margin:0 0 12px">ده لحسابك إنتِ بس، مرة واحدة. اختاري كلمة مرور قوية ومحدش يعرفها.</p>'+
+          '<label class="fld"><span>الإيميل</span><input id="u-mail" type="email" autocomplete="email" dir="ltr" value="gamal1955hafez@gmail.com"></label>'+
+          '<label class="fld"><span>كلمة المرور (٨ أحرف على الأقل)</span><input id="u-pass" type="password" autocomplete="new-password" dir="ltr"></label>'+
+          '<label class="fld"><span>تأكيد كلمة المرور</span><input id="u-pass2" type="password" autocomplete="new-password" dir="ltr"></label>'+
+          '<button class="btn primary" id="u-go" type="button">إنشاء الحساب</button>'+
+          '<p class="adm-fine">هيوصلك إيميل فيه رابط تأكيد. اضغطي عليه، وبعدها ارجعي هنا وسجّلي دخول.</p>';
+        qs('#u-go',box).addEventListener('click',function(){
+          var m=(qs('#u-mail',box).value||'').trim(), p=qs('#u-pass',box).value||'',
+              p2=qs('#u-pass2',box).value||'';
+          if(p.length<8){err.textContent='كلمة المرور قصيرة: ٨ أحرف على الأقل.';return;}
+          if(p!==p2){err.textContent='كلمتا المرور غير متطابقتين.';return;}
+          err.textContent='';
+          authPost('signup',{email:m,password:p})
+            .then(function(r){
+              if(r&&r.access_token){saveToken(r,m);render();return;}
+              err.style.color='#1e7a37';
+              err.textContent='تم إنشاء الحساب. افتحي الإيميل واضغطي رابط التأكيد، وبعدها سجّلي دخول.';
+              paint('in');
+            })
+            .catch(function(e){
+              var t=(e.message||'');
+              if(/already|registered|exists/i.test(t)) err.textContent='الإيميل ده معمول له حساب بالفعل. سجّلي دخول.';
+              else err.textContent=t||'مش قادرة أعمل الحساب.';
+            });
+        });
+      }
+    }
+    qs('#t-in',wrap).addEventListener('click',function(){paint('in');});
+    qs('#t-up',wrap).addEventListener('click',function(){paint('up');});
+    paint('in');
+  }
+
+  /* ---------- اللوحة ---------- */
+  function dash(s){
+    var wrap=el('div','adm-wrap');
+    var head=el('div','adm-head');
+    head.innerHTML='<div><h1>لوحة الإدارة</h1><span class="adm-sub" dir="ltr">'+esc(s.email||'')+'</span></div>'+
+      '<div class="adm-head-actions">'+
+      '<a class="btn ghost" href="results.html">نتائج الطالبات</a>'+
+      '<a class="btn ghost" href="index.html">عرض المنصة</a>'+
+      '<button class="btn ghost" id="out" type="button">خروج</button></div>';
+    wrap.appendChild(head);
+
+    /* إضافة طالبة */
+    var addCard=el('div','adm-card');
+    addCard.innerHTML=
+      '<h2>إضافة طالبة</h2>'+
+      '<div class="row3">'+
+      '<label class="fld"><span>اسم الطالبة</span><input id="n" type="text" placeholder="الاسم الثلاثي"></label>'+
+      '<label class="fld"><span>الصف أو المجموعة (اختياري)</span><input id="g" type="text" placeholder="مثال: ١/٢"></label>'+
+      '<label class="fld"><span>كود الدخول (اختياري)</span><input id="c" type="text" placeholder="تلقائي" dir="ltr"></label>'+
+      '</div>'+
+      '<button class="btn primary" id="add" type="button">إضافة</button>'+
+      '<span class="adm-msg" id="amsg"></span>';
+    wrap.appendChild(addCard);
+
+    /* إضافة مجموعة */
+    var bulkCard=el('div','adm-card');
+    bulkCard.innerHTML=
+      '<h2>إضافة مجموعة</h2>'+
+      '<p class="adm-fine">اسم واحد في كل سطر. تقدري تكتبي «الاسم,الصف,الكود» أو تسيبي الصف والكود فاضيين.</p>'+
+      '<textarea id="bulk" rows="5" placeholder="مريم أحمد محمد&#10;سارة علي,١/٢&#10;نور حسن إبراهيم,,K4M2P7"></textarea>'+
+      '<div style="margin-top:10px"><button class="btn primary" id="bgo" type="button">إضافة الكل</button>'+
+      '<span class="adm-msg" id="bmsg"></span></div>';
+    wrap.appendChild(bulkCard);
+
+    /* القائمة */
+    var listCard=el('div','adm-card');
+    wrap.appendChild(listCard);
+
+    /* CSV */
+    var csvCard=el('div','adm-card');
+    csvCard.innerHTML=
+      '<h2>ملف الطالبات (CSV)</h2>'+
+      '<div class="adm-head-actions">'+
+      '<button class="btn ghost" id="cout" type="button">تصدير CSV</button>'+
+      '<label class="btn ghost file-btn">استيراد CSV<input type="file" id="cin" accept=".csv,text/csv" hidden></label>'+
+      '</div>'+
+      '<span class="adm-msg" id="cmsg"></span>'+
+      '<p class="adm-fine">الملف بأعمدة: الاسم، الصف، الكود، الحالة. يفتح على Excel وGoogle Sheets.</p>';
+    wrap.appendChild(csvCard);
+
+    /* كلمة المرور */
+    var passCard=el('div','adm-card');
+    passCard.innerHTML=
+      '<h2>كلمة المرور</h2>'+
+      '<p class="adm-fine" style="margin:0 0 12px">لو عايزة تغيّريها، هنبعتلك رابط على إيميلك تحطي منه كلمة مرور جديدة.</p>'+
+      '<button class="btn ghost" id="pgo" type="button">إرسال رابط تغيير كلمة المرور</button>'+
+      '<span class="adm-msg" id="pmsg"></span>';
+    wrap.appendChild(passCard);
+
+    /* ملاحظة */
+    var note=el('div','adm-card note-card');
+    note.innerHTML=
+      '<h2>ملاحظات</h2>'+
+      '<ul>'+
+      '<li>الأسماء محفوظة في قاعدة بيانات الموقع، وتظهر من أي جهاز تدخلي منه بإيميلك وكلمة المرور.</li>'+
+      '<li>محدش غيرك يقدر يقرأها: قاعدة البيانات مقفولة على حسابك بالذات.</li>'+
+      '<li>مفيش أسماء طالبات في أي ملف من ملفات الموقع ولا في الريبو.</li>'+
+      '<li>لو حصل حاجة في النت، الأسماء تفضل موجودة؛ مش هتضيع بمسح المتصفح.</li>'+
+      '</ul>';
+    wrap.appendChild(note);
+    app.appendChild(wrap);
+
+    qs('#out',head).addEventListener('click',function(){setSess(null);render();});
+
+    /* ---- تحميل القائمة ---- */
+    var rows=[], shown=100;
+
+    function load(){
+      listCard.innerHTML='<h2>الطالبات</h2><p class="adm-fine">جارٍ التحميل...</p>';
+      return api('GET','tk_students?select=id,name,code,grp,active,added_at&order=added_at.asc')
+        .then(function(d){rows=d||[];paintList();})
+        .catch(function(e){
+          listCard.innerHTML='<h2>الطالبات</h2><p class="adm-fine">مش قادرة أحمّل القائمة: '+esc(e.message||'')+'</p>';
+        });
+    }
+
+    function paintList(){
+      var q='';
+      listCard.innerHTML=
+        '<h2>الطالبات <span class="count">'+digits(rows.length)+'</span><span class="adm-msg" id="linfo"></span></h2>'+
+        (rows.length
+          ? '<label class="fld"><span>بحث بالاسم أو الكود</span><input id="q" type="text" placeholder="اكتبي للبحث"></label>'+
+            '<div class="tbl-wrap"><table class="adm-tbl"><thead><tr><th>#</th><th>الاسم</th><th>الصف</th><th>الكود</th><th>الحالة</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>'+
+            '<button class="btn ghost" id="more" type="button" style="margin-top:10px;display:none"></button>'
+          : '<p class="adm-fine">لا توجد طالبات بعد. أضيفي الأولى من فوق.</p>');
+      var tb=qs('#tb',listCard), qEl=qs('#q',listCard), more=qs('#more',listCard), info=qs('#linfo',listCard);
+
+      function paint(){
+        if(!tb) return;
+        var f=(qEl.value||'').trim().toLowerCase(), list=[];
+        rows.forEach(function(m){
+          if(!f||(m.name||'').toLowerCase().indexOf(f)>=0||(m.code||'').toLowerCase().indexOf(f)>=0) list.push(m);
+        });
+        var page=list.slice(0,shown);
+        tb.innerHTML=page.map(function(m,i){
+          return '<tr>'+
+            '<td>'+digits(i+1)+'</td>'+
+            '<td>'+esc(m.name)+'</td>'+
+            '<td>'+(m.grp?esc(m.grp):'—')+'</td>'+
+            '<td><code>'+esc(m.code)+'</code></td>'+
+            '<td>'+(m.active===false?'<span class="pill off">موقوف</span>':'<span class="pill on">نشط</span>')+'</td>'+
+            '<td><button class="mini" type="button" data-t="'+esc(m.id)+'">'+(m.active===false?'تفعيل':'إيقاف')+'</button>'+
+            '<button class="mini danger" type="button" data-d="'+esc(m.id)+'">حذف</button></td></tr>';
+        }).join('');
+        if(info) info.textContent=(list.length===rows.length)?'':(digits(list.length)+' نتيجة');
+        if(more){
+          if(list.length>page.length){more.style.display='';more.textContent='عرض المزيد ('+digits(list.length-page.length)+' متبقٍ)';}
+          else more.style.display='none';
+        }
+      }
+      if(qEl) qEl.addEventListener('input',function(){shown=100;paint();});
+      if(more) more.addEventListener('click',function(){shown+=200;paint();});
+      paint();
+
+      listCard.addEventListener('click',function(ev){
+        var t=ev.target;
+        if(!t||t.tagName!=='BUTTON') return;
+        var tid=t.getAttribute('data-t');
+        if(tid){
+          var m=null; rows.forEach(function(x){if(x.id===tid)m=x;});
+          if(!m) return;
+          api('PATCH','tk_students?id=eq.'+tid,{active:!(m.active!==false)})
+            .then(load).catch(function(e){alert('مش قادرة أعدّل: '+e.message);});
+          return;
+        }
+        var del=t.getAttribute('data-d');
+        if(del){
+          if(!confirm('حذف الطالبة من القائمة؟')) return;
+          api('DELETE','tk_students?id=eq.'+del)
+            .then(load).catch(function(e){alert('مش قادرة أحذف: '+e.message);});
+        }
+      });
+    }
+
+    /* ---- إضافة واحدة ---- */
+    function addOne(name,grp,code){
+      var body={name:name,code:(code||newCode()).toUpperCase(),active:true};
+      if(grp) body.grp=grp;
+      return api('POST','tk_students',body,'return=minimal');
+    }
+    qs('#add',addCard).addEventListener('click',function(){
+      var nm=(qs('#n',addCard).value||'').trim(),
+          gp=(qs('#g',addCard).value||'').trim(),
+          cd=(qs('#c',addCard).value||'').trim();
+      var msg=qs('#amsg',addCard);
+      if(!nm){msg.style.color='#c0392b';msg.textContent='اكتبي اسم الطالبة.';return;}
+      msg.style.color='';
+      addOne(nm,gp,cd)
+        .then(function(){
+          qs('#n',addCard).value='';qs('#g',addCard).value='';qs('#c',addCard).value='';
+          msg.textContent='أُضيفت '+nm+'.';
+          return load();
+        })
+        .catch(function(e){
+          msg.style.color='#c0392b';
+          msg.textContent=/duplicate|unique/i.test(e.message||'')?'الكود مستخدم بالفعل، جرّبي كود تاني.':('مش قادرة أضيف: '+e.message);
+        });
+    });
+
+    /* ---- إضافة مجموعة ---- */
+    qs('#bgo',bulkCard).addEventListener('click',function(){
+      var lines=(qs('#bulk',bulkCard).value||'').split(/\n/), jobs=[], msg=qs('#bmsg',bulkCard);
+      var bad=0;
+      lines.forEach(function(ln){
+        ln=(ln||'').trim(); if(!ln) return;
+        var p=ln.split(/[,;\t]/);
+        var nm=(p[0]||'').trim();
+        if(!nm){bad++;return;}
+        jobs.push({n:nm,g:(p[1]||'').trim(),c:(p[2]||'').trim()});
+      });
+      if(!jobs.length){msg.style.color='#c0392b';msg.textContent='مفيش أسماء في الخانة.';return;}
+      msg.style.color='';msg.textContent='جارٍ الإضافة...';
+      var ok=0;
+      (function next(i){
+        if(i>=jobs.length){
+          msg.textContent='أُضيفت '+digits(ok)+' طالبة'+(bad?(' · '+digits(bad)+' سطر مرفوض'):'')+'.';
+          qs('#bulk',bulkCard).value='';
+          load();return;
+        }
+        var j=jobs[i];
+        addOne(j.n,j.g,j.c).then(function(){ok++;}).catch(function(){}).then(function(){next(i+1);});
+      })(0);
+    });
+
+    /* ---- CSV ---- */
+    function download(name,text,mime){
+      var blob=new Blob([text],{type:mime}), a=document.createElement('a');
+      a.href=URL.createObjectURL(blob);a.download=name;
+      document.body.appendChild(a);a.click();document.body.removeChild(a);
+      setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+    }
+    qs('#cout',csvCard).addEventListener('click',function(){
+      var lines=['الاسم,الصف,الكود,الحالة'];
+      rows.forEach(function(m){
+        lines.push('"'+(m.name||'').replace(/"/g,'""')+'","'+(m.grp||'')+'",'+m.code+','+(m.active===false?'موقوف':'نشط'));
+      });
+      download('students.csv','\ufeff'+lines.join('\r\n'),'text/csv;charset=utf-8');
+    });
+    qs('#cin',csvCard).addEventListener('change',function(e){
+      var f=e.target.files&&e.target.files[0]; if(!f) return;
+      var rd=new FileReader(), msg=qs('#cmsg',csvCard);
+      rd.onload=function(){
+        var txt=String(rd.result||'').replace(/^\ufeff/,'');
+        var jobs=[];
+        txt.split(/\r?\n/).forEach(function(ln,idx){
+          ln=ln.trim(); if(!ln) return;
+          if(idx===0&&/الاسم|name/i.test(ln)) return;
+          var p=ln.split(',');
+          var nm=(p[0]||'').replace(/^"|"$/g,'').trim();
+          var gp=(p[1]||'').replace(/^"|"$/g,'').trim();
+          var cd=(p[2]||'').replace(/^"|"$/g,'').trim().toUpperCase();
+          var st=(p[3]||'').trim();
+          if(!nm) return;
+          jobs.push({n:nm,g:gp,c:cd,act:!/موقوف|inactive|off/i.test(st)});
+        });
+        msg.style.color='';msg.textContent='جارٍ الاستيراد...';
+        var ok=0;
+        (function next(i){
+          if(i>=jobs.length){
+            msg.textContent='أُضيفت '+digits(ok)+' طالبة من الملف.';
+            load();return;
+          }
+          var j=jobs[i], body={name:j.n,code:(j.c||newCode()).toUpperCase(),active:j.act};
+          if(j.g) body.grp=j.g;
+          api('POST','tk_students',body,'return=minimal')
+            .then(function(){ok++;}).catch(function(){}).then(function(){next(i+1);});
+        })(0);
+      };
+      rd.readAsText(f,'utf-8');
+    });
+
+    /* ---- كلمة المرور ---- */
+    qs('#pgo',passCard).addEventListener('click',function(){
+      var msg=qs('#pmsg',passCard);
+      authPost('recover',{email:(s.email||'')})
+        .then(function(){msg.textContent='اتبعت على '+esc(s.email)+'. افتحي الرسالة واضغطي الرابط.';})
+        .catch(function(e){msg.style.color='#c0392b';msg.textContent=e.message||'مش قادرة أبعت الرابط.';});
+    });
+
+    load();
+  }
+
+  render();
+})();
+</script>
+</body></html>
