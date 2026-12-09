@@ -338,3 +338,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[
 .shpaper{margin:18px 0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;overflow-x:auto}
 .shpaper table{border-collapse:collapse;width:100%;direction:ltr}
 .shpaper td{border:1px solid var(--line);text-align:center;padding:6px 2px;font-size:clamp(10px,2.6vw,14px);font-variant-numeric:tabular-nums}
+.tbl2{min-width:0}
+.tbl2 th:first-child,.tbl2 td:first-child{width:64%}
+.tbl2 th:last-child,.tbl2 td:last-child{width:36%;text-align:center}
