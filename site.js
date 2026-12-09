@@ -253,6 +253,15 @@
   function two(n){ return ('0'+n).slice(-2); }
   function fmt(s){ return ar(Math.floor(s/60))+':'+ar(two(s%60)); }
   function esc(s){ return String(s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  var SUG=['رامية','قناصة','صيّادة','صقر','نجمة','سهم','برق','قمر','نمرة','ضربة'];
+  function stripMarks(v){ return String(v).replace(/[\u0640\u064B-\u0652]/g,''); }
+  function looksLikeName(v){
+    var t=stripMarks(v).trim().split(/\s+/).filter(Boolean);
+    if(t.length>=3) return true;
+    var w=t.filter(function(x){ return /^[\u0621-\u064Aa-zA-Z]{2,}$/.test(x); });
+    return w.length>=2;
+  }
+  var NAMEMSG='اللقب لازم يكون مستعار، مش اسمك. جرّبي لقب زي «رامية ٤٧».';
   function rpc(fn,args){
     return fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify(args||{})})
       .then(function(r){ return r.text().then(function(t){
@@ -273,15 +282,24 @@
       body.innerHTML='<tr><td colspan="3" class="lempty">تعذّر تحميل القائمة الآن.</td></tr>';
     });
   }
+  var sug=card.querySelector('#shSuggest');
+  if(sug) sug.addEventListener('click', function(){
+    var b=SUG[Math.floor(Math.random()*SUG.length)];
+    nick.value=b+' '+ar(10+Math.floor(Math.random()*90));
+    msg.textContent='خدي اللقب ده، أو غيّريه للي يعجبك.';
+    nick.focus();
+  });
   btn.addEventListener('click', function(){
     var n=(nick.value||'').trim(), s=parseInt(secs.value,10);
     if(n.length<2){ msg.textContent='اكتبي لقباً من حرفين على الأقل.'; nick.focus(); return; }
+    if(looksLikeName(n)){ msg.textContent=NAMEMSG; nick.focus(); return; }
     if(!s || s<5 || s>3600){ msg.textContent='اكتبي الزمن بالثواني بين ٥ و٣٦٠٠.'; secs.focus(); return; }
     btn.disabled=true; msg.textContent='جارٍ الحفظ…';
     rpc('schulte_save',{p_nick:n,p_seconds:s,p_mode:'full'}).then(function(){
       msg.textContent='تم تسجيل نتيجتك: '+fmt(s)+'.'; secs.value=''; load();
     }).catch(function(e){
-      msg.textContent='تعذّر الحفظ'+(e&&e.message?': '+e.message:'')+'.';
+      var m=(e&&e.message)||'';
+      msg.textContent=(m.indexOf('اللقب')>-1||m.indexOf('الزمن')>-1)?m:('تعذّر الحفظ'+(m?': '+m:'')+'.');
     }).then(function(){ btn.disabled=false; });
   });
   load();
