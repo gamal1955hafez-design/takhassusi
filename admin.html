@@ -50,6 +50,7 @@
   .adm-card.note-card{background:var(--cream)}
   .adm-card.note-card ul{margin:6px 0 0;padding-inline-start:20px}
   .adm-card.note-card li{margin-bottom:6px;font-size:14px;color:#4a5164;line-height:1.85}
+  .msub{display:none}
   .file-btn{position:relative;overflow:hidden}
   .tabs{display:flex;gap:8px;margin:0 0 18px}
   .tabs button{flex:1;background:#fff;border:2px solid var(--line);border-radius:10px;padding:9px 10px;
@@ -64,7 +65,9 @@
     table.adm-tbl{font-size:13.5px}
     table.adm-tbl th,table.adm-tbl td{padding:8px 9px}
     table.adm-tbl th:nth-child(1),table.adm-tbl td:nth-child(1),
+    table.adm-tbl th:nth-child(3),table.adm-tbl td:nth-child(3),
     table.adm-tbl th:nth-child(5),table.adm-tbl td:nth-child(5){display:none}
+    .msub{display:block;font-size:11.5px;color:#5b6274;font-weight:400}
     .mini{font-size:12.5px;padding:3px 8px;margin-inline-start:4px}
     .adm-head-actions .btn{font-size:14px;padding:7px 16px}
   }
@@ -353,7 +356,7 @@
         tb.innerHTML=page.map(function(m,i){
           return '<tr>'+
             '<td>'+digits(i+1)+'</td>'+
-            '<td>'+esc(m.name)+'</td>'+
+            '<td>'+esc(m.name)+(m.grp?'<span class="msub">'+esc(m.grp)+'</span>':'')+'</td>'+
             '<td>'+(m.grp?esc(m.grp):'—')+'</td>'+
             '<td><code>'+esc(m.code)+'</code></td>'+
             '<td>'+(m.active===false?'<span class="pill off">موقوف</span>':'<span class="pill on">نشط</span>')+'</td>'+
