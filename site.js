@@ -125,7 +125,9 @@
     if(!running){ running=true; t0=Date.now(); timer=setInterval(tick,250); }
     if(n === next){
       b.classList.add('done'); b.disabled=true; next++;
-      if(next>100){ stop(); tick(); msg.textContent='أكملت الجدول كله في '+tEl.textContent+' — سجّلي زمنك.'; }
+      if(next>100){ stop(); tick(); msg.textContent='أكملت الجدول كله في '+tEl.textContent+' — سجّلي زمنك تحت.';
+        var el=document.getElementById('shSecs'); if(el && !el.value){ el.value=Math.floor((Date.now()-t0)/1000); }
+        var nk=document.getElementById('shNick'); if(nk) nk.focus({preventScroll:true}); }
     } else {
       b.classList.add('bad'); setTimeout(function(){ b.classList.remove('bad'); }, 400);
     }
@@ -235,4 +237,52 @@
     inp.addEventListener('input',function(){ renderSheet(inp.value.trim()); });
     document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!sheet.hidden) closeSheet(); });
   }
+})();
+
+/* ---------- قائمة الترتيب: جدول شولتيه (ألقاب فقط، النتائج في قاعدة البيانات) ---------- */
+(function(){
+  var card=document.querySelector('.leadcard');
+  if(!card) return;
+  var SB='https://qsaygcxbxpznyylhmdou.supabase.co';
+  var KEY='sb_publishable_6VuUvs-uAh1dORIwG9-5zg_hvZiLcgw';
+  var AR=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  var nick=card.querySelector('#shNick'), secs=card.querySelector('#shSecs'),
+      btn=card.querySelector('#shSave'), msg=card.querySelector('#shMsg'),
+      body=card.querySelector('#shTopBody');
+  function ar(n){ return String(n).replace(/[0-9]/g,function(d){ return AR[+d]; }); }
+  function two(n){ return ('0'+n).slice(-2); }
+  function fmt(s){ return ar(Math.floor(s/60))+':'+ar(two(s%60)); }
+  function esc(s){ return String(s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function rpc(fn,args){
+    return fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify(args||{})})
+      .then(function(r){ return r.text().then(function(t){
+        var j=null; try{ j=JSON.parse(t); }catch(e){}
+        if(!r.ok){ var err=new Error((j&&j.message)||'error'); err.status=r.status; throw err; }
+        return j; }); });
+  }
+  function load(){
+    rpc('schulte_top',{p_limit:10}).then(function(rows){
+      if(!rows || !rows.length){
+        body.innerHTML='<tr><td colspan="3" class="lempty">لسه مفيش نتائج مسجّلة — كوني أول واحدة.</td></tr>';
+        return;
+      }
+      body.innerHTML=rows.map(function(r,i){
+        return '<tr><td class="lrank">'+ar(i+1)+'</td><td>'+esc(r.nick)+'</td><td class="ltime">'+fmt(r.seconds)+'</td></tr>';
+      }).join('');
+    }).catch(function(){
+      body.innerHTML='<tr><td colspan="3" class="lempty">تعذّر تحميل القائمة الآن.</td></tr>';
+    });
+  }
+  btn.addEventListener('click', function(){
+    var n=(nick.value||'').trim(), s=parseInt(secs.value,10);
+    if(n.length<2){ msg.textContent='اكتبي لقباً من حرفين على الأقل.'; nick.focus(); return; }
+    if(!s || s<5 || s>3600){ msg.textContent='اكتبي الزمن بالثواني بين ٥ و٣٦٠٠.'; secs.focus(); return; }
+    btn.disabled=true; msg.textContent='جارٍ الحفظ…';
+    rpc('schulte_save',{p_nick:n,p_seconds:s,p_mode:'full'}).then(function(){
+      msg.textContent='تم تسجيل نتيجتك: '+fmt(s)+'.'; secs.value=''; load();
+    }).catch(function(e){
+      msg.textContent='تعذّر الحفظ'+(e&&e.message?': '+e.message:'')+'.';
+    }).then(function(){ btn.disabled=false; });
+  });
+  load();
 })();

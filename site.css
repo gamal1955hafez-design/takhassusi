@@ -341,3 +341,19 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[
 .tbl2{min-width:0}
 .tbl2 th:first-child,.tbl2 td:first-child{width:64%}
 .tbl2 th:last-child,.tbl2 td:last-child{width:36%;text-align:center}
+
+.leadcard{margin:18px 0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.leadcard p{margin:6px 0}
+.leadrow{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 4px}
+.leadrow input{flex:1 1 170px;min-width:140px;padding:10px 12px;border:1px solid #c7cedb;border-radius:10px;font:inherit;background:#fff}
+.leadrow button{flex:0 0 auto;padding:10px 20px;border:0;border-radius:10px;background:var(--navy);color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.leadrow button:disabled{opacity:.6}
+.leadmsg{margin:4px 0 10px;font-weight:700;color:var(--navy);min-height:20px}
+.leadtable{width:100%;border-collapse:collapse;font-size:15px}
+.leadtable th,.leadtable td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:right}
+.leadtable thead th{background:var(--navy);color:#fff;font-size:14px;font-weight:800}
+.leadtable tbody tr:nth-child(even){background:#faf7f0}
+.leadtable tbody tr:last-child td{border-bottom:0}
+.leadtable td.lrank{width:56px;color:var(--gold);font-weight:900}
+.leadtable td.ltime{width:92px;font-weight:800;color:var(--navy);white-space:nowrap}
+.leadtable td.lempty{color:#6b7280;text-align:center}
