@@ -296,3 +296,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[
 .tkbar.saved .tkwho{display:inline;font-weight:700;color:var(--navy);font-size:14.5px}
 .tkbar.saved .tkchg{display:inline;background:none;border:1px solid var(--line);border-radius:20px;padding:3px 12px;font:inherit;font-size:13px;color:var(--navy);cursor:pointer}
 .tkbar.saved .wrap{padding-top:5px;padding-bottom:5px}
+
+/* chapter photographs */
+.fig.photo img{aspect-ratio:3/2;object-fit:cover}
+.fig-side{margin:14px 0 16px}
+@media (min-width:820px){
+  .section.has-side{display:flow-root}
+  .fig-side{float:right;width:238px;margin:6px 0 14px 22px;padding:8px}
+  .fig-side figcaption{font-size:12px;line-height:1.45}
+  .fig-side + .game, .section.has-side .game{clear:none}
+}
