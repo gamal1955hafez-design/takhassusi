@@ -357,3 +357,19 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[
 .leadtable td.lrank{width:56px;color:var(--gold);font-weight:900}
 .leadtable td.ltime{width:92px;font-weight:800;color:var(--navy);white-space:nowrap}
 .leadtable td.lempty{color:#6b7280;text-align:center}
+
+.spotgame{margin:16px 0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.spot-hint{margin:0 0 12px;color:#4b5563}
+.spot-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.spot-fig{margin:0}
+.spot-fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#eef1ea}
+.spot-fig figcaption{text-align:center;font-size:13px;color:#6b7280;padding-top:6px}
+.spot-wrap{position:relative}
+.spot-hot{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:manipulation}
+.spot-hot circle.ring{fill:none;stroke:#c9a227;stroke-width:7}
+.spot-bar{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.spot-count{font-weight:900;color:var(--navy);font-size:18px;min-width:76px}
+.spot-btn{padding:9px 18px;border:0;border-radius:10px;background:var(--navy);color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.spot-btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.spot-msg{margin:8px 0 0;font-weight:800;color:#1e7a37;min-height:22px}
+@media(max-width:760px){.spot-pair{grid-template-columns:1fr}}

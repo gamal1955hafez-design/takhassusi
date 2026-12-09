@@ -286,3 +286,48 @@
   });
   load();
 })();
+
+/* ---------- لعبة الفروق العشرة في الرماية ---------- */
+(function(){
+  var g=document.getElementById('spotGame');
+  if(!g) return;
+  var hot=document.getElementById('spotHot'),
+      cnt=document.getElementById('spotCount'),
+      msg=document.getElementById('spotMsg'),
+      solve=document.getElementById('spotSolve'),
+      again=document.getElementById('spotAgain');
+  var SPOTS=[[200,240,38],[680,170,42],[552,330,52],[388,314,36],[255,285,32],
+             [457,304,28],[635,90,48],[200,140,30],[300,358,38],[200,384,26]];
+  var NS='http://www.w3.org/2000/svg';
+  var AR=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  var found=[];
+  function ar(n){ return String(n).replace(/[0-9]/g,function(d){ return AR[+d]; }); }
+  function ring(i){
+    var c=document.createElementNS(NS,'circle');
+    c.setAttribute('cx',SPOTS[i][0]); c.setAttribute('cy',SPOTS[i][1]);
+    c.setAttribute('r',SPOTS[i][2]); c.setAttribute('class','ring');
+    hot.appendChild(c);
+  }
+  function paint(){ cnt.textContent=ar(found.length)+' / ١٠'; }
+  function reset(){ found=[]; hot.innerHTML=''; msg.textContent=''; paint(); }
+  hot.addEventListener('click', function(ev){
+    var r=hot.getBoundingClientRect();
+    if(!r.width||!r.height) return;
+    var x=(ev.clientX-r.left)/r.width*800, y=(ev.clientY-r.top)/r.height*520;
+    var best=-1, bd=1e9;
+    for(var i=0;i<SPOTS.length;i++){
+      var dx=x-SPOTS[i][0], dy=y-SPOTS[i][1], d=Math.sqrt(dx*dx+dy*dy);
+      if(d<=SPOTS[i][2] && d<bd){ bd=d; best=i; }
+    }
+    if(best<0){ msg.textContent='مش هنا… جرّبي تاني.'; return; }
+    if(found.indexOf(best)>-1){ msg.textContent='دي واحدة لقيتيها قبل كده.'; return; }
+    found.push(best); ring(best); paint(); msg.textContent='';
+    if(found.length===SPOTS.length){ msg.textContent='برافو! لقيتي الفروق العشرة كلها.'; }
+  });
+  solve.addEventListener('click', function(){
+    for(var i=0;i<SPOTS.length;i++){ if(found.indexOf(i)<0){ found.push(i); ring(i); } }
+    paint(); msg.textContent='دول الفروق العشرة كلها.';
+  });
+  again.addEventListener('click', reset);
+  paint();
+})();
