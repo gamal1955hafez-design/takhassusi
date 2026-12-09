@@ -254,6 +254,10 @@
   function fmt(s){ return ar(Math.floor(s/60))+':'+ar(two(s%60)); }
   function esc(s){ return String(s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   var SUG=['رامية','قناصة','صيّادة','صقر','نجمة','سهم','برق','قمر','نمرة','ضربة'];
+  function makeNick(){
+    var b=SUG[Math.floor(Math.random()*SUG.length)];
+    return b+' '+ar(10+Math.floor(Math.random()*90));
+  }
   function stripMarks(v){ return String(v).replace(/[\u0640\u064B-\u0652]/g,''); }
   function looksLikeName(v){
     var t=stripMarks(v).trim().split(/\s+/).filter(Boolean);
@@ -282,10 +286,10 @@
       body.innerHTML='<tr><td colspan="3" class="lempty">تعذّر تحميل القائمة الآن.</td></tr>';
     });
   }
+  if(nick && !nick.value) nick.value=makeNick();
   var sug=card.querySelector('#shSuggest');
   if(sug) sug.addEventListener('click', function(){
-    var b=SUG[Math.floor(Math.random()*SUG.length)];
-    nick.value=b+' '+ar(10+Math.floor(Math.random()*90));
+    nick.value=makeNick();
     msg.textContent='خدي اللقب ده، أو غيّريه للي يعجبك.';
     nick.focus();
   });
