@@ -113,6 +113,10 @@
       return j;
     });
   }
+  var PAGE=location.origin+location.pathname;
+  function authGet(path,token){
+    return fetch(SB+'/auth/v1/'+path,{headers:{'apikey':KEY,'Authorization':'Bearer '+token}}).then(read);
+  }
   function authPost(path,body){
     return fetch(SB+'/auth/v1/'+path,{method:'POST',
       headers:{'apikey':KEY,'Content-Type':'application/json'},
@@ -147,11 +151,32 @@
   function digits(n){return ar(n);}
 
   /* ---------- التوجيه ---------- */
+  function takeHash(){
+    var h=location.hash||'';
+    if(h.indexOf('access_token=')<0) return null;
+    var p={};
+    h.replace(/^#/,'').split('&').forEach(function(kv){
+      var a=kv.split('='); if(a[0]) p[a[0]]=decodeURIComponent(a[1]||'');
+    });
+    try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
+    return p;
+  }
   function render(){
     app.innerHTML='';
+    var hp=takeHash();
+    if(hp&&hp.access_token){
+      var ns={access_token:hp.access_token,refresh_token:hp.refresh_token||'',
+              expires_at:Date.now()+((parseInt(hp.expires_in,10)||3600)*1000),email:''};
+      setSess(ns);
+      if(hp.type==='recovery') return newPassScreen(ns);
+    }
     var s=sess();
     if(!s) return authScreen();
-    ensure().then(function(){return api('GET','tk_admins?select=email&limit=1');})
+    ensure().then(function(s2){
+        if(s2.email) return null;
+        return authGet('user',s2.access_token).then(function(u){s2.email=(u&&u.email)||'';setSess(s2);}).catch(function(){});
+      })
+      .then(function(){return api('GET','tk_admins?select=email&limit=1');})
       .then(function(rows){
         if(!rows||!rows.length){
           setSess(null);
@@ -167,6 +192,36 @@
           '<button class="btn primary" id="rty" type="button">حاولي تاني</button></div>'));
         qs('#rty',app).addEventListener('click',render);
       });
+  }
+
+  /* ---------- تعيين كلمة مرور جديدة (من رابط الإيميل) ---------- */
+  function newPassScreen(s){
+    var wrap=el('div','adm-wrap');
+    wrap.innerHTML=
+      '<div class="adm-card narrow">'+
+      '<h1>كلمة مرور جديدة</h1>'+
+      '<p class="adm-sub">اكتبي كلمة المرور الجديدة مرتين.</p>'+
+      '<label class="fld"><span>كلمة المرور الجديدة (٨ أحرف على الأقل)</span><input id="np" type="password" autocomplete="new-password" dir="ltr"></label>'+
+      '<label class="fld"><span>تأكيد كلمة المرور</span><input id="np2" type="password" autocomplete="new-password" dir="ltr"></label>'+
+      '<div class="adm-err" id="nperr"></div>'+
+      '<button class="btn primary" id="npgo" type="button">حفظ</button>'+
+      '</div>';
+    app.appendChild(wrap);
+    qs('#npgo',wrap).addEventListener('click',function(){
+      var p=qs('#np',wrap).value||'', p2=qs('#np2',wrap).value||'', err=qs('#nperr',wrap);
+      if(p.length<8){err.textContent='كلمة المرور قصيرة: ٨ أحرف على الأقل.';return;}
+      if(p!==p2){err.textContent='كلمتا المرور غير متطابقتين.';return;}
+      err.textContent='';
+      fetch(SB+'/auth/v1/user',{method:'PUT',
+        headers:{'apikey':KEY,'Authorization':'Bearer '+s.access_token,'Content-Type':'application/json'},
+        body:JSON.stringify({password:p})}).then(read)
+        .then(function(u){
+          s.email=(u&&u.email)||s.email||'';setSess(s);
+          err.style.color='#1e7a37';err.textContent='تم الحفظ.';
+          setTimeout(render,600);
+        })
+        .catch(function(e){err.textContent=e.message||'مش قادرة أحفظ كلمة المرور.';});
+    });
   }
 
   /* ---------- الدخول / إنشاء الحساب ---------- */
@@ -210,7 +265,7 @@
         qs('#i-forgot',box).addEventListener('click',function(){
           var m=(qs('#i-mail',box).value||'').trim();
           if(!m){err.style.color='#c0392b';err.textContent='اكتبي الإيميل الأول.';return;}
-          authPost('recover',{email:m}).then(function(){
+          authPost('recover',{email:m,options:{email_redirect_to:PAGE}}).then(function(){
             err.style.color='#1e7a37';
             err.textContent='اتبعت رابط التغيير على '+m+'. افتحي الرسالة واضغطي الرابط.';
           }).catch(function(e){err.textContent=e.message||'مش قادرة أبعت الرابط.';});
@@ -229,7 +284,7 @@
           if(p.length<8){err.textContent='كلمة المرور قصيرة: ٨ أحرف على الأقل.';return;}
           if(p!==p2){err.textContent='كلمتا المرور غير متطابقتين.';return;}
           err.textContent='';
-          authPost('signup',{email:m,password:p})
+          authPost('signup',{email:m,password:p,options:{email_redirect_to:PAGE}})
             .then(function(r){
               if(r&&r.access_token){saveToken(r,m);render();return;}
               err.style.color='#1e7a37';
@@ -239,6 +294,7 @@
             .catch(function(e){
               var t=(e.message||'');
               if(/already|registered|exists/i.test(t)) err.textContent='الإيميل ده معمول له حساب بالفعل. سجّلي دخول.';
+              else if(/signup|not allowed|disabled|forbidden/i.test(t)) err.textContent='إنشاء الحسابات مقفول. الحساب معمول بالفعل، سجّلي دخول من التبويب الأول.';
               else err.textContent=t||'مش قادرة أعمل الحساب.';
             });
         });
@@ -493,7 +549,7 @@
     /* ---- كلمة المرور ---- */
     qs('#pgo',passCard).addEventListener('click',function(){
       var msg=qs('#pmsg',passCard);
-      authPost('recover',{email:(s.email||'')})
+      authPost('recover',{email:(s.email||''),options:{email_redirect_to:PAGE}})
         .then(function(){msg.textContent='اتبعت على '+esc(s.email)+'. افتحي الرسالة واضغطي الرابط.';})
         .catch(function(e){msg.style.color='#c0392b';msg.textContent=e.message||'مش قادرة أبعت الرابط.';});
     });
