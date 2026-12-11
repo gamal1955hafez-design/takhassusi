@@ -18,22 +18,25 @@
       '<div class="adm-card narrow">' +
       '<h1>أهلاً بيكِ</h1>' +
       '<p class="adm-sub">دي أول مرة تفتحي اللوحة. اعملي حسابك إنتِ (المسؤولة عن المنصة) مرة واحدة بس، وبعده تدخلي بيه في أي وقت.</p>' +
+      '<label class="fld"><span>كود الإعداد</span><input id="s-code" type="text" dir="ltr" placeholder="الكود اللي وصل مع اللينك" style="letter-spacing:3px;font-weight:700;text-align:center"></label>' +
       '<label class="fld"><span>اسمك</span><input id="s-name" type="text" placeholder="اكتبي اسمك زي ما تحبي يظهر"></label>' +
       '<label class="fld"><span>كلمة المرور (٦ أحرف على الأقل)</span><input id="s-pass" type="password" dir="ltr" autocomplete="new-password"></label>' +
       '<label class="fld"><span>تأكيد كلمة المرور</span><input id="s-pass2" type="password" dir="ltr" autocomplete="new-password"></label>' +
       '<div class="adm-err" id="s-err"></div>' +
       '<button class="btn primary" id="s-go" type="button">إنشاء الحساب</button>' +
-      '<p class="adm-fine">الحساب ده هو اللي بيضيف الطالبات ويحدد كل واحدة تشوف إيه.</p>' +
+      '<p class="adm-fine">الحساب ده هو اللي بيضيف الطالبات ويحدد كل واحدة تشوف إيه. كود الإعداد بيتكتب مرة واحدة بس، ومن بعد ما الحساب يتعمل الكود بيلغي نفسه.</p>' +
       '</div>';
     app.appendChild(wrap);
     var err = qs('#s-err', wrap);
     qs('#s-go', wrap).addEventListener('click', function () {
+      var c = (qs('#s-code', wrap).value || '').trim().toUpperCase();
       var n = (qs('#s-name', wrap).value || '').trim(), p = qs('#s-pass', wrap).value || '', p2 = qs('#s-pass2', wrap).value || '';
+      if (c.length < 4) return setMsg(err, 'اكتبي كود الإعداد اللي وصل مع اللينك.', true);
       if (n.length < 3) return setMsg(err, 'اكتبي اسمك كامل.', true);
       if (p.length < 6) return setMsg(err, 'كلمة المرور قصيرة: ٦ أحرف على الأقل.', true);
       if (p !== p2) return setMsg(err, 'كلمتا المرور غير متطابقتين.', true);
       setMsg(err, 'جارٍ الإنشاء...');
-      TK2.rpcAnon('tk2_setup', { p_name: n, p_pass: p })
+      TK2.rpcAnon('tk2_setup', { p_name: n, p_pass: p, p_code: c })
         .then(function () { return TK2.signIn(n, p, A); })
         .then(function () { state.profile = A.get(); dash(); })
         .catch(function (e) { setMsg(err, e.message || 'مش قادرة أعمل الحساب.', true); });
