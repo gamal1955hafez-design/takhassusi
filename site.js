@@ -4,7 +4,7 @@
   var AN='٠١٢٣٤٥٦٧٨٩';
   function ar(n){return String(n).replace(/[0-9]/g,function(d){return AN[+d];});}
 
-  document.querySelectorAll('.quiz').forEach(function(quiz){
+  document.querySelectorAll('.quiz:not([data-exam])').forEach(function(quiz){
     var qs=[].slice.call(quiz.querySelectorAll('.q'));
     var state=qs.map(function(){return {done:false,ok:false};});
     var bar=quiz.querySelector('.bar i');
@@ -352,4 +352,102 @@
   });
   again.addEventListener('click', reset);
   paint();
+})();
+
+/* ---------- الاختبار النهائي: تصحيح بعد الإنهاء مع شرح ---------- */
+(function(){
+  var AN='٠١٢٣٤٥٦٧٨٩';
+  function ar(n){return String(n).replace(/[0-9]/g,function(d){return AN[+d];});}
+  var ORD=['الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة'];
+  var AR=['أ','ب','ج','د','هـ','و'];
+  function optLabel(o,i){
+    if(o.querySelector('img')) return 'الصورة '+(ORD[i]||ar(i+1));
+    var t=o.querySelector('.t'); return t?t.textContent:'';
+  }
+  document.querySelectorAll('.quiz[data-exam="1"]').forEach(function(quiz){
+    var qs=[].slice.call(quiz.querySelectorAll('.q'));
+    var picks=qs.map(function(){return [];});
+    var graded=false;
+    var go=quiz.querySelector('.go'), left=quiz.querySelector('.left'),
+        res=quiz.querySelector('.exam-res'), reset=quiz.querySelector('.reset');
+
+    function refresh(){
+      if(graded) return;
+      var n=picks.filter(function(p){return p.length>0;}).length;
+      if(left) left.textContent='أجبتِ عن '+ar(n)+' من '+ar(qs.length);
+      if(go) go.disabled=(n<qs.length);
+    }
+
+    qs.forEach(function(q,qi){
+      var multi=q.getAttribute('data-multi')==='1';
+      var opts=[].slice.call(q.querySelectorAll('.opt'));
+      opts.forEach(function(o,i){
+        o.addEventListener('click',function(){
+          if(graded) return;
+          if(multi){
+            var at=picks[qi].indexOf(i);
+            if(at>-1){picks[qi].splice(at,1);o.classList.remove('sel');}
+            else{picks[qi].push(i);o.classList.add('sel');}
+          }else{
+            picks[qi]=[i];
+            opts.forEach(function(x){x.classList.remove('sel');});
+            o.classList.add('sel');
+          }
+          refresh();
+        });
+      });
+    });
+
+    function grade(){
+      graded=true;
+      var ok=0;
+      qs.forEach(function(q,qi){
+        var want=JSON.parse(q.getAttribute('data-ans')).slice().sort(function(a,b){return a-b;});
+        var got=picks[qi].slice().sort(function(a,b){return a-b;});
+        var opts=[].slice.call(q.querySelectorAll('.opt'));
+        var fb=q.querySelector('.fb');
+        var good=(got.join(',')===want.join(','));
+        if(good) ok++;
+        opts.forEach(function(o,i){
+          o.disabled=true;
+          if(want.indexOf(i)>-1) o.classList.add('ok');
+          else if(got.indexOf(i)>-1) o.classList.add('no');
+        });
+        fb.innerHTML='';
+        fb.className='fb show '+(good?'ok':'no');
+        var line=document.createElement('span');
+        line.textContent=good?'إجابة صحيحة.':('الإجابة الصحيحة: '+want.map(function(i){return AR[i]+') '+optLabel(opts[i],i);}).join(' · '));
+        fb.appendChild(line);
+        var why=q.getAttribute('data-why');
+        if(why){
+          var w=document.createElement('span');
+          w.className='why'; w.textContent=why;
+          fb.appendChild(w);
+        }
+      });
+      if(left) left.textContent='';
+      if(go) go.disabled=true;
+      if(res){
+        res.innerHTML='';
+        res.appendChild(document.createTextNode('نتيجتك: '));
+        var b=document.createElement('b'); b.textContent=ar(ok); res.appendChild(b);
+        res.appendChild(document.createTextNode(' من '+ar(qs.length)+(ok===qs.length?'، كل الإجابات صحيحة.':'، راجعي الشرح تحت كل سؤال.')));
+        res.classList.add('show');
+      }
+    }
+
+    if(go) go.addEventListener('click',grade);
+    if(reset) reset.addEventListener('click',function(){
+      graded=false;
+      picks=qs.map(function(){return [];});
+      qs.forEach(function(q){
+        q.querySelectorAll('.opt').forEach(function(o){o.disabled=false;o.classList.remove('ok','no','sel');});
+        var fb=q.querySelector('.fb'); fb.className='fb'; fb.innerHTML='';
+      });
+      if(res){res.classList.remove('show');res.innerHTML='';}
+      if(go) go.disabled=true;
+      refresh();
+    });
+    refresh();
+  });
 })();
