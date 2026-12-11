@@ -63,7 +63,7 @@
       var note = qs('#pf-note');
       if (note) note.textContent = plat.visibility === 'all'
         ? 'المحتوى المتاح للجميع مفتوح لأي حد، واللي مخصص لمجموعة بيظهر لأعضائها بس.'
-        : 'المنصة دلوقتي مقصورة على مجموعة معينة.';
+        : 'المحتوى المتاح للجميع مفتوح لأي حد، واللي مخصص لمجموعة بيظهر لأعضائها بس.';
       paint(rows);
     }).catch(function (e) {
       var box = qs('#c-list');
@@ -87,7 +87,7 @@
             '<div class="t">' + esc(r.title) + '</div>' +
             '<div class="go">' + (r.visible
               ? '<a href="' + LINKS[s] + '#ch-' + r.chapter + '">افتحي الفصل ←</a>'
-              : '<span>' + esc(r.why || 'مقصور على مجموعة تانية') + '</span>') + '</div>' +
+              : '<span>' + esc(r.why || 'مش ظاهر لمجموعتك') + '</span>') + '</div>' +
             '</div>';
         }).join('') + '</div></div>';
     });

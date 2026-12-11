@@ -104,7 +104,7 @@
       '<p class="adm-sub" id="pf-now">جارٍ التحميل...</p>' +
       '<div class="radios">' +
       '<label><input type="radio" name="pf" value="all" id="pf-all"> مفتوحة للجميع</label>' +
-      '<label><input type="radio" name="pf" value="group" id="pf-grp"> مقصورة على مجموعة</label>' +
+      '<label><input type="radio" name="pf" value="group" id="pf-grp"> تظهر لمجموعة بس</label>' +
       '</div>' +
       '<div class="row2">' +
       '<label class="fld"><span>المجموعة</span><select id="pf-group"></select></label>' +
@@ -112,7 +112,7 @@
       '<button class="btn primary" id="pf-save" type="button">حفظ</button>' +
       '<span class="adm-msg" id="pf-msg"></span></div>' +
       '</div>' +
-      '<p class="adm-fine">الوضع الطبيعي: مفتوحة للجميع. لو حوّلتيها لمجموعة، باقي الزوار مش هيشوفوا المحتوى في صفحة الطالبات، وترجعيها للجميع في أي وقت.</p>';
+      '<p class="adm-fine">الوضع الطبيعي: مفتوحة للجميع. الاختيار التاني <b>فلتر عرض</b> في صفحة الطالبات — مش قفل على صفحات الرياضات، لأنها صفحات عامة ونص الفصول فيها موجود لأي حد عنده الرابط. وترجعيها للجميع في أي وقت.</p>';
     qs('#pf-save', card).addEventListener('click', function () {
       var v = qs('#pf-grp', card).checked ? 'group' : 'all';
       var g = qs('#pf-group', card).value || null;
@@ -130,7 +130,7 @@
     (state.groups || []).forEach(function (g) { if (g.id === p.group_id) gname = g.name; });
     card.innerHTML = p.visibility === 'all'
       ? 'دلوقتي: <b>مفتوحة للجميع</b> — أي حد يقدر يشوف المحتوى المتاح للجميع من غير تسجيل دخول.'
-      : 'دلوقتي: <b>مقصورة على مجموعة «' + esc(gname || '') + '»</b> — غير أعضاء المجموعة مش هيشوفوا المحتوى في صفحة الطالبات.';
+      : 'دلوقتي: <b>بتظهر لمجموعة «' + esc(gname || '') + '»</b> — ده فلتر عرض في صفحة الطالبات: غير أعضاء المجموعة مش هيشوفوا المحتوى هناك، لكن صفحات الرياضات نفسها لسه مفتوحة لأي حد عنده الرابط.';
     var all = qs('#pf-all'), grp = qs('#pf-grp'), sel = qs('#pf-group');
     if (all) all.checked = p.visibility === 'all';
     if (grp) grp.checked = p.visibility !== 'all';
@@ -283,7 +283,8 @@
           '<td class="wrap-cell">' + (gs || '—') + '</td>' +
           '<td>' + (p.active ? '<span class="pill on">مفعّلة</span>' : '<span class="pill off">موقوفة</span>') + '</td>' +
           '<td class="wrap-cell">' +
-          (isOwner ? '' :
+          (isOwner ? '<button class="mini" data-link="' + p.id + '" type="button">لينك تعيين كلمة المرور</button>' :
+            '<button class="mini" data-link="' + p.id + '" type="button">لينك تعيين كلمة المرور</button>' +
             '<button class="mini" data-pass="' + p.id + '" type="button">كلمة مرور جديدة</button>' +
             '<button class="mini" data-groups="' + p.id + '" type="button">المجموعات</button>' +
             '<button class="mini" data-toggle="' + p.id + '" type="button">' + (p.active ? 'إيقاف' : 'تفعيل') + '</button>' +
@@ -295,7 +296,9 @@
     paint();
     box.addEventListener('click', function (ev) {
       var t = ev.target; if (!t || t.tagName !== 'BUTTON') return;
-      var id = t.getAttribute('data-pass');
+      var id = t.getAttribute('data-link');
+      if (id) return linkModal(id);
+      id = t.getAttribute('data-pass');
       if (id) return passModal(id);
       id = t.getAttribute('data-groups');
       if (id) return groupsModal(id);
@@ -312,6 +315,34 @@
         return TK2.rpc('tk2_person_del', { p_id: id }, A)
           .then(loadPeople).catch(function (e) { alert(e.message || 'مش قادرة أحذف.'); });
       }
+    });
+  }
+
+  function linkModal(id) {
+    var p = state.people.filter(function (x) { return x.id === id; })[0];
+    var body = el('div');
+    body.innerHTML = '<p class="adm-fine" style="margin:0 0 10px">لينك بيشتغل مرة واحدة، و<span style="font-weight:700">' + esc(p ? p.name : '') + '</span> تختار بيه كلمة مرورها بنفسها من غير ما حد يعرفها. صلاحيته ٧ أيام.</p>' +
+      '<div class="adm-err" id="m-err">جارٍ التجهيز...</div>';
+    TK2.modal('لينك تعيين كلمة المرور', body, function (close) { close(); }, 'إغلاق');
+    TK2.rpc('tk2_pw_token_create', { p_id: id }, A).then(function (tok) {
+      var base = location.origin + location.pathname.replace(/[^\/]*$/, '');
+      var url = base + 'set-password.html?t=' + tok;
+      var err = qs('#m-err', body);
+      if (err) { err.style.color = '#1e7a37'; err.textContent = ''; }
+      var box = el('div');
+      box.innerHTML = '<label class="fld"><span>اللينك</span><input id="m-url" type="text" dir="ltr" readonly value="' + esc(url) + '"></label>' +
+        '<div class="adm-head-actions"><button class="btn ghost" id="m-copy" type="button">نسخ اللينك</button></div>' +
+        '<p class="adm-fine">ابعتي اللينك لها، وهي تفتحه وتحط كلمة المرور. بعد ما تحطها، اللينك بيلغي نفسه.</p>';
+      body.appendChild(box);
+      qs('#m-url', body).addEventListener('focus', function () { this.select(); });
+      qs('#m-copy', body).addEventListener('click', function () {
+        var inp = qs('#m-url', body); inp.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        this.textContent = 'اتنسخ';
+      });
+    }).catch(function (e) {
+      var err = qs('#m-err', body);
+      if (err) { err.style.color = 'var(--red)'; err.textContent = e.message || 'مش قادرة أعمل اللينك.'; }
     });
   }
 
@@ -430,8 +461,9 @@
   function contentCard() {
     var card = el('div', 'adm-card');
     card.innerHTML =
-      '<h2>المحتوى: مين يشوف إيه</h2>' +
-      '<p class="adm-sub">كل فصل متاح للجميع بشكل طبيعي. غيّري الفصل اللي عايزة تقصريه على مجموعة، وترجعيه للجميع بنفس الطريقة.</p>' +
+      '<h2>المحتوى: مين يظهر له</h2>' +
+      '<p class="adm-sub">كل فصل متاح للجميع بشكل طبيعي. غيّري الفصل اللي عايزة تخليه لمجموعة، وترجعيه للجميع بنفس الطريقة.</p>' +
+      '<p class="adm-fine" style="margin:-6px 0 12px">ده <b>فلتر عرض</b> في صفحة الطالبات: بيحدد مين يشوف الفصل في الصفحة دي. أما صفحات الرياضات نفسها فمفتوحة لأي حد عنده الرابط، لأن نص الفصول جزء من الصفحة العامة.</p>' +
       '<div class="adm-head-actions"><button class="btn ghost small" id="c-all" type="button">رجّعي كل المحتوى للجميع</button>' +
       '<span class="adm-msg" id="c-msg"></span></div>' +
       '<div id="c-list"><p class="adm-fine">جارٍ التحميل...</p></div>';
@@ -472,7 +504,7 @@
     var h = '';
     Object.keys(bySport).forEach(function (s) {
       h += '<div class="sport-block"><h3>' + esc(SPORTS[s] || s) + '</h3>' +
-        '<div class="tbl-wrap"><table class="adm-tbl"><thead><tr><th>الفصل</th><th>العنوان</th><th>مين يشوفه</th></tr></thead><tbody>' +
+        '<div class="tbl-wrap"><table class="adm-tbl"><thead><tr><th>الفصل</th><th>العنوان</th><th>مين يظهر له</th></tr></thead><tbody>' +
         bySport[s].map(function (c) {
           var opts = '<option value="all"' + (c.visibility === 'all' ? ' selected' : '') + '>للجميع</option>' +
             state.groups.map(function (g) {
