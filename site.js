@@ -42,7 +42,12 @@
         });
         if(btn) btn.disabled=true;
         fb.className='fb show '+(state[qi].ok?'ok':'no');
-        fb.textContent=state[qi].ok?'إجابة صحيحة.':('الإجابة الصحيحة: '+ans.map(function(i){return label(i)+opts[i].querySelector('.t').textContent;}).join(' · '));
+        var wy=q.querySelector('.whysrc');
+        var why=wy?wy.textContent.trim():'';
+        if(state[qi].ok) fb.textContent='إجابة صحيحة.';
+        else if(why) fb.textContent='';
+        else fb.textContent='الإجابة الصحيحة: '+ans.map(function(i){return label(i)+opts[i].querySelector('.t').textContent;}).join(' · ');
+        if(why){var ws=document.createElement('span');ws.className='why';ws.textContent=why;fb.appendChild(ws);}
         refresh();
       }
 
