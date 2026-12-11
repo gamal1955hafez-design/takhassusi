@@ -541,19 +541,21 @@
       .catch(function () {});
   }
 
+  function freshStart(note) {
+    return TK2.rpcAnon('tk2_needs_setup', {}).then(function (need) {
+      if (need) setupScreen(); else loginScreen(note || '');
+    }).catch(function () { loginScreen(note || ''); });
+  }
+
   function boot() {
     var s = A.get();
-    if (!s) {
-      return TK2.rpcAnon('tk2_needs_setup', {}).then(function (need) {
-        if (need) setupScreen(); else loginScreen('');
-      }).catch(function () { loginScreen(''); });
-    }
+    if (!s) return freshStart('');
     TK2.ensure(A).then(function () { return TK2.rpc('tk2_my_profile', {}, A); })
       .then(function (p) {
-        if (!p || p.role !== 'owner') { TK2.signOut(A); return loginScreen('الحساب ده مش حساب مسؤولة.'); }
+        if (!p || p.role !== 'owner') { TK2.signOut(A); return freshStart('سجّلي دخول من جديد.'); }
         state.profile = p; dash();
       })
-      .catch(function (e) { TK2.signOut(A); loginScreen(e.message || ''); });
+      .catch(function (e) { TK2.signOut(A); freshStart(e.message || ''); });
   }
 
   boot();
