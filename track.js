@@ -61,7 +61,6 @@
     var title='';
     if(chap){ var h=chap.querySelector('h2,h3,h4'); if(h) title=h.textContent.replace(/\s+/g,' ').trim(); }
     var paper='tk-'+SPORT+'-ch'+(num||'0');
-    if(quiz.id){ var qh=quiz.querySelector('.qh'); if(qh) title=qh.textContent.replace(/\s+/g,' ').trim(); paper+='-'+quiz.id; }
     var sent=false, busy=false;
 
     function snapshot(){
