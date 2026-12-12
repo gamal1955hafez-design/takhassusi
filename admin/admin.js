@@ -387,7 +387,7 @@
     var card = el('div', 'adm-card');
     card.innerHTML =
       '<h2>المجموعات</h2>' +
-      '<p class="adm-sub">المجموعة وسيلة تجميعي بيها ناس مع بعض، عشان تحددي إن المحتوى ده ليهم هما بس.</p>' +
+      '<p class="adm-sub">المجموعة وسيلة تجميعي بيها ناس مع بعض. الطالبة الواحدة تنفع تبقى في أكتر من مجموعة (مثلاً «كرة السلة» و«الرماية»)، والمجموعة الواحدة تنفع يظهر لها أكتر من فصل.</p>' +
       '<div class="row2">' +
       '<label class="fld"><span>اسم مجموعة جديدة</span><input id="g-name" type="text" placeholder="مثال: الفرقة الأولى - شعبة أ"></label>' +
       '<div style="display:flex;align-items:flex-end;padding-bottom:12px">' +
@@ -462,7 +462,7 @@
     var card = el('div', 'adm-card');
     card.innerHTML =
       '<h2>المحتوى: مين يظهر له</h2>' +
-      '<p class="adm-sub">كل فصل متاح للجميع بشكل طبيعي. غيّري الفصل اللي عايزة تخليه لمجموعة، وترجعيه للجميع بنفس الطريقة.</p>' +
+      '<p class="adm-sub">كل فصل متاح للجميع بشكل طبيعي. اضغطي «مين يظهر له» جنب الفصل واختاري «للجميع» أو مجموعة معينة (وتقدري تعلّمي أكتر من مجموعة)، وترجعيه للجميع بنفس الطريقة.</p>' +
       '<p class="adm-fine" style="margin:-6px 0 12px">ده <b>فلتر عرض</b> في صفحة الطالبات: بيحدد مين يشوف الفصل في الصفحة دي. أما صفحات الرياضات نفسها فمفتوحة لأي حد عنده الرابط، لأن نص الفصول جزء من الصفحة العامة.</p>' +
       '<div class="adm-head-actions"><button class="btn ghost small" id="c-all" type="button">رجّعي كل المحتوى للجميع</button>' +
       '<span class="adm-msg" id="c-msg"></span></div>' +
@@ -470,7 +470,7 @@
     qs('#c-all', card).addEventListener('click', function () {
       if (!confirm('كل المحتوى هيبقى متاح للجميع تاني؟')) return;
       var jobs = state.content.filter(function (c) { return c.visibility !== 'all'; })
-        .map(function (c) { return TK2.rpc('tk2_content_set', { p_id: c.id, p_visibility: 'all', p_group: null }, A); });
+        .map(function (c) { return TK2.rpc('tk2_content_set_groups', { p_id: c.id, p_public: true, p_groups: null }, A); });
       Promise.all(jobs).then(function () { setMsg(qs('#c-msg', card), 'تم.'); loadContent(); })
         .catch(function (e) { setMsg(qs('#c-msg', card), e.message || '', true); });
     });
@@ -496,6 +496,12 @@
     });
   }
 
+  function contentLabel(c) {
+    if (c.visibility === 'all') return 'للجميع';
+    var names = (c.groups || []).map(function (g) { return g.name; });
+    return names.length ? ('مجموعة: ' + names.join(' + ')) : 'مفيش حد';
+  }
+
   function paintContent() {
     var box = qs('#c-list'); if (!box) return;
     if (!state.content.length) { box.innerHTML = '<p class="adm-fine">مفيش محتوى متسجل.</p>'; return; }
@@ -504,27 +510,49 @@
     var h = '';
     Object.keys(bySport).forEach(function (s) {
       h += '<div class="sport-block"><h3>' + esc(SPORTS[s] || s) + '</h3>' +
-        '<div class="tbl-wrap"><table class="adm-tbl"><thead><tr><th>الفصل</th><th>العنوان</th><th>مين يظهر له</th></tr></thead><tbody>' +
+        '<div class="tbl-wrap"><table class="adm-tbl"><thead><tr><th>الفصل</th><th>العنوان</th><th>مين يظهر له</th><th></th></tr></thead><tbody>' +
         bySport[s].map(function (c) {
-          var opts = '<option value="all"' + (c.visibility === 'all' ? ' selected' : '') + '>للجميع</option>' +
-            state.groups.map(function (g) {
-              return '<option value="' + g.id + '"' + (c.visibility === 'group' && c.group_id === g.id ? ' selected' : '') + '>مجموعة: ' + esc(g.name) + '</option>';
-            }).join('');
+          var pub = c.visibility === 'all';
           return '<tr><td>' + ar(c.chapter) + '</td><td class="wrap-cell">' + esc(c.title) + '</td>' +
-            '<td><select data-cid="' + esc(c.id) + '" style="font-family:inherit;font-size:14.5px;padding:7px 10px;border:1.5px solid #c7cedb;border-radius:9px">' + opts + '</select></td></tr>';
+            '<td class="wrap-cell">' + (pub ? '<span class="pill pub">للجميع</span>' : '<span class="pill grp">' + esc(contentLabel(c).replace('مجموعة: ', '')) + '</span>') + '</td>' +
+            '<td><button class="mini" data-cg="' + esc(c.id) + '" type="button">تعديل</button></td></tr>';
         }).join('') + '</tbody></table></div></div>';
     });
     box.innerHTML = h;
-    box.onchange = function (ev) {
-      var sel = ev.target;
-      if (!sel || sel.tagName !== 'SELECT') return;
-      var id = sel.getAttribute('data-cid');
-      var v = sel.value;
-      var msg = qs('#c-msg');
-      TK2.rpc('tk2_content_set', { p_id: id, p_visibility: v === 'all' ? 'all' : 'group', p_group: v === 'all' ? null : v }, A)
-        .then(function () { setMsg(msg, 'تم الحفظ.'); loadContent(); })
-        .catch(function (e) { setMsg(msg, e.message || 'مش قادرة أحفظ.', true); });
+    box.onclick = function (ev) {
+      var t = ev.target;
+      if (!t || t.tagName !== 'BUTTON') return;
+      var id = t.getAttribute('data-cg');
+      if (id) contentGroupsModal(id);
     };
+  }
+
+  function contentGroupsModal(id) {
+    var c = state.content.filter(function (x) { return x.id === id; })[0];
+    if (!c) return;
+    var isPublic = c.visibility === 'all';
+    var mine = (c.groups || []).map(function (g) { return g.id; });
+    var body = el('div');
+    body.innerHTML =
+      '<p class="adm-fine" style="margin:0 0 10px">الفصل ' + ar(c.chapter) + ': <b>' + esc(c.title) + '</b></p>' +
+      '<label class="chk"><input type="checkbox" id="cg-all"' + (isPublic ? ' checked' : '') + '> <b>للجميع</b> — أي حد، من غير تسجيل دخول</label>' +
+      (state.groups.length
+        ? state.groups.map(function (g) {
+            return '<label class="chk"><input type="checkbox" class="cg-g" value="' + g.id + '"' +
+              (!isPublic && mine.indexOf(g.id) >= 0 ? ' checked' : '') + '> ' + esc(g.name) + '</label>';
+          }).join('')
+        : '<p class="adm-fine">مفيش مجموعات لسه. اعمليها من كارت «المجموعات».</p>') +
+      '<div class="adm-err" id="cg-err"></div>';
+    TK2.modal('مين يظهر له', body, function (close, btn) {
+      var pub = qs('#cg-all', body).checked;
+      var ids = TK2.qsa('.cg-g', body).filter(function (x) { return x.checked; }).map(function (x) { return x.value; });
+      var err = qs('#cg-err', body);
+      if (!pub && !ids.length) return setMsg(err, 'علّمي «للجميع» أو مجموعة واحدة على الأقل.', true);
+      btn.disabled = true;
+      TK2.rpc('tk2_content_set_groups', { p_id: id, p_public: pub, p_groups: ids }, A)
+        .then(function () { close(); setMsg(qs('#c-msg'), 'تم الحفظ.'); loadContent(); })
+        .catch(function (e) { btn.disabled = false; setMsg(err, e.message || 'مش قادرة أحفظ.', true); });
+    }, 'حفظ');
   }
 
   function loadPlatform() {
