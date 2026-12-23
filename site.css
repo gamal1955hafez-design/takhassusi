@@ -115,6 +115,7 @@ a{color:var(--navy)}
   font-size:13px;color:#f0ecdf;background:var(--navy2)}
 .video-cap a{color:var(--gold2);text-decoration:none;font-weight:700}
 .video-cap a:hover{text-decoration:underline}
+.video-cap .dur{background:var(--cream);border:1px solid var(--line);border-radius:20px;padding:2px 10px;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
 
 .section{margin-top:24px}
 h3.sec{font-size:19px;color:var(--gold-ink);display:flex;gap:8px;align-items:center;margin-bottom:4px}
