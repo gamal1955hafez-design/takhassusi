@@ -643,4 +643,45 @@
 <script src="site.js"></script>
 <script src="track.js" defer></script>
 <button class="to-top" id="toTop" type="button" aria-label="العودة إلى أعلى الصفحة">↑</button>
+<script id="stopMediaOnLeave">
+(function(){
+  function stopAll(){
+    try{
+      var m=document.querySelectorAll('video,audio');
+      for(var i=0;i<m.length;i++){
+        try{ m[i].pause(); m[i].currentTime=0; m[i].removeAttribute('autoplay'); }catch(e){}
+      }
+      var f=document.querySelectorAll('iframe');
+      for(var j=0;j<f.length;j++){
+        var s=f[j].getAttribute('src')||'';
+        if(!/youtube|youtu\.be|vimeo|dailymotion|player\./i.test(s)) continue;
+        if(!f[j].getAttribute('data-stop-src')) f[j].setAttribute('data-stop-src',s);
+        try{ f[j].contentWindow.postMessage(JSON.stringify({event:'command',func:'stopVideo',args:[]}),'*'); }catch(e){}
+        try{ f[j].setAttribute('src','about:blank'); }catch(e){}
+      }
+    }catch(e){}
+  }
+  window.__stopMedia=stopAll;
+  window.addEventListener('pagehide',stopAll);
+  window.addEventListener('beforeunload',stopAll);
+  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='hidden') stopAll(); });
+  window.addEventListener('pageshow',function(ev){
+    if(ev.persisted){
+      var f=document.querySelectorAll('iframe[data-stop-src]');
+      for(var i=0;i<f.length;i++){
+        if(f[i].getAttribute('src')==='about:blank') f[i].setAttribute('src',f[i].getAttribute('data-stop-src'));
+      }
+      setTimeout(stopAll,0);
+    }
+  });
+  document.addEventListener('click',function(ev){
+    var a=ev.target&&ev.target.closest?ev.target.closest('a[href]'):null;
+    if(!a) return;
+    var h=a.getAttribute('href')||'';
+    if(!h||h.charAt(0)==='#'||a.target==='_blank'||/^(mailto:|tel:|javascript:)/i.test(h)) return;
+    stopAll();
+  },true);
+})();
+</script>
+
 </body></html>
