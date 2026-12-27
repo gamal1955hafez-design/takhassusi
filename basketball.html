@@ -55,6 +55,13 @@ html.lang-en .ar-vid{display:none!important}
 
 /* force light rendering (mobile dark mode was inverting the page) */
 html{color-scheme:light only}
+
+/* video: 16:9 frame + visible play button over the poster */
+.video-frame{position:relative;aspect-ratio:16/9;background:#0e1a2b;border-radius:14px;overflow:hidden}
+.video-frame>video{width:100%;height:100%;display:block;object-fit:contain;background:#0e1a2b}
+.video-frame>.vplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:68px;border:0;border-radius:50%;background:rgba(14,26,43,.72);color:#fff;font-size:24px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.video-frame>.vplay:hover{background:rgba(14,26,43,.88)}
+.video-frame.playing>.vplay{display:none}
 </style><script>
 (function(){
   var L=null;
@@ -74,6 +81,13 @@ html{color-scheme:light only}
 </script>
 <meta name="color-scheme" content="light only">
 
+<style>/*video-fit*/
+.media .video-frame{position:relative!important;width:100%!important;max-width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:16/9!important;overflow:hidden!important;padding:0!important;background:#0e1a2b;border-radius:14px}
+.media .video-frame>video{width:100%!important;max-width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:16/9!important;object-fit:contain!important;display:block!important;background:#0e1a2b}
+.media .video-frame>iframe{width:100%!important;height:100%!important;border:0!important}
+.media .video-frame>.vplay{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;width:64px!important;height:64px!important;border:0!important;border-radius:50%!important;background:rgba(14,26,43,.72)!important;color:#fff!important;font-size:22px!important;line-height:1!important;display:flex!important;align-items:center!important;justify-content:center!important;cursor:pointer!important;padding:0!important;z-index:2!important;box-shadow:0 6px 18px rgba(0,0,0,.28)!important}
+.media .video-frame.playing>.vplay{display:none!important}
+</style>
 </head>
 <body><a class="skip" href="#main">تجاوز إلى المحتوى</a><header class="site-head"><div class="wrap">
 <a class="brand" href="index.html"><span class="mark">م</span><b>مبادرة المدارس التخصصية</b></a>
@@ -95,8 +109,8 @@ html{color-scheme:light only}
     </div>
   </div>
   
-  <div class="media en-vid"><div class="video-frame"><video controls preload="none" playsinline width="1280" height="720"><source src="vid/bb-en-01.mp4" type="video/mp4"></video></div><div class="video-cap"><span class="vt">الفيديو الإنجليزي: تاريخ كرة السلة</span><span class="dur">٢:٠١</span></div></div>
-<div class="media ar-vid"><div class="video-frame"><video controls preload="none" playsinline width="1280" height="720"><source src="vid/bb-ar-01.mp4" type="video/mp4"></video></div><div class="video-cap"><span class="vt">فيديو الفصل: تاريخ كرة السلة</span><span class="dur">٢:٠١</span></div></div>
+  <div class="media en-vid"><div class="video-frame"><video controls preload="none" poster="vid/posters/bb-en-01.jpg" playsinline width="1280" height="720"><source src="vid/bb-en-01.mp4" type="video/mp4"></video><button class="vplay" type="button" aria-label="Play">&#9654;</button></div><div class="video-cap"><span class="vt">الفيديو الإنجليزي: تاريخ كرة السلة</span><span class="dur">٢:٠١</span></div></div>
+<div class="media ar-vid"><div class="video-frame"><video controls preload="none" poster="vid/posters/bb-ar-01.jpg" playsinline width="1280" height="720"><source src="vid/bb-ar-01.mp4" type="video/mp4"></video><button class="vplay" type="button" aria-label="Play">&#9654;</button></div><div class="video-cap"><span class="vt">فيديو الفصل: تاريخ كرة السلة</span><span class="dur">٢:٠١</span></div></div>
 <div class="chapter-body"><p>بدأت كرة السلة بفكرة بسيطة: رمي الكرة داخل سلة واللعب معاً.</p></div>
   <section class="section" id="s-1-1"><h3 class="sec"><span class="num">١.١</span><span>نشأة كرة السلة</span></h3><p>اخترع جيمس نايسميث كرة السلة عام 1891 في مدينة سبرينغفيلد بولاية ماساتشوستس في الولايات المتحدة الأمريكية.</p>
 <p>كان يريد ابتكار لعبة يستطيع طلابه ممارستها داخل الصالات الرياضية خلال فصل الشتاء.</p>
@@ -127,8 +141,8 @@ html{color-scheme:light only}
   </div>
   
   <div class="media"><a class="vlink" href="https://youtu.be/KbhRzTQClso" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:14px;padding:18px 20px;background:#12233f;color:#fff;text-decoration:none"><span style="width:44px;height:44px;border-radius:50%;background:#d9a44a;display:flex;align-items:center;justify-content:center;flex:0 0 auto"><span style="border-style:solid;border-width:9px 0 9px 14px;border-color:transparent transparent transparent #12233f"></span></span><span><b style="display:block;font-size:16px">ملعب كرة السلة</b><span style="font-size:13px;color:#f0c987">شاهد على يوتيوب</span></span></a><div class="video-cap"><span class="vt">ملعب كرة السلة</span></div></div>
-  <div class="media en-vid"><div class="video-frame"><video controls preload="none" playsinline width="1280" height="720"><source src="vid/bb-en-02.mp4" type="video/mp4"></video></div><div class="video-cap"><span class="vt">الفيديو الإنجليزي: القواعد الأساسية لكرة السلة</span><span class="dur">٢:٢٣</span></div></div>
-<div class="media ar-vid"><div class="video-frame"><video controls preload="none" playsinline width="1280" height="720"><source src="vid/bb-ar-02.mp4" type="video/mp4"></video></div><div class="video-cap"><span class="vt">فيديو الفصل: القواعد الأساسية لكرة السلة</span><span class="dur">٢:٢٥</span></div></div>
+  <div class="media en-vid"><div class="video-frame"><video controls preload="none" poster="vid/posters/bb-en-02.jpg" playsinline width="1280" height="720"><source src="vid/bb-en-02.mp4" type="video/mp4"></video><button class="vplay" type="button" aria-label="Play">&#9654;</button></div><div class="video-cap"><span class="vt">الفيديو الإنجليزي: القواعد الأساسية لكرة السلة</span><span class="dur">٢:٢٣</span></div></div>
+<div class="media ar-vid"><div class="video-frame"><video controls preload="none" poster="vid/posters/bb-ar-02.jpg" playsinline width="1280" height="720"><source src="vid/bb-ar-02.mp4" type="video/mp4"></video><button class="vplay" type="button" aria-label="Play">&#9654;</button></div><div class="video-cap"><span class="vt">فيديو الفصل: القواعد الأساسية لكرة السلة</span><span class="dur">٢:٢٥</span></div></div>
 <div class="chapter-body"><p>كرة السلة لعبة جماعية. يحاول فريقك تسجيل النقاط عن طريق إدخال الكرة في سلة الفريق المنافس، وفي الوقت نفسه يحاول منع الفريق الآخر من التسجيل.</p></div>
   <section class="section" id="s-2-1"><h3 class="sec"><span class="num">٢.١</span><span>المباراة</span></h3><p>في كرة السلة التقليدية، يلعب خمسة لاعبين من كل فريق داخل الملعب.</p>
 <p>وفقاً لقواعد الاتحاد الدولي لكرة السلة (FIBA)، تتكوّن المباراة من أربع فترات، مدة كل فترة عشر دقائق، ليكون إجمالي وقت اللعب 40 دقيقة.</p>
@@ -173,8 +187,8 @@ html{color-scheme:light only}
     </div>
   </div>
   
-  <div class="media en-vid"><div class="video-frame"><video controls preload="none" playsinline width="1280" height="720"><source src="vid/bb-en-03.mp4" type="video/mp4"></video></div><div class="video-cap"><span class="vt">الفيديو الإنجليزي: القدرات البدنية العامة</span><span class="dur">٣:٥٧</span></div></div>
-<div class="media ar-vid"><div class="video-frame"><video controls preload="none" playsinline width="1280" height="720"><source src="vid/bb-ar-03.mp4" type="video/mp4"></video></div><div class="video-cap"><span class="vt">فيديو الفصل: القدرات البدنية العامة</span><span class="dur">٣:٤٠</span></div></div>
+  <div class="media en-vid"><div class="video-frame"><video controls preload="none" poster="vid/posters/bb-en-03.jpg" playsinline width="1280" height="720"><source src="vid/bb-en-03.mp4" type="video/mp4"></video><button class="vplay" type="button" aria-label="Play">&#9654;</button></div><div class="video-cap"><span class="vt">الفيديو الإنجليزي: القدرات البدنية العامة</span><span class="dur">٣:٥٧</span></div></div>
+<div class="media ar-vid"><div class="video-frame"><video controls preload="none" poster="vid/posters/bb-ar-03.jpg" playsinline width="1280" height="720"><source src="vid/bb-ar-03.mp4" type="video/mp4"></video><button class="vplay" type="button" aria-label="Play">&#9654;</button></div><div class="video-cap"><span class="vt">فيديو الفصل: القدرات البدنية العامة</span><span class="dur">٣:٤٠</span></div></div>
 <div class="chapter-body"><p>في كل مرة تتحرك فيها، تطوّر قدرات بدنية تساعدك في كرة السلة والرياضات الأخرى والحياة اليومية.</p>
 <p>لا تحتاج إلى أن تكون قوياً أو سريعاً أو طويل القامة حتى تبدأ بممارسة كرة السلة.</p>
 <p>يمكن تطوير هذه القدرات من خلال الحركة المنتظمة والتدريب واللعب.</p></div>
@@ -209,8 +223,8 @@ html{color-scheme:light only}
     </div>
   </div>
   
-  <div class="media en-vid"><div class="video-frame"><video controls preload="none" playsinline width="1280" height="720"><source src="vid/bb-en-04.mp4" type="video/mp4"></video></div><div class="video-cap"><span class="vt">الفيديو الإنجليزي: القدرات البدنية الخاصة</span><span class="dur">٢:٠٧</span></div></div>
-<div class="media ar-vid"><div class="video-frame"><video controls preload="none" playsinline width="1280" height="720"><source src="vid/bb-ar-04.mp4" type="video/mp4"></video></div><div class="video-cap"><span class="vt">فيديو الفصل: القدرات البدنية الخاصة</span><span class="dur">١:٥٩</span></div></div>
+  <div class="media en-vid"><div class="video-frame"><video controls preload="none" poster="vid/posters/bb-en-04.jpg" playsinline width="1280" height="720"><source src="vid/bb-en-04.mp4" type="video/mp4"></video><button class="vplay" type="button" aria-label="Play">&#9654;</button></div><div class="video-cap"><span class="vt">الفيديو الإنجليزي: القدرات البدنية الخاصة</span><span class="dur">٢:٠٧</span></div></div>
+<div class="media ar-vid"><div class="video-frame"><video controls preload="none" poster="vid/posters/bb-ar-04.jpg" playsinline width="1280" height="720"><source src="vid/bb-ar-04.mp4" type="video/mp4"></video><button class="vplay" type="button" aria-label="Play">&#9654;</button></div><div class="video-cap"><span class="vt">فيديو الفصل: القدرات البدنية الخاصة</span><span class="dur">١:٥٩</span></div></div>
 <div class="chapter-body"><p>تستخدم كرة السلة قدراتك البدنية العامة بطرق خاصة.</p>
 <p>أثناء مباراة كرة السلة، تحتاج غالباً إلى التحرك والملاحظة والاستجابة والتحكم بالكرة في الوقت نفسه.</p></div>
   <section class="section" id="s-4-1"><h3 class="sec"><span class="num">٤.١</span><span>التسارع</span></h3><p>التسارع يعني زيادة سرعتك.</p>
@@ -245,8 +259,8 @@ html{color-scheme:light only}
     </div>
   </div>
   
-  <div class="media en-vid"><div class="video-frame"><video controls preload="none" playsinline width="1280" height="720"><source src="vid/bb-en-05.mp4" type="video/mp4"></video></div><div class="video-cap"><span class="vt">الفيديو الإنجليزي: الأدوات والمعدات</span><span class="dur">١:١٨</span></div></div>
-<div class="media ar-vid"><div class="video-frame"><video controls preload="none" playsinline width="1280" height="720"><source src="vid/bb-ar-05.mp4" type="video/mp4"></video></div><div class="video-cap"><span class="vt">فيديو الفصل: الأدوات والمعدات</span><span class="dur">١:١٥</span></div></div>
+  <div class="media en-vid"><div class="video-frame"><video controls preload="none" poster="vid/posters/bb-en-05.jpg" playsinline width="1280" height="720"><source src="vid/bb-en-05.mp4" type="video/mp4"></video><button class="vplay" type="button" aria-label="Play">&#9654;</button></div><div class="video-cap"><span class="vt">الفيديو الإنجليزي: الأدوات والمعدات</span><span class="dur">١:١٨</span></div></div>
+<div class="media ar-vid"><div class="video-frame"><video controls preload="none" poster="vid/posters/bb-ar-05.jpg" playsinline width="1280" height="720"><source src="vid/bb-ar-05.mp4" type="video/mp4"></video><button class="vplay" type="button" aria-label="Play">&#9654;</button></div><div class="video-cap"><span class="vt">فيديو الفصل: الأدوات والمعدات</span><span class="dur">١:١٥</span></div></div>
 <div class="chapter-body"><p>تحتاج إلى شيئين أساسيين فقط للبدء بممارسة كرة السلة: كرة وسلة.</p></div>
   <section class="section" id="s-5-1"><h3 class="sec"><span class="num">٥.١</span><span>كرة السلة</span></h3><p>تتوفر كرات السلة بأحجام مختلفة.</p>
 <p>الحجم رقم 6 هو الحجم الرسمي المستخدم في كرة السلة للسيدات.</p>
@@ -269,8 +283,8 @@ html{color-scheme:light only}
     </div>
   </div>
   
-  <div class="media en-vid"><div class="video-frame"><video controls preload="none" playsinline width="1280" height="720"><source src="vid/bb-en-06.mp4" type="video/mp4"></video></div><div class="video-cap"><span class="vt">الفيديو الإنجليزي: الملابس الرياضية المناسبة</span><span class="dur">١:٢٧</span></div></div>
-<div class="media ar-vid"><div class="video-frame"><video controls preload="none" playsinline width="1280" height="720"><source src="vid/bb-ar-06.mp4" type="video/mp4"></video></div><div class="video-cap"><span class="vt">فيديو الفصل: الملابس الرياضية المناسبة</span><span class="dur">١:٢٤</span></div></div>
+  <div class="media en-vid"><div class="video-frame"><video controls preload="none" poster="vid/posters/bb-en-06.jpg" playsinline width="1280" height="720"><source src="vid/bb-en-06.mp4" type="video/mp4"></video><button class="vplay" type="button" aria-label="Play">&#9654;</button></div><div class="video-cap"><span class="vt">الفيديو الإنجليزي: الملابس الرياضية المناسبة</span><span class="dur">١:٢٧</span></div></div>
+<div class="media ar-vid"><div class="video-frame"><video controls preload="none" poster="vid/posters/bb-ar-06.jpg" playsinline width="1280" height="720"><source src="vid/bb-ar-06.mp4" type="video/mp4"></video><button class="vplay" type="button" aria-label="Play">&#9654;</button></div><div class="video-cap"><span class="vt">فيديو الفصل: الملابس الرياضية المناسبة</span><span class="dur">١:٢٤</span></div></div>
 <div class="chapter-body"><p>يساعدك اختيار الملابس الرياضية المناسبة على التحرك بحرية وأمان وراحة.</p></div>
   <section class="section" id="s-6-1"><h3 class="sec"><span class="num">٦.١</span><span>الأحذية الرياضية</span></h3><p>ارتد أحذية رياضية مريحة ومناسبة لحجم قدميك وتوفر ثباتاً جيداً على أرضية الملعب.</p>
 <p>تأكد من ربط أربطة الحذاء جيداً قبل البدء باللعب.</p></section><section class="section" id="s-6-2"><h3 class="sec"><span class="num">٦.٢</span><span>الملابس الرياضية</span></h3><p>اختار ملابس تسمح لك بالتحرك بحرية.</p>
@@ -312,7 +326,7 @@ html{color-scheme:light only}
 <p>الأحمر: توقف.</p>
 <div class="chal"><span class="lbl">غيّر مستوى التحدي: </span>جرّب الحجل أو الوثب أو التحرك جانبياً بدلاً من الجري. ويمكنك لاحقاً إضافة كرة السلة.</div>
 <figure class="gvid" id="vid-1">
-  <video controls preload="none" playsinline width="1280" height="720" poster="vid/posters/basketball-game1.jpg">
+  <video controls preload="none" playsinline width="1280" height="720">
     <source src="vid/basketball-game1-traffic-lights-egyptian.mp4" type="video/mp4">
   </video>
   <figcaption><span class="gno">اللعبة ١</span><span class="dur">٠:٤٩</span></figcaption>
@@ -325,7 +339,7 @@ html{color-scheme:light only}
 <p>حاول الهبوط بأمان والحفاظ على توازنك.</p>
 <div class="chal"><span class="lbl">غيّر مستوى التحدي: </span>غيّر المسافة بين الجزر أو جرّب الهبوط على قدم واحدة عندما تشعر بالراحة.</div>
 <figure class="gvid" id="vid-2">
-  <video controls preload="none" playsinline width="1280" height="720" poster="vid/posters/basketball-game2.jpg">
+  <video controls preload="none" playsinline width="1280" height="720">
     <source src="vid/basketball-game2-island-hopping-egyptian.mp4" type="video/mp4">
   </video>
   <figcaption><span class="gno">اللعبة ٢</span><span class="dur">٠:٣٦</span></figcaption>
@@ -337,7 +351,7 @@ html{color-scheme:light only}
 <p>بعد فترة قصيرة، تبادلا الأدوار.</p>
 <div class="chal"><span class="lbl">غيّر مستوى التحدي: </span>أضيف تغييرات في الاتجاه أو سرعة الحركة أو استخدم كرة السلة.</div>
 <figure class="gvid" id="vid-3">
-  <video controls preload="none" playsinline width="1280" height="720" poster="vid/posters/basketball-game3.jpg">
+  <video controls preload="none" playsinline width="1280" height="720">
     <source src="vid/basketball-game3-mirror-moves-egyptian.mp4" type="video/mp4">
   </video>
   <figcaption><span class="gno">اللعبة ٣</span><span class="dur">٠:٣٩</span></figcaption>
@@ -349,7 +363,7 @@ html{color-scheme:light only}
 <p>امش واقفز وغيّر اتجاهك وحافظ على توازنك أثناء اجتياز المسار.</p>
 <div class="chal"><span class="lbl">غيّر مستوى التحدي: </span>ابتكر مسار مغامرة خاصاً بك وتحدَّ أحد أصدقائك لإكماله.</div>
 <figure class="gvid" id="vid-4">
-  <video controls preload="none" playsinline width="1280" height="720" poster="vid/posters/basketball-game4.jpg">
+  <video controls preload="none" playsinline width="1280" height="720">
     <source src="vid/basketball-game4-adventure-trail-egyptian.mp4" type="video/mp4">
   </video>
   <figcaption><span class="gno">اللعبة ٤</span><span class="dur">٠:٣٤</span></figcaption>
@@ -363,7 +377,7 @@ html{color-scheme:light only}
 <p>ابدئ برميات منخفضة ثم زيد الارتفاع تدريجياً.</p>
 <div class="chal"><span class="lbl">غيّر مستوى التحدي: </span>صفّق بيديك مرة واحدة قبل التقاط الكرة أو استدير قليلاً قبل التقاطها.</div>
 <figure class="gvid" id="vid-5">
-  <video controls preload="none" playsinline width="1280" height="720" poster="vid/posters/basketball-game5.jpg">
+  <video controls preload="none" playsinline width="1280" height="720">
     <source src="vid/basketball-game5-ball-in-air-egyptian.mp4" type="video/mp4">
   </video>
   <figcaption><span class="gno">اللعبة ٥</span><span class="dur">٠:٣٥</span></figcaption>
@@ -375,7 +389,7 @@ html{color-scheme:light only}
 <p>مرر الكرة نحو الجدار والتقطها عندما ترتد إليك.</p>
 <div class="chal"><span class="lbl">غيّر مستوى التحدي: </span>غيّر المسافة بينك وبين الجدار أو تحرك جانبياً بين التمريرات.</div>
 <figure class="gvid" id="vid-6">
-  <video controls preload="none" playsinline width="1280" height="720" poster="vid/posters/basketball-game6.jpg">
+  <video controls preload="none" playsinline width="1280" height="720">
     <source src="vid/basketball-game6-wall-catch-egyptian.mp4" type="video/mp4">
   </video>
   <figcaption><span class="gno">اللعبة ٦</span><span class="dur">٠:٣١</span></figcaption>
@@ -387,7 +401,7 @@ html{color-scheme:light only}
 <p>اكتشف ارتفاعات وسرعات مختلفة لتنطيط الكرة.</p>
 <div class="chal"><span class="lbl">غيّر مستوى التحدي: </span>امش أثناء المحاورة أو جرّب نقل الكرة من يد إلى أخرى أمام جسمك.</div>
 <figure class="gvid" id="vid-7">
-  <video controls preload="none" playsinline width="1280" height="720" poster="vid/posters/basketball-game7.jpg">
+  <video controls preload="none" playsinline width="1280" height="720">
     <source src="vid/basketball-game7-bounce-explorer-egyptian.mp4" type="video/mp4">
   </video>
   <figcaption><span class="gno">اللعبة ٧</span><span class="dur">٠:٣٠</span></figcaption>
@@ -399,7 +413,7 @@ html{color-scheme:light only}
 <p>حاول رمي الكرة بحيث تسقط داخل الهدف من الأعلى.</p>
 <div class="chal"><span class="lbl">غيّر مستوى التحدي: </span>غيّر المسافة أو الهدف أو نوع الكرة.</div>
 <figure class="gvid" id="vid-8">
-  <video controls preload="none" playsinline width="1280" height="720" poster="vid/posters/basketball-game8.jpg">
+  <video controls preload="none" playsinline width="1280" height="720">
     <source src="vid/basketball-game8-target-challenge-egyptian.mp4" type="video/mp4">
   </video>
   <figcaption><span class="gno">اللعبة ٨</span><span class="dur">٠:٣١</span></figcaption>
@@ -411,7 +425,7 @@ html{color-scheme:light only}
 <p>احسب عدد محاولاتك الناجحة.</p>
 <div class="chal"><span class="lbl">غيّر مستوى التحدي: </span>حاول تحسين رقمك القياسي الخاص. لا تحتاج إلى مقارنة نفسك باللاعبين الآخرين.</div>
 <figure class="gvid" id="vid-9">
-  <video controls preload="none" playsinline width="1280" height="720" poster="vid/posters/basketball-game9.jpg">
+  <video controls preload="none" playsinline width="1280" height="720">
     <source src="vid/basketball-game9-my-own-record-egyptian.mp4" type="video/mp4">
   </video>
   <figcaption><span class="gno">اللعبة ٩</span><span class="dur">٠:٣٦</span></figcaption>
@@ -425,7 +439,7 @@ html{color-scheme:light only}
 <p>تبادلا الأدوار بانتظام.</p>
 <div class="chal"><span class="lbl">غيّر مستوى التحدي: </span>يمكن لكلا اللاعبين المحاورة بكرة السلة أثناء الحركة.</div>
 <figure class="gvid" id="vid-10">
-  <video controls preload="none" playsinline width="1280" height="720" poster="vid/posters/basketball-game10.jpg">
+  <video controls preload="none" playsinline width="1280" height="720">
     <source src="vid/basketball-game10-follow-the-leader-egyptian.mp4" type="video/mp4">
   </video>
   <figcaption><span class="gno">اللعبة ١٠</span><span class="dur">٠:٣١</span></figcaption>
@@ -439,7 +453,7 @@ html{color-scheme:light only}
 <p>تبادلا الأدوار بعد كل جولة.</p>
 <div class="chal"><span class="lbl">غيّر مستوى التحدي: </span>أضيفا كرة السلة عندما يشعر كلا اللاعبين بالراحة في التحكم بالكرة.</div>
 <figure class="gvid" id="vid-11">
-  <video controls preload="none" playsinline width="1280" height="720" poster="vid/posters/basketball-game11.jpg">
+  <video controls preload="none" playsinline width="1280" height="720">
     <source src="vid/basketball-game11-cat-and-mouse-egyptian.mp4" type="video/mp4">
   </video>
   <figcaption><span class="gno">اللعبة ١١</span><span class="dur">٠:٣٥</span></figcaption>
@@ -451,7 +465,7 @@ html{color-scheme:light only}
 <p>حاول تمرير الكرة بحيث ترتد على الأرض داخل البوابة وتصل إلى شريكك لتلتقطها.</p>
 <div class="chal"><span class="lbl">غيّر مستوى التحدي: </span>اجعلا البوابة أوسع أو أضيق، أو غيّرا المسافة بينكما.</div>
 <figure class="gvid" id="vid-12">
-  <video controls preload="none" playsinline width="1280" height="720" poster="vid/posters/basketball-game12.jpg">
+  <video controls preload="none" playsinline width="1280" height="720">
     <source src="vid/basketball-game12-passing-gates-egyptian.mp4" type="video/mp4">
   </video>
   <figcaption><span class="gno">اللعبة ١٢</span><span class="dur">٠:٣٢</span></figcaption>
@@ -464,7 +478,7 @@ html{color-scheme:light only}
 <p>تبادلا الأدوار بانتظام.</p>
 <div class="chal"><span class="lbl">غيّر مستوى التحدي: </span>زيدا سرعة الحركة أو غيّرا مسافة التمرير.</div>
 <figure class="gvid" id="vid-13">
-  <video controls preload="none" playsinline width="1280" height="720" poster="vid/posters/basketball-game13.jpg">
+  <video controls preload="none" playsinline width="1280" height="720">
     <source src="vid/basketball-game13-catch-and-move-egyptian.mp4" type="video/mp4">
   </video>
   <figcaption><span class="gno">اللعبة ١٣</span><span class="dur">٠:٣١</span></figcaption>
@@ -476,7 +490,7 @@ html{color-scheme:light only}
 <p>احسبا عدد المحاولات الناجحة التي تحققانها معاً.</p>
 <div class="chal"><span class="lbl">غيّر مستوى التحدي: </span>اختارا أماكن ومسافات مختلفة تناسب قدرات كل لاعب.</div>
 <figure class="gvid" id="vid-14">
-  <video controls preload="none" playsinline width="1280" height="720" poster="vid/posters/basketball-game14.jpg">
+  <video controls preload="none" playsinline width="1280" height="720">
     <source src="vid/basketball-game14-two-person-target-challenge-egyptian.mp4" type="video/mp4">
   </video>
   <figcaption><span class="gno">اللعبة ١٤</span><span class="dur">٠:٢٧</span></figcaption>
@@ -490,7 +504,7 @@ html{color-scheme:light only}
 <p>بعد تمرير الكرة، تحرك نحو مساحة خالية أخرى.</p>
 <div class="chal"><span class="lbl">غيّر مستوى التحدي: </span>أضيفوا لاعب مدافع تحاول اعتراض التمريرات دون احتكاك جسدي.</div>
 <figure class="gvid" id="vid-15">
-  <video controls preload="none" playsinline width="1280" height="720" poster="vid/posters/basketball-game15.jpg">
+  <video controls preload="none" playsinline width="1280" height="720">
     <source src="vid/basketball-game15-five-passes-egyptian.mp4" type="video/mp4">
   </video>
   <figcaption><span class="gno">اللعبة ١٥</span><span class="dur">٠:٣٢</span></figcaption>
@@ -503,7 +517,7 @@ html{color-scheme:light only}
 <p>لا يُسمح بالمحاورة.</p>
 <div class="chal"><span class="lbl">غيّر مستوى التحدي: </span>ابدؤوا بمدافعين غير نشطين، ثم اسمحوا لهم تدريجياً باعتراض التمريرات.</div>
 <figure class="gvid" id="vid-16">
-  <video controls preload="none" playsinline width="1280" height="720" poster="vid/posters/basketball-game16.jpg">
+  <video controls preload="none" playsinline width="1280" height="720">
     <source src="vid/basketball-game16-end-zone-egyptian.mp4" type="video/mp4">
   </video>
   <figcaption><span class="gno">اللعبة ١٦</span><span class="dur">٠:٣٥</span></figcaption>
@@ -515,7 +529,7 @@ html{color-scheme:light only}
 <p>تُضاف كل رمية ناجحة من أي لاعب إلى مجموع نقاط الفريق.</p>
 <div class="chal"><span class="lbl">غيّر مستوى التحدي: </span>اسمحوا لكل لاعب باختيار مسافة تمنحها فرصة واقعية للنجاح.</div>
 <figure class="gvid" id="vid-17">
-  <video controls preload="none" playsinline width="1280" height="720" poster="vid/posters/basketball-game17.jpg">
+  <video controls preload="none" playsinline width="1280" height="720">
     <source src="vid/basketball-game17-team-target-quest-egyptian.mp4" type="video/mp4">
   </video>
   <figcaption><span class="gno">اللعبة ١٧</span><span class="dur">٠:٢٩</span></figcaption>
@@ -527,7 +541,7 @@ html{color-scheme:light only}
 <p>يتحرك اللاعبون بالمحاورة نحو العلامات المختلفة ثم يعودون إلى منطقة البداية.</p>
 <div class="chal"><span class="lbl">غيّر مستوى التحدي: </span>حدّدوا ألواناً أو اتجاهات مختلفة يجب على اللاعبين الوصول إليها.</div>
 <figure class="gvid" id="vid-18">
-  <video controls preload="none" playsinline width="1280" height="720" poster="vid/posters/basketball-game18.jpg">
+  <video controls preload="none" playsinline width="1280" height="720">
     <source src="vid/basketball-game18-dribbling-treasure-hunt-egyptian.mp4" type="video/mp4">
   </video>
   <figcaption><span class="gno">اللعبة ١٨</span><span class="dur">٠:٣٠</span></figcaption>
@@ -541,7 +555,7 @@ html{color-scheme:light only}
 <p>تبادلا الأدوار بعد كل محاولة.</p>
 <div class="chal"><span class="lbl">غيّر مستوى التحدي: </span>زيدا مساحة اللعب أو مستوى الضغط الدفاعي تدريجياً.</div>
 <figure class="gvid" id="vid-19">
-  <video controls preload="none" playsinline width="1280" height="720" poster="vid/posters/basketball-game19.jpg">
+  <video controls preload="none" playsinline width="1280" height="720">
     <source src="vid/basketball-game19-one-on-one-egyptian.mp4" type="video/mp4">
   </video>
   <figcaption><span class="gno">اللعبة ١٩</span><span class="dur">٠:٣٢</span></figcaption>
@@ -553,7 +567,7 @@ html{color-scheme:light only}
 <p>حاولوا مشاركة الكرة والتحرك نحو المساحات الخالية.</p>
 <div class="chal"><span class="lbl">غيّر مستوى التحدي: </span>يمكن البدء دون دفاع نشط عند الحاجة، ثم زيادة مستوى التحدي تدريجياً.</div>
 <figure class="gvid" id="vid-20">
-  <video controls preload="none" playsinline width="1280" height="720" poster="vid/posters/basketball-game20.jpg">
+  <video controls preload="none" playsinline width="1280" height="720">
     <source src="vid/basketball-game20-two-on-two-egyptian.mp4" type="video/mp4">
   </video>
   <figcaption><span class="gno">اللعبة ٢٠</span><span class="dur">٠:٢٩</span></figcaption>
@@ -565,7 +579,7 @@ html{color-scheme:light only}
 <p>اتفقوا على قواعد بسيطة قبل البدء، وتأكدوا من حصول الجميع على فرص للمشاركة.</p>
 <div class="chal"><span class="lbl">غيّر مستوى التحدي: </span>ناقشوا معاً كيف يمكنكم مساعدة زملائكم على إيجاد فرص أفضل للتصويب.</div>
 <figure class="gvid" id="vid-21">
-  <video controls preload="none" playsinline width="1280" height="720" poster="vid/posters/basketball-game21.jpg">
+  <video controls preload="none" playsinline width="1280" height="720">
     <source src="vid/basketball-game21-three-on-three-egyptian.mp4" type="video/mp4">
   </video>
   <figcaption><span class="gno">اللعبة ٢١</span><span class="dur">٠:٣٤</span></figcaption>
@@ -956,6 +970,22 @@ window.I18N_AR_TITLE={};
     v.addEventListener('error',function(){fallback(v)});
   });
 })();
+</script>
+<script>/*vplay-init*/
+document.addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('.vplay'):null; if(!b) return;
+  var f=b.parentNode, v=f.querySelector('video'); if(!v) return;
+  var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){});
+  f.classList.add('playing');
+});
+document.addEventListener('play',function(e){
+  var v=e.target; if(!v||v.tagName!=='VIDEO') return;
+  var f=v.closest('.video-frame'); if(f) f.classList.add('playing');
+},true);
+document.addEventListener('pause',function(e){
+  var v=e.target; if(!v||v.tagName!=='VIDEO') return;
+  var f=v.closest('.video-frame'); if(f&&v.currentTime===0) f.classList.remove('playing');
+},true);
 </script>
 <script id="stopMediaOnLeave">
 (function(){
