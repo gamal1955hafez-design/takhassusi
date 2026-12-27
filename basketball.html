@@ -9,16 +9,74 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css?v=4">
+<style id="langCSS">
+/* ===== language switch + English version ===== */
+.langswitch{display:inline-flex;align-items:center;border:1px solid #ffffff4d;border-radius:999px;overflow:hidden;background:#ffffff12;flex:none}
+.langswitch button{background:none;border:0;color:#fff;font:inherit;font-size:13px;font-weight:800;padding:5px 12px;cursor:pointer;line-height:1.6;letter-spacing:.2px}
+.langswitch button+button{border-inline-start:1px solid #ffffff33}
+.langswitch button:hover{background:#ffffff26}
+.langswitch button[aria-pressed="true"]{background:var(--gold);color:var(--navy)}
+.langswitch button[aria-pressed="true"]:hover{background:var(--gold2)}
+
+.ennote{display:none}
+html.lang-en .ennote{display:block;margin:0 0 18px;background:var(--cream);border:1px solid var(--line);
+  border-inline-start:5px solid var(--gold);border-radius:10px;padding:10px 14px;font-size:14px;
+  line-height:1.65;color:var(--ink);max-width:75ch}
+html.lang-en .ennote b{color:var(--navy)}
+
+html.lang-en body{font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  line-height:1.72;letter-spacing:.1px}
+html.lang-en h1,html.lang-en h2,html.lang-en h3,html.lang-en h4{
+  font-family:"Iowan Old Style",Georgia,"Times New Roman",serif;line-height:1.3;letter-spacing:.15px}
+html.lang-en h1,html.lang-en .sport-hero h1{letter-spacing:.2px}
+html.lang-en .brand b{font-size:16.5px;letter-spacing:.2px}
+html.lang-en .nav a{font-size:14.5px}
+html.lang-en .chips li,html.lang-en .rail a{font-size:13.5px}
+html.lang-en .sport-hero .stats span{font-size:14px}
+html.lang-en .section p{line-height:1.78}
+html.lang-en .opt{line-height:1.65}
+html.lang-en .opt .k{min-width:15px}
+html.lang-en .tbl th,html.lang-en .tbl td{text-align:left}
+html.lang-en .ennote,html.lang-en .tknote{letter-spacing:.1px}
+html.lang-en .backpill .bpa{display:inline-block;transform:scaleX(-1)}
+html.lang-en .sheet-btn{display:none!important}
+html.lang-en:not(.i18n-ready) .chapters,html.lang-en:not(.i18n-ready) .rail,
+html.lang-en:not(.i18n-ready) .sport-hero,html.lang-en:not(.i18n-ready) .chbar,
+html.lang-en:not(.i18n-ready) footer{visibility:hidden}
+@media (max-width:760px){
+  .langswitch{margin-inline-start:auto}
+  .langswitch button{padding:5px 10px;font-size:12.5px}
+}
+</style>
+<script>
+(function(){
+  var L=null;
+  try{ L=new URLSearchParams(location.search).get('lang'); }catch(e){}
+  if(L!=='ar'&&L!=='en'){ try{ L=localStorage.getItem('takhassusi:lang'); }catch(e){} }
+  if(L!=='en') return;
+  var h=document.documentElement;
+  h.setAttribute('lang','en'); h.setAttribute('dir','ltr');
+  h.className=(h.className+' lang-en').trim();
+  setTimeout(function(){
+    if(!h.classList.contains('i18n-ready')){
+      h.className=h.className.replace(/\blang-en\b/g,'').trim();
+      h.setAttribute('lang','ar'); h.setAttribute('dir','rtl');
+    }
+  },4000);
+})();
+</script>
+
 </head>
 <body><a class="skip" href="#main">تجاوز إلى المحتوى</a><header class="site-head"><div class="wrap">
 <a class="brand" href="index.html"><span class="mark">م</span><b>مبادرة المدارس التخصصية</b></a>
 <nav class="nav" id="navMenu" aria-label="التنقل الرئيسي"><a href="index.html">الرئيسية</a><a href="basketball.html" class='on'>كرة السلة</a><a href="volleyball.html">الكرة الطائرة</a><a href="shooting.html">الرماية</a><a href="rowing.html">التجديف</a></nav>
+<div class="langswitch" id="langSwitch" role="group" aria-label="Language / اللغة"><button type="button" data-lang="ar" aria-pressed="true">عربي</button><button type="button" data-lang="en" aria-pressed="false">English</button></div>
 <button class="navbtn" id="navBtn" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="القائمة">☰</button>
 </div></header><main id="main"><div class="backbar"><div class="wrap"><a class="backpill" href="index.html"><span class="bpa" aria-hidden="true">→</span>الصفحة الرئيسية</a></div></div><section class="sport-hero"><div class="wrap"><svg class="court" viewBox="0 0 400 400" fill="none" stroke="#0E6B5B" stroke-width="2.4" aria-hidden="true">
 <path d="M0 60h400M0 340h400"/><circle cx="200" cy="200" r="58"/>
 <path d="M400 200a110 110 0 0 1-110-110M400 200a110 110 0 0 0-110 110"/>
 <path d="M0 200h96"/><circle cx="96" cy="200" r="58" stroke-dasharray="5 9"/>
-</svg><div class="kicker">المستوى الأول · المبتدئين</div><h1>كرة السلة</h1><p class="lede">اكتشف اللعبة، واجعل الكرة صديقك، وتعلّم من خلال اللعب.</p><div class="stats"><span><b>١٢</b>فصول</span><span><b>٧٤</b>قسمًا</span><span><b>٥٩</b>سؤالًا</span></div></div></section><nav class="chbar" aria-label="فصول المنهج"><div class="wrap"><a href="#ch-1"><b>٠١</b><span>تاريخ كرة السلة</span></a><a href="#ch-2"><b>٠٢</b><span>القواعد الأساسية لكرة السلة</span></a><a href="#ch-3"><b>٠٣</b><span>القدرات البدنية العامة</span></a><a href="#ch-4"><b>٠٤</b><span>القدرات البدنية الخاصة</span></a><a href="#ch-5"><b>٠٥</b><span>الأدوات والمعدات</span></a><a href="#ch-6"><b>٠٦</b><span>الملابس الرياضية المناسبة</span></a><a href="#ch-7"><b>٠٧</b><span>الألعاب الصغيرة والأنشطة الحركية</span></a><a href="#ch-8"><b>٠٨</b><span>الأخلاق الرياضية والروح الرياضية</span></a><a href="#ch-9"><b>٠٩</b><span>المهارات الأساسية لكرة السلة</span></a><a href="#ch-10"><b>١٠</b><span>الإعداد الذهني ونظام الطاقة</span></a><a href="#ch-11"><b>١١</b><span>تدريبات مهارية</span></a><a href="#ch-12"><b>١٢</b><span>قانون كرة السلة وتعديلات ٢٠٢٤</span></a></div></nav><div class="wrap"><div class="layout"><aside class="rail" aria-label="فصول المنهج"><h2 class="rail-h">فصول المنهج</h2><div class="rail-search"><input id="sk" type="search" placeholder="ابحث عن مهارة أو موضوع" aria-label="بحث في أقسام الفصول" autocomplete="off"><div class="skr" id="skr"></div></div><div class="links"><a href="#ch-1"><span class="n">٠١</span><span>تاريخ كرة السلة</span></a><a href="#ch-2"><span class="n">٠٢</span><span>القواعد الأساسية لكرة السلة</span></a><a href="#ch-3"><span class="n">٠٣</span><span>القدرات البدنية العامة</span></a><a href="#ch-4"><span class="n">٠٤</span><span>القدرات البدنية الخاصة</span></a><a href="#ch-5"><span class="n">٠٥</span><span>الأدوات والمعدات</span></a><a href="#ch-6"><span class="n">٠٦</span><span>الملابس الرياضية المناسبة</span></a><a href="#ch-7"><span class="n">٠٧</span><span>الألعاب الصغيرة والأنشطة الحركية</span></a><a href="#ch-8"><span class="n">٠٨</span><span>الأخلاق الرياضية والروح الرياضية</span></a><a href="#ch-9"><span class="n">٠٩</span><span>المهارات الأساسية لكرة السلة</span></a><a href="#ch-10"><span class="n">١٠</span><span>الإعداد الذهني ونظام الطاقة</span></a><a href="#ch-11"><span class="n">١١</span><span>تدريبات مهارية</span></a><a href="#ch-12"><span class="n">١٢</span><span>قانون كرة السلة وتعديلات ٢٠٢٤</span></a></div></aside><div class="chapters">
+</svg><div class="kicker">المستوى الأول · المبتدئين</div><h1>كرة السلة</h1><p class="lede">اكتشف اللعبة، واجعل الكرة صديقك، وتعلّم من خلال اللعب.</p><div class="stats"><span><b>١٢</b>فصول</span><span><b>٧٤</b>قسمًا</span><span><b>٥٩</b>سؤالًا</span></div></div></section><nav class="chbar" aria-label="فصول المنهج"><div class="wrap"><a href="#ch-1"><b>٠١</b><span>تاريخ كرة السلة</span></a><a href="#ch-2"><b>٠٢</b><span>القواعد الأساسية لكرة السلة</span></a><a href="#ch-3"><b>٠٣</b><span>القدرات البدنية العامة</span></a><a href="#ch-4"><b>٠٤</b><span>القدرات البدنية الخاصة</span></a><a href="#ch-5"><b>٠٥</b><span>الأدوات والمعدات</span></a><a href="#ch-6"><b>٠٦</b><span>الملابس الرياضية المناسبة</span></a><a href="#ch-7"><b>٠٧</b><span>الألعاب الصغيرة والأنشطة الحركية</span></a><a href="#ch-8"><b>٠٨</b><span>الأخلاق الرياضية والروح الرياضية</span></a><a href="#ch-9"><b>٠٩</b><span>المهارات الأساسية لكرة السلة</span></a><a href="#ch-10"><b>١٠</b><span>الإعداد الذهني ونظام الطاقة</span></a><a href="#ch-11"><b>١١</b><span>تدريبات مهارية</span></a><a href="#ch-12"><b>١٢</b><span>قانون كرة السلة وتعديلات ٢٠٢٤</span></a></div></nav><div class="wrap"><p class="ennote">Sample translation: chapter 1 is in English. The other chapters are still being translated, so use the <b>عربي</b> button above to read them.</p></div><div class="wrap"><div class="layout"><aside class="rail" aria-label="فصول المنهج"><h2 class="rail-h">فصول المنهج</h2><div class="rail-search"><input id="sk" type="search" placeholder="ابحث عن مهارة أو موضوع" aria-label="بحث في أقسام الفصول" autocomplete="off"><div class="skr" id="skr"></div></div><div class="links"><a href="#ch-1"><span class="n">٠١</span><span>تاريخ كرة السلة</span></a><a href="#ch-2"><span class="n">٠٢</span><span>القواعد الأساسية لكرة السلة</span></a><a href="#ch-3"><span class="n">٠٣</span><span>القدرات البدنية العامة</span></a><a href="#ch-4"><span class="n">٠٤</span><span>القدرات البدنية الخاصة</span></a><a href="#ch-5"><span class="n">٠٥</span><span>الأدوات والمعدات</span></a><a href="#ch-6"><span class="n">٠٦</span><span>الملابس الرياضية المناسبة</span></a><a href="#ch-7"><span class="n">٠٧</span><span>الألعاب الصغيرة والأنشطة الحركية</span></a><a href="#ch-8"><span class="n">٠٨</span><span>الأخلاق الرياضية والروح الرياضية</span></a><a href="#ch-9"><span class="n">٠٩</span><span>المهارات الأساسية لكرة السلة</span></a><a href="#ch-10"><span class="n">١٠</span><span>الإعداد الذهني ونظام الطاقة</span></a><a href="#ch-11"><span class="n">١١</span><span>تدريبات مهارية</span></a><a href="#ch-12"><span class="n">١٢</span><span>قانون كرة السلة وتعديلات ٢٠٢٤</span></a></div></aside><div class="chapters">
 <article class="chapter" id="ch-1">
   <div class="ch-open">
     <div class="ch-num">٠١</div>
@@ -709,6 +767,247 @@
 
 <a href="admin.html" style="font-size:12.5px;color:#8f8874;text-decoration:none">لوحة الإدارة</a>
 </div></footer>
+
+<script>
+window.I18N_EN={
+"كرة السلة · مبادرة المدارس التخصصية": "Basketball · Specialized Schools Initiative",
+"تجاوز إلى المحتوى": "Skip to content",
+"م": "S",
+"مبادرة المدارس التخصصية": "Specialized Schools Initiative",
+"الرئيسية": "Home",
+"كرة السلة": "Basketball",
+"الكرة الطائرة": "Volleyball",
+"الرماية": "Shooting",
+"التجديف": "Rowing",
+"الصفحة الرئيسية": "Home",
+"المستوى الأول · المبتدئين": "Level One · Beginners",
+"اكتشف اللعبة، واجعل الكرة صديقك، وتعلّم من خلال اللعب.": "Discover the game, make the ball your friend, and learn through play.",
+"١٢": "12",
+"فصول": " chapters",
+"٧٤": "74",
+"قسمًا": " sections",
+"٥٩": "59",
+"سؤالًا": " questions",
+"٠١": "01",
+"تاريخ كرة السلة": "The History of Basketball",
+"٠٢": "02",
+"القواعد الأساسية لكرة السلة": "Basic Rules of Basketball",
+"٠٣": "03",
+"القدرات البدنية العامة": "General Physical Abilities",
+"٠٤": "04",
+"القدرات البدنية الخاصة": "Specific Physical Abilities",
+"٠٥": "05",
+"الأدوات والمعدات": "Equipment and Gear",
+"٠٦": "06",
+"الملابس الرياضية المناسبة": "Appropriate Sportswear",
+"٠٧": "07",
+"الألعاب الصغيرة والأنشطة الحركية": "Small Games and Movement Activities",
+"٠٨": "08",
+"الأخلاق الرياضية والروح الرياضية": "Sports Ethics and Sportsmanship",
+"٠٩": "09",
+"المهارات الأساسية لكرة السلة": "Basic Basketball Skills",
+"١٠": "10",
+"الإعداد الذهني ونظام الطاقة": "Mental Preparation and the Energy System",
+"١١": "11",
+"تدريبات مهارية": "Skill Drills",
+"قانون كرة السلة وتعديلات ٢٠٢٤": "Basketball Rules and the 2024 Amendments",
+"فصول المنهج": "Chapters",
+"من سلة خوخ معلّقة في صالة إلى لعبة أولمبية يلعبها الملايين.": "From a peach basket hung in a gymnasium to an Olympic sport played by millions.",
+"١.١": "1.1",
+"نشأة كرة السلة": "The Birth of Basketball",
+"١.٢": "1.2",
+"كرة السلة حول العالم": "Basketball Around the World",
+"١.٣": "1.3",
+"فريق الأحلام": "The Dream Team",
+"١.٤": "1.4",
+"كرة السلة اليوم": "Basketball Today",
+"نشأة وتاريخ كرة السلة": "Origins and History of Basketball",
+"بدأت كرة السلة بفكرة بسيطة: رمي الكرة داخل سلة واللعب معاً.": "Basketball began with a simple idea: throw the ball into a basket and play together.",
+"اخترع جيمس نايسميث كرة السلة عام 1891 في مدينة سبرينغفيلد بولاية ماساتشوستس في الولايات المتحدة الأمريكية.": "James Naismith invented basketball in 1891 in Springfield, Massachusetts, in the United States.",
+"كان يريد ابتكار لعبة يستطيع طلابه ممارستها داخل الصالات الرياضية خلال فصل الشتاء.": "He wanted to create a game his students could play indoors during the winter.",
+"كانت السلال الأولى عبارة عن سلال تُستخدم لجمع ثمار الخوخ. أما اليوم، فنستخدم حلقات معدنية وشباكاً ولوحات خلفية.": "The first baskets were peach baskets used for collecting fruit. Today we use metal rims, nets and backboards.",
+"تُمارس كرة السلة اليوم بصورة احترافية في العديد من دول العالم.": "Basketball is played professionally today in many countries around the world.",
+"ومن أشهر الدوريات والبطولات:": "The best-known leagues and competitions include:",
+"NBA: دوري كرة السلة الأمريكي للمحترفين.": "NBA: the American professional basketball league for men.",
+"WNBA: دوري كرة السلة الأمريكي للمحترفات.": "WNBA: the American professional basketball league for women.",
+"EuroLeague: إحدى أهم بطولات الأندية الأوروبية للرجال.": "EuroLeague: one of the most important European club competitions for men.",
+"EuroLeague Women: إحدى أهم بطولات الأندية الأوروبية للسيدات.": "EuroLeague Women: one of the most important European club competitions for women.",
+"FIBA Basketball World Cup: كأس العالم لكرة السلة، وهي بطولة دولية بين المنتخبات الوطنية.": "FIBA Basketball World Cup: the basketball world championship, an international competition between national teams.",
+"Olympic Games: الألعاب الأولمبية، وهي من أهم الأحداث الرياضية الدولية.": "Olympic Games: the Olympic Games, one of the most important international sporting events.",
+"في دورة الألعاب الأولمبية عام 1992 في برشلونة، ضمّ المنتخب الأمريكي لكرة السلة للرجال العديد من أشهر لاعبي كرة السلة، مثل مايكل جوردان وماجيك جونسون ولاري بيرد.": "At the 1992 Olympic Games in Barcelona, the United States men's national basketball team included many of the most famous basketball players, such as Michael Jordan, Magic Johnson and Larry Bird.",
+"عُرف هذا الفريق باسم «فريق الأحلام» (Dream Team).": "This team became known as the \"Dream Team\".",
+"يمكن ممارسة كرة السلة بأشكال مختلفة.": "Basketball can be played in different formats.",
+"ومن أشهرها كرة السلة التقليدية 5 ضد 5، وكرة السلة 3 ضد 3.": "The best known are traditional 5-on-5 basketball and 3x3 basketball.",
+"وكلاهما من الرياضات الأولمبية.": "Both are Olympic sports.",
+"اختبر معلوماتك": "Test Your Knowledge",
+"٤ أسئلة": "4 questions",
+"١. من اخترع كرة السلة؟": "1. Who invented basketball?",
+"أ": "A",
+"ب": "B",
+"ج": "C",
+"مايكل جوردان": "Michael Jordan",
+"جيمس نايسميث": "James Naismith",
+"لاري بيرد": "Larry Bird",
+"جيمس نايسميث: أراد أن يوفّر لطلابه لعبة يمارسونها داخل القاعة في الشتاء.": "James Naismith: he wanted to give his students a game to play indoors in winter.",
+"٢. ما الهدف الذي كان اللاعبون يسدّدون نحوه عام 1891؟": "2. What was the target the players shot at in 1891?",
+"سلال الخوخ": "Peach baskets",
+"أطواق معدنية بشباك": "Metal rims with nets",
+"صناديق بلاستيكية": "Plastic boxes",
+"سلال الخوخ: انظر إلى القاع الخشبي؛ فقد كانت الكرة تبقى داخل السلة بعد التسجيل.": "Peach baskets: look at the wooden base; the ball stayed in the basket after a score.",
+"٣. أي دوري مخصّص للمحترفات في أمريكا الشمالية؟": "3. Which league is for professional women players in North America?",
+"WNBA: الحرف W يرمز إلى «السيدات» (Women's). وقد لُعبت أول مباراة في الدوري عام 1997.": "WNBA: the W stands for Women's. The league's first game was played in 1997.",
+"٤. لماذا أطلق المشجعون على منتخب الولايات المتحدة للرجال عام 1992 اسم «الفريق الحلم»؟": "4. Why did fans call the United States men's team the \"Dream Team\" in 1992?",
+"لأنهم اخترعوا كرة السلة.": "Because they invented basketball.",
+"لأن عدداً كبيراً من نجوم NBA لعبوا معاً.": "Because a large number of NBA stars played together.",
+"لأنهم لعبوا أول مباراة 3×3.": "Because they played the first 3x3 game.",
+"لعب عدد كبير من نجوم NBA معاً: شاهد المشجعون جوردان وجونسون وبيرد في المنتخب الأولمبي نفسه، وفازوا بالذهب في برشلونة. استكشف تاريخ اللعبة: كلية سبرينغفيلد / مكان اختراع كرة السلة · NBA / الفريق الحلم 1992 · WNBA / الخط الزمني لتاريخ الدوري": "Many NBA stars played together: fans watched Jordan, Johnson and Bird on the same Olympic team, and they won gold in Barcelona. Explore the history of the game: Springfield College / where basketball was invented · NBA / the 1992 Dream Team · WNBA / league timeline",
+"إعادة": "Reset",
+"منصة تعليمية للمناهج الرياضية · المستوى الأول": "An educational platform for sports curricula · Level One",
+"لوحة الإدارة": "Admin panel",
+"اسمك الثلاثي": "Full name",
+"حفظ": "Save",
+"تغيير": "Change",
+"تُسجَّل نتيجة أسئلة كل فصل بهذا الاسم عند المعلمة.": "Each chapter's quiz score is recorded under this name for the teacher.",
+"اكتبي اسمك مرة واحدة ليُسجَّل تقدّمك في كل فصل.": "Enter your name once so your progress is recorded in every chapter.",
+"لا نتائج مطابقة.": "No matching results.",
+"الفصول والأقسام": "Chapters and sections"
+};
+window.I18N_ATTR=[["meta[name=description]", "content", "The Level One basketball curriculum of the Specialized Schools Initiative, in English with an interactive question bank."], ["#navMenu", "aria-label", "Main navigation"], [".navbtn", "aria-label", "Menu"], [".chbar", "aria-label", "Curriculum chapters"], [".rail", "aria-label", "Curriculum chapters"], [".rail-search input", "placeholder", "Search for a skill or topic"], [".rail-search input", "aria-label", "Search chapter sections"], [".video-frame iframe", "title", "Origins and History of Basketball"], ["#toTop", "aria-label", "Back to top"], ["#tkName", "placeholder", "e.g. Maryam Ahmed Mohamed"]];
+window.I18N_AR_TITLE={"The History of Basketball": "تاريخ كرة السلة", "Basic Rules of Basketball": "القواعد الأساسية لكرة السلة", "General Physical Abilities": "القدرات البدنية العامة", "Specific Physical Abilities": "القدرات البدنية الخاصة", "Equipment and Gear": "الأدوات والمعدات", "Appropriate Sportswear": "الملابس الرياضية المناسبة", "Small Games and Movement Activities": "الألعاب الصغيرة والأنشطة الحركية", "Sports Ethics and Sportsmanship": "الأخلاق الرياضية والروح الرياضية", "Basic Basketball Skills": "المهارات الأساسية لكرة السلة", "Mental Preparation and the Energy System": "الإعداد الذهني ونظام الطاقة", "Skill Drills": "تدريبات مهارية", "Basketball Rules and the 2024 Amendments": "قانون كرة السلة وتعديلات ٢٠٢٤"};
+(function(){
+  var h=document.documentElement;
+  var EN=window.I18N_EN||{}, ATTR=window.I18N_ATTR||[], ART=window.I18N_AR_TITLE||{};
+  var sw=document.getElementById('langSwitch');
+  function mark(l){
+    if(!sw) return;
+    Array.prototype.forEach.call(sw.querySelectorAll('button'),function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-lang')===l?'true':'false');
+    });
+  }
+  if(sw){
+    mark(h.classList.contains('lang-en')?'en':'ar');
+    sw.addEventListener('click',function(e){
+      var b=e.target&&e.target.closest?e.target.closest('button[data-lang]'):null;
+      if(!b) return;
+      var l=b.getAttribute('data-lang');
+      if(l===(h.classList.contains('lang-en')?'en':'ar')) return;
+      try{ localStorage.setItem('takhassusi:lang',l); }catch(err){}
+      try{ sessionStorage.setItem('takhassusi:scroll',String(window.scrollY||window.pageYOffset||0)); }catch(err){}
+      try{
+        var u=new URL(location.href);
+        if(l==='en') u.searchParams.set('lang','en'); else u.searchParams.delete('lang');
+        location.href=u.toString();
+      }catch(err){ location.reload(); }
+    });
+  }
+  try{
+    var sc=sessionStorage.getItem('takhassusi:scroll');
+    if(sc!==null){
+      sessionStorage.removeItem('takhassusi:scroll');
+      var y=parseInt(sc,10)||0;
+      window.addEventListener('load',function(){ setTimeout(function(){ window.scrollTo(0,y); },40); });
+    }
+  }catch(err){}
+
+  if(!h.classList.contains('lang-en')) return;
+
+  /* --- keep only the translated chapter --- */
+  Array.prototype.forEach.call(document.querySelectorAll('article.chapter'),function(a){
+    if(a.id!=='ch-1'&&a.parentNode) a.parentNode.removeChild(a);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.chbar a, .rail .links a'),function(a){
+    if(a.getAttribute('href')!=='#ch-1'&&a.parentNode) a.parentNode.removeChild(a);
+  });
+
+  /* --- attributes --- */
+  function applyAttrs(){
+    ATTR.forEach(function(t){
+      if(!t||!t[0]||!t[1]) return;
+      Array.prototype.forEach.call(document.querySelectorAll(t[0]),function(el){ el.setAttribute(t[1],t[2]); });
+    });
+  }
+  applyAttrs();
+
+  /* --- dynamic Arabic produced by site.js / track.js --- */
+  var LETTERS={'أ':'A','ب':'B','ج':'C','د':'D','هـ':'E','و':'F'};
+  function dyn(t){
+    t=t.replace(/[٠-٩]/g,function(d){ return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)); });
+    t=t.replace(/نتيجتك:/g,'Your score:');
+    t=t.replace(/\s+من\s+/g,' of ');
+    t=t.replace(/·\s*أجبتِ عن\s*/g,'· answered ');
+    t=t.replace(/أجبتِ عن\s*/g,'Answered ');
+    t=t.replace(/إجابة صحيحة\./g,'Correct.');
+    t=t.replace(/الإجابة الصحيحة:\s*/g,'Correct answer: ');
+    t=t.replace(/،\s*كل الإجابات صحيحة\./g,', all answers correct.');
+    t=t.replace(/،\s*راجعي الشرح تحت كل سؤال\./g,', review the explanation under each question.');
+    t=t.replace(/تُسجَّل باسم:\s*/g,'Recorded as: ');
+    t=t.replace(/تم حفظ الاسم:\s*/g,'Name saved: ');
+    t=t.replace(/(^|[\s·])([أبجدهـو])\)\s?/g,function(m,pre,l){ return pre+(LETTERS[l]||l)+') '; });
+    return t;
+  }
+  var DYN='.fb,.score .val,.exam-res,.exam-bar,.tknote,.tkwho,.skr';
+
+  function tr(node){
+    var v=node.nodeValue;
+    if(!v||!/[\u0600-\u06FF]/.test(v)) return;
+    var p=node.parentNode;
+    if(!p) return;
+    var tag=p.nodeName;
+    if(tag==='SCRIPT'||tag==='STYLE') return;
+    var lead=(v.match(/^\s*/)||[''])[0], trail=(v.match(/\s*$/)||[''])[0], core=v.trim();
+    if(Object.prototype.hasOwnProperty.call(EN,core)){ node.nodeValue=lead+EN[core]+trail; return; }
+    if(p.closest&&p.closest(DYN)){
+      var nv=dyn(v);
+      if(nv!==v) node.nodeValue=nv;
+    }
+  }
+  function walk(root){
+    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null,false), n;
+    while((n=w.nextNode())) tr(n);
+  }
+  walk(document.body);
+  Array.prototype.forEach.call(document.querySelectorAll('title'),function(el){ walk(el); });
+
+  /* keep the teacher's records in Arabic: restore the chapter title on save */
+  if(window.fetch){
+    var _f=window.fetch;
+    window.fetch=function(u,o){
+      try{
+        if(typeof u==='string'&&/\/rest\/v1\/rpc\/(tk_submit|pa_start)/.test(u)&&o&&typeof o.body==='string'){
+          var b=JSON.parse(o.body);
+          if(b&&b.p_unit_title&&ART[b.p_unit_title]){
+            b.p_unit_title=ART[b.p_unit_title];
+            o=Object.assign({},o,{body:JSON.stringify(b)});
+          }
+        }
+      }catch(e){}
+      return _f.call(this,u,o);
+    };
+  }
+
+  /* dynamic text written later by site.js / track.js */
+  if(window.MutationObserver){
+    var obs=new MutationObserver(function(muts){
+      for(var i=0;i<muts.length;i++){
+        var m=muts[i];
+        if(m.type==='characterData'){ tr(m.target); }
+        else{
+          for(var j=0;j<m.addedNodes.length;j++){
+            var nd=m.addedNodes[j];
+            if(nd.nodeType===3) tr(nd);
+            else if(nd.nodeType===1) walk(nd);
+          }
+        }
+      }
+    });
+    obs.observe(document.body,{childList:true,subtree:true,characterData:true});
+  }
+  window.addEventListener('load',function(){ setTimeout(function(){ applyAttrs(); walk(document.body); },300); });
+
+  h.classList.add('i18n-ready');
+})();
+</script>
+
 <script src="site.js"></script>
 <script src="track.js" defer></script>
 <button class="to-top" id="toTop" type="button" aria-label="العودة إلى أعلى الصفحة">↑</button>
