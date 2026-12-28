@@ -856,6 +856,22 @@ window.I18N_AR_TITLE={};
   },true);
 })();
 </script>
+<script>/*vplay-init*/
+document.addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('.vplay'):null; if(!b) return;
+  var f=b.parentNode, v=f.querySelector('video'); if(!v) return;
+  var pr=v.play();
+  if(pr&&pr.catch) pr.catch(function(){ f.classList.remove('playing'); });
+});
+document.addEventListener('play',function(e){
+  var v=e.target; if(!v||v.tagName!=='VIDEO') return;
+  var f=v.closest('.video-frame'); if(f) f.classList.add('playing');
+},true);
+document.addEventListener('pause',function(e){
+  var v=e.target; if(!v||v.tagName!=='VIDEO') return;
+  var f=v.closest('.video-frame'); if(f&&v.currentTime===0) f.classList.remove('playing');
+},true);
+</script>
 <script id="stopMediaOnLeave">
 (function(){
   function stopAll(){
