@@ -92,6 +92,17 @@ html{color-scheme:light only}
 /* fill the 16:9 frame with the YouTube embed instead of its 300x150 default */
 .video-frame>iframe{width:100%!important;height:100%!important;border:0!important;display:block!important;background:#0e1a2b}
 </style>
+<style id="ytFacadeCSS">
+/* YouTube facade: local thumbnail + play button; the real player is only created on tap */
+.ytf{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;padding:0!important;border:0!important;background:#0e1a2b!important;cursor:pointer!important;overflow:hidden!important;display:block!important}
+.ytf>img{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important;border:0!important}
+.ytf>.ytf-p{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;width:64px!important;height:64px!important;border-radius:50%!important;background:rgba(14,26,43,.72)!important;color:#fff!important;font-size:22px!important;line-height:64px!important;text-align:center!important;box-shadow:0 6px 18px rgba(0,0,0,.28)!important}
+.ytf>.ytf-t{display:none!important;position:absolute!important;inset:0!important;padding:10px!important;color:#fff!important;font-size:13px!important;text-align:center!important;flex-direction:column!important;justify-content:center!important;gap:6px!important;background:#0e1a2b!important}
+.ytf.noimg>img,.ytf.noimg>.ytf-p{display:none!important}
+.ytf.noimg>.ytf-t{display:flex!important}
+.ytf-n{font-weight:600!important;line-height:1.5!important}
+.ytf-l{color:#f2c14e!important;text-decoration:underline!important}
+</style>
 </head>
 <body><a class="skip" href="#main">تجاوز إلى المحتوى</a><header class="site-head"><div class="wrap">
 <a class="brand" href="index.html"><span class="mark">م</span><b>مبادرة المدارس التخصصية</b></a>
@@ -521,7 +532,7 @@ html{color-scheme:light only}
 <li><b>تمرين الرجل والظهر:</b> بعد الدفع بالرجل يسحب بالظهر، وفي الرجوع يرجع الظهر إلى الأمام ثم يتحرك الكرسي وترتفع الركب، مع إبقاء اليدين ممدودتين.</li>
 <li><b>التمرين الكامل (رجل، ظهر، ذراع):</b> إضافة الذراعين بعد الظهر، والرجوع بمد الذراعين أولًا ثم الظهر ثم الرجلين، مع الحفاظ على الوضعية الصحيحة للإيقاع: السحب سريع والرجوع بطيء (٣ أضعاف زمن السحب تقريبًا).</li>
 </ul>
-<figure class="ytv"><div class="ytv-frame"><iframe src="https://www.youtube-nocookie.com/embed/zQ82RYIFLN8?rel=0" title="فيديو تعليمي: Correct Rowing Technique" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><figcaption><b class="ytv-t">التجديف الصحيح على الجهاز</b></figcaption></figure>
+<figure class="ytv"><div class="ytv-frame"><div class="ytf" data-yt="zQ82RYIFLN8" data-title="فيديو تعليمي: Correct Rowing Technique" role="button" tabindex="0"><img src="https://i.ytimg.com/vi/zQ82RYIFLN8/hqdefault.jpg" alt="" loading="lazy"><span class="ytf-p" aria-hidden="true">&#9654;</span><span class="ytf-t"><span class="ytf-n">فيديو تعليمي: Correct Rowing Technique</span><span class="ytf-l">شاهد على يوتيوب</span></span></div></div><figcaption><b class="ytv-t">التجديف الصحيح على الجهاز</b></figcaption></figure>
 <div class="figgrid">
 
 </div>
@@ -547,7 +558,7 @@ html{color-scheme:light only}
 <li>يضع يده على حافة القارب للمساعدة على التوازن، وقدمه على لوحة القدم، ويجلس بهدوء وحرص، ثم يضع قدمه فوق الحذاء ويستعمل يده الحرة للبس الحذاء.</li>
 <li>داخل القارب يُمنع منعًا باتًا ترك المجاديف، ويُحافظ على وضعية الأمان طوال الوقت.</li>
 </ul>
-<figure class="ytv"><div class="ytv-frame"><iframe src="https://www.youtube-nocookie.com/embed/Ey-08B0azG8?rel=0" title="فيديو تعليمي: How To Get Into A Sculling Boat Safely" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><figcaption><b class="ytv-t">الركوب في القارب بأمان، خطوة بخطوة</b></figcaption></figure>
+<figure class="ytv"><div class="ytv-frame"><div class="ytf" data-yt="Ey-08B0azG8" data-title="فيديو تعليمي: How To Get Into A Sculling Boat Safely" role="button" tabindex="0"><img src="https://i.ytimg.com/vi/Ey-08B0azG8/hqdefault.jpg" alt="" loading="lazy"><span class="ytf-p" aria-hidden="true">&#9654;</span><span class="ytf-t"><span class="ytf-n">فيديو تعليمي: How To Get Into A Sculling Boat Safely</span><span class="ytf-l">شاهد على يوتيوب</span></span></div></div><figcaption><b class="ytv-t">الركوب في القارب بأمان، خطوة بخطوة</b></figcaption></figure>
 
 <h4 class="sub">المرحلة ٦: التجديف في القارب – الخطوات الأولى</h4>
 <p><b>الهدف:</b> أول الخطوات بعد الركوب: وضعيات المجاديف وقبضها وتحريكها، وتثبيت القارب، والحفاظ على وضعية الأمان بتمارين تعليمية.</p>
@@ -573,7 +584,7 @@ html{color-scheme:light only}
 <li><b>التجديف رجل وظهر:</b> تمرين الرجل أولًا ثم إضافة الظهر، ولا يتعدى الظهر زاوية ٣٠ درجة في الخلف، ويرجع الظهر أولًا ثم تليه الأرجل، مع هدوء الكرسي في الرجوع.</li>
 <li><b>التمرين الكامل:</b> إضافة السحب بالذراعين عند اقتراب انتهاء عمل الظهر، والرجوع بمد الذراعين ثم الظهر، ويتحرك الكرسي عند وصول الأيدي إلى منتصف قصبة الساق، والتوقف ثانيتين بعد الرجوع بالظهر للتأكد من صحة الأداء.</li>
 </ul>
-<figure class="ytv"><div class="ytv-frame"><iframe src="https://www.youtube-nocookie.com/embed/euxF9H3M3KU?rel=0" title="فيديو تعليمي: The Rowing Stroke Explained" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><figcaption><b class="ytv-t">شرح حركة الجدفة: رجل، ظهر، ذراع</b></figcaption></figure>
+<figure class="ytv"><div class="ytv-frame"><div class="ytf" data-yt="euxF9H3M3KU" data-title="فيديو تعليمي: The Rowing Stroke Explained" role="button" tabindex="0"><img src="https://i.ytimg.com/vi/euxF9H3M3KU/hqdefault.jpg" alt="" loading="lazy"><span class="ytf-p" aria-hidden="true">&#9654;</span><span class="ytf-t"><span class="ytf-n">فيديو تعليمي: The Rowing Stroke Explained</span><span class="ytf-l">شاهد على يوتيوب</span></span></div></div><figcaption><b class="ytv-t">شرح حركة الجدفة: رجل، ظهر، ذراع</b></figcaption></figure>
 <p><b>ختام الحصة:</b> إطالات عامة وخفيفة وخلاصة، والإجابة عن الأسئلة والملاحظات.</p></section>
 
   <section class="section" id="s-6-4"><h3 class="sec"><span class="num">٦.٤</span><span>الحصة الرابعة: التوقف والتجديف المسطح</span></h3>
@@ -595,7 +606,7 @@ html{color-scheme:light only}
 <li>تمرين الذراع فقط بدون تحريك القارب، ولاعب أو مدرب يثبت القارب.</li>
 <li>ابتداء من وضعية الخروج، يخرج اللاعب المجداف عموديًا ثم يسطّحه خارجًا ثم يعيده إلى الماء، مع تكرار التمرين حتى الإتقان.</li>
 </ul>
-<figure class="ytv"><div class="ytv-frame"><iframe src="https://www.youtube-nocookie.com/embed/OpZbV8LyT_c?rel=0" title="فيديو تعليمي: Essential Sculling Technique for rowers" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><figcaption><b class="ytv-t">أساسيات تقنية التجديف المزدوج</b></figcaption></figure>
+<figure class="ytv"><div class="ytv-frame"><div class="ytf" data-yt="OpZbV8LyT_c" data-title="فيديو تعليمي: Essential Sculling Technique for rowers" role="button" tabindex="0"><img src="https://i.ytimg.com/vi/OpZbV8LyT_c/hqdefault.jpg" alt="" loading="lazy"><span class="ytf-p" aria-hidden="true">&#9654;</span><span class="ytf-t"><span class="ytf-n">فيديو تعليمي: Essential Sculling Technique for rowers</span><span class="ytf-l">شاهد على يوتيوب</span></span></div></div><figcaption><b class="ytv-t">أساسيات تقنية التجديف المزدوج</b></figcaption></figure>
 <p><b>ختام الحصة:</b> إطالات عامة وخفيفة ومراجعة، والإجابة عن الأسئلة.</p></section>
 
   <section class="section" id="s-6-5"><h3 class="sec"><span class="num">٦.٥</span><span>الحصة الخامسة: التجديف العكسي والدوران</span></h3>
@@ -616,7 +627,7 @@ html{color-scheme:light only}
 <li>تُتبع خطوات الحصة الرابعة من جديد مع تمارين تعليمية إضافية في كل مرحلة من الجدفة.</li>
 <li>في نهاية كل مسار يطلب المدرب من المبتدئين إيقاف القارب والدوران من جهة محددة، ويمكن وضع عوامات في الماء والتجديف حولها.</li>
 </ul>
-<figure class="ytv"><div class="ytv-frame"><iframe src="https://www.youtube-nocookie.com/embed/f7Vpk-m7q6g?rel=0" title="فيديو تعليمي: How to Turn a Single" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><figcaption><b class="ytv-t">دوران القارب الفردي</b></figcaption></figure>
+<figure class="ytv"><div class="ytv-frame"><div class="ytf" data-yt="f7Vpk-m7q6g" data-title="فيديو تعليمي: How to Turn a Single" role="button" tabindex="0"><img src="https://i.ytimg.com/vi/f7Vpk-m7q6g/hqdefault.jpg" alt="" loading="lazy"><span class="ytf-p" aria-hidden="true">&#9654;</span><span class="ytf-t"><span class="ytf-n">فيديو تعليمي: How to Turn a Single</span><span class="ytf-l">شاهد على يوتيوب</span></span></div></div><figcaption><b class="ytv-t">دوران القارب الفردي</b></figcaption></figure>
 </section>
 
   <section class="section" id="s-6-6"><h3 class="sec"><span class="num">٦.٦</span><span>الحصة السادسة: التجديف مع بعض في الزوجي</span></h3>
@@ -922,6 +933,35 @@ document.addEventListener('play',function(e){
   var v=e.target; if(!v||v.tagName!=='VIDEO') return;
   var f=v.closest('.ytv-frame')||v.closest('.video-frame'); if(f) f.classList.add('playing');
 },true);
+</script>
+<script id="ytFacadeJS">
+(function(){
+  function play(box){
+    var id=box.getAttribute('data-yt');
+    if(box.classList.contains('noimg')){ window.open('https://www.youtube.com/watch?v='+id,'_blank','noopener'); return; }
+    var f=document.createElement('iframe');
+    f.src='https://www.youtube.com/embed/'+id+'?autoplay=1&rel=0';
+    f.title=box.getAttribute('data-title')||'';
+    f.setAttribute('loading','eager');
+    f.setAttribute('allow','accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+    f.setAttribute('allowfullscreen','');
+    f.setAttribute('frameborder','0');
+    box.parentNode.replaceChild(f,box);
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('.ytf'):null; if(!b) return;
+    e.preventDefault(); play(b);
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Enter'&&e.key!==' '&&e.key!=='Spacebar') return;
+    var b=e.target.closest?e.target.closest('.ytf'):null; if(!b) return;
+    e.preventDefault(); play(b);
+  });
+  document.addEventListener('error',function(e){
+    var t=e.target;
+    if(t&&t.tagName==='IMG'&&t.parentNode&&t.parentNode.classList&&t.parentNode.classList.contains('ytf')) t.parentNode.classList.add('noimg');
+  },true);
+})();
 </script>
 <script id="stopMediaOnLeave">
 (function(){
