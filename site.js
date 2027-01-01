@@ -655,6 +655,31 @@
     });
   }
 
+  function alts(){
+    var D=window.I18N_EN||{};
+    [].forEach.call(document.querySelectorAll('img[alt]'),function(im){
+      var v=im.getAttribute('alt');
+      if(!v||!hasAr(v)) return;
+      var c=norm(west(v));
+      if(MORE[c]) im.setAttribute('alt',MORE[c]);
+      else if(D[c]) im.setAttribute('alt',D[c]);
+      else if(D[norm(v)]) im.setAttribute('alt',D[norm(v)]);
+      else im.setAttribute('alt','');
+    });
+  }
+
+  /* the header counter shows the videos that are actually in the English version */
+  function counters(){
+    var n=[].filter.call(document.querySelectorAll('video,.ytf,a[href*="youtu"]'),function(e){
+      return e.offsetParent!==null && !e.closest('[data-ar-only]') && !e.closest('[data-dead]');
+    }).length;
+    [].forEach.call(document.querySelectorAll('.stats span'),function(sp){
+      if(!/videos?\b/i.test(sp.textContent)) return;
+      var b=sp.querySelector('b');
+      if(b) b.textContent=String(n);
+    });
+  }
+
   function attrs(){
     [].forEach.call(document.querySelectorAll('[aria-label],[placeholder],[alt],[title]'),function(el){
       ['aria-label','placeholder','alt','title'].forEach(function(a){
@@ -673,7 +698,7 @@
 
   function start(){
     walk(document.body);
-    attrs(); boxes(); nick(); hideArabicVideos();
+    attrs(); alts(); boxes(); nick(); hideArabicVideos(); counters();
     var mo=new MutationObserver(function(recs){
       for(var i=0;i<recs.length;i++){
         var r=recs[i];
@@ -689,7 +714,7 @@
       boxes();
     });
     mo.observe(document.body,{childList:true,subtree:true,characterData:true});
-    [1200,3000,6000].forEach(function(ms){ setTimeout(function(){ walk(document.body); boxes(); },ms); });
+    [1200,3000,6000].forEach(function(ms){ setTimeout(function(){ walk(document.body); boxes(); counters(); },ms); });
   }
 
   var st=document.createElement('style');
